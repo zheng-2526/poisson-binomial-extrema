@@ -1,0 +1,2053 @@
+% pdfLaTeX, two passes. The references are included here.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype}
+\usepackage{enumitem,booktabs}
+\usepackage{xcolor}
+\definecolor{deepblue}{RGB}{17,65,102}
+\definecolor{deepteal}{RGB}{0,86,84}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepteal,urlcolor=deepteal,
+  pdfencoding=auto,bookmarksnumbered=true,
+  pdftitle={Poisson-binomial density ratios with prescribed mean and variance},
+  pdfauthor={},pdfsubject={Extremal distributions, attainment and exact computation}]{hyperref}
+\setlist{topsep=.4em,itemsep=.28em,parsep=0pt,leftmargin=1.7em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.35em}
+\allowdisplaybreaks[1]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape Poisson-binomial density ratios with prescribed mean and variance}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Bern}{Bern}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\den}{den}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\secs}[1]{Section~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Poisson-binomial density ratios with\\[3pt]
+prescribed mean and variance\par}
+\medskip
+{\small Preprint \enspace$\cdot$\enspace 28 December 2026}
+\end{center}
+
+\begin{abstract}
+For Bernoulli sums of prescribed mean $\lambda$ and variance $v$ we give a
+finite formula for the largest pointwise ratio to the Poisson law of mean $\lambda$.
+We identify all maximizing laws and indices in the closure allowing a Poisson
+component, and decide attainment with or without deterministic trials.
+Each central index admits at most one finite maximizer. For integer
+$\lambda$ and $0<v<\lambda$, every maximizer has positive Poisson intensity
+and no deterministic success. An integer search reduces the final comparison
+to at most $10\lceil\lambda\rceil$ scores, and to four when $\lambda\le2$.
+For rational moments the bit cost is polynomial in the input length and
+$\lceil\lambda\rceil$. Even at bounded mean, every sufficiently large integer
+can be the unique optimal binomial multiplicity for inputs of logarithmic length.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\pi_\lambda(j)=\ee^{-\lambda}\lambda^j/j!$ for $j\in\Z_{\ge0}$, and put
+\[
+ r_j(X)=\frac{\prob(X=j)}{\pi_\lambda(j)},\qquad
+ \rho(X)=\sup_{j\ge0}r_j(X),\qquad \lambda=\E X>0.
+\]
+The number $\rho(X)$ is the least constant in
+$\prob(X\in A)\le \rho(X)\prob(\Poi(\lambda)\in A)$ for every set of counts $A$.
+D\"umbgen and Wellner~\cite{DW} studied this quantity for Bernoulli sums.
+The variance bound in~\cite{Anon} is $\rho(X)\le\lambda/\Var X$.
+The question in \cite[\S8]{Anon} asks, in particular, for the exact supremum
+at each prescribed pair $(\lambda,v)$ of mean and variance.
+
+We call the following enlarged class of independent sums the closure.
+\begin{equation}\label{eq:model}
+ X=\Poi(a)+\sum_i\Bern(p_i),\qquad
+ \lambda=a+\sum_i p_i,\qquad v=\Var X=\lambda-\tau,\qquad
+ \tau=\sum_i p_i^2 .
+\end{equation}
+Here $a\ge0$, the sequence in $[0,1]$ is finite or countable, $0<\lambda<\infty$
+and $v>0$. Throughout, a sum of laws denotes independent convolution.
+A \emph{finite Bernoulli sum} has $a=0$ and finitely many positive parameters.
+Its length counts these, including ones. Zeros can always be appended.
+The \emph{strict} closure and the \emph{strict} finite class require all $p_i<1$
+as in~\cite{Anon}. We also consider countable sums with $a=0$.
+Write $F(\lambda,v)$ for the supremum of $\rho$ in the closure.
+
+\subsection{What the finite formula gives}
+
+At a feasible pair with $\tau>0$, put $k=\floor{\lambda}$ and $K=\ceil{\lambda}$.
+For \emph{each} of $j=k,K$ we identify a list containing every maximizer of
+$\prob(X=j)$. There is at most one finite Bernoulli candidate for each index.
+Except for a possible translate at the lower index, the remaining candidates are
+\[
+ \Bin\bigl(h,\sqrt{\tau/h}\bigr)+\Poi\bigl(\lambda-\sqrt{h\tau}\bigr),
+ \qquad h\in\N,\qquad \tau<h<\lambda^2/\tau ,
+\]
+where $\N=\{1,2,\ldots\}$. Maximizing the \emph{ratios} on these two lists gives all
+pairs $(X,j)$ attaining $F$. We prove that every feasible restriction above has the
+same supremum and give exact tests for attainment. In particular, at integer mean a
+finite sum never attains the supremum. At nonintegral mean, different finite laws of
+different lengths can tie at the two indices.
+
+Even for $\lambda<2$ the number of possible $h$ can be exponential in the
+input length. We bound the costs of locating candidates and comparing them
+exactly. A family near $\lambda=3-\sqrt3$ has unique optima far from both
+ends, including examples with $h$ of order $10^{80}$.
+
+\subsection{Relation to previous work}
+
+Yang's public manuscript and supporting proofs~\cite{Yang,YangProof} address the
+same problem. They give the sharp uniform square-root constant, a central-index
+reduction and, in \cite[Theorem~58]{YangProof}, an exact \emph{countable} formula
+for $F$ with a truncation error bound. The two-probability formulas, their Poisson
+limits, and the moment-preserving approximations for finite and strict models already
+occur there. Yang also gives a unique optimizing law and finite nonattainment for a
+range of variances near sufficiently large integer means
+\cite[section on two prescribed moments]{Yang}.
+Yang's separate polynomial-size grid for the uniform constant permits moment
+changes under rounding. Here we retain the exact moments throughout the feasible
+region and determine all maximizing laws, indices and ties.
+
+Gnedin~\cite[\S4.1 and Lemma~1]{Gnedin} studies the extended Bernoulli sum, its
+topology and deletion identities. The ordinary modes in \cite[Theorem~2]{Gnedin}
+concern the masses themselves. The central-index assertion for the density ratio
+appears in \cite[Part III, \S2]{EDGE} and \cite[Theorem~56]{YangProof}.
+The distinction between existence of a central maximizer and a statement about
+every maximizer matters at integer means.
+
+For fixed length, Mattner~\cite[Theorems~1.1 and 1.2]{Mattner} gives existence
+of a representative with at most two interior probabilities under two moment
+constraints. For the point-mass objective, the restriction on every interior
+extremum follows from Kova\v{c}ec, Kuhlmann and Riener~\cite[Theorem~2]{KKR},
+as applied in Schubr~\cite[Lemma~2.2 and Appendix~A]{SchStd}.
+Mani and Mittal~\cite[Theorem~2.1]{MM} give sharp coefficient comparisons,
+which include the upper support endpoint at fixed length.
+Schubr~\cite[Theorems~1.4, 1.6 and Corollary~1.7]{SchPS} treats prescribed power
+sums, including unbounded length, with explicit extremizers for objectives with a
+third-difference sign. For two power sums the lower and upper configurations there already give
+our vector $\A$ and the translated law with at most one interior trial and a
+Poisson term. The zero-count endpoint follows by taking $g=-\ind_{\{0\}}$ and
+appears explicitly in \cite[eq.~(2.2)]{SchPS}. At a general interior point
+the third differences of the indicator can have both signs.
+
+Our finite-case proof uses a zero trial to rule out two repeated groups, then
+reflection to force the length and shape. With a Poisson component we use
+one-sided and second-order variations. Real interpolation of multiplicities
+has precedents in Schubr~\cite[\S4.1]{SchConc} and \cite[\S\S11--12]{SchStd}.
+Here a polynomial controls the monotonicity of a logarithmic derivative.
+
+\section{All maximizers and the finite lists}\label{sec:lists}
+
+Write $u=\lambda-k$, $J=\{k,K\}$ and let $t$ denote the number of deterministic
+successes. The feasible region in the closure is
+\begin{equation}\label{eq:feas}
+ 0\le \tau\le k+u^2,\qquad \tau<\lambda .
+\end{equation}
+For the strict class delete $\tau=k+u^2$ when $k\ge1$.
+For either class with $a=0$ also require $\tau>0$, both for finite sums
+and for countably many trials. If $\tau=0$, the only law is
+$\Poi(\lambda)$, the value is 1 and every $j\ge0$ attains it. We assume $\tau>0$
+in what follows unless specified otherwise.
+
+For $B,R>0$ with $B^2/R\ge1$, let $d=\ceil{B^2/R}$.
+Define $\A(B,R)$ as a vector with $d$ entries. If $d=B^2/R$, take all entries
+equal to $B/d$. Otherwise take one $x$ and $d-1$ copies of $y$, where
+\begin{equation}\label{eq:A}
+ x=\frac{B-\sqrt{(d-1)(dR-B^2)}}{d},\qquad
+ y=\frac{B+\sqrt{(dR-B^2)/(d-1)}}{d}.
+\end{equation}
+The sum and sum of squares are $B$ and $R$. All uses of $\A$ below have entries in
+$(0,1)$, except where a boundary case is explicitly separated. In a sum of laws we
+also write $\A$ for the sum of Bernoulli variables with this vector.
+
+\subsection{The list for an individual index}
+
+For each $j\in J$, start $\Rset_j$ with the laws
+\begin{equation}\label{eq:mainmixed}
+ X_h=\Bin\bigl(h,\sqrt{\tau/h}\bigr)+\Poi\bigl(\lambda-\sqrt{h\tau}\bigr),
+ \qquad h\in\N,\quad \tau<h<\lambda^2/\tau .
+\end{equation}
+If $\lambda$ is an integer this completes the list. For $0<u<1$ make the following
+additions, counting a law only once at a given index.
+
+\paragraph{Lower index $j=k$.}
+If $\tau>k$, include the finite law
+\begin{equation}\label{eq:lower}
+ k+\A(u,\tau-k).
+\end{equation}
+For the additional possibility with positive Poisson intensity, set
+$t=\floor{\tau}$ and $p=\sqrt{\tau-t}$. Only when $t\ge1$, include
+\begin{equation}\label{eq:shiftmixed}
+ \begin{cases}
+ t+\Poi(\lambda-t) &\text{if }p=0,\\
+ t+\Bern(p)+\Poi(\lambda-t-p) &\text{if }0<p<u\text{ and }t<k .
+ \end{cases}
+\end{equation}
+If neither condition holds, add no such law.
+
+\paragraph{Upper index $j=K$.}
+Set $N=\ceil{\lambda^2/\tau}\ge K$. Add one finite law.
+If $N>K$, use $\A(\lambda,\tau)$. If $N=K$, take
+\begin{equation}\label{eq:upper}
+ \A(K-\lambda,K-2\lambda+\tau),
+\end{equation}
+pad it with zeros to length $K$, and replace each entry $q$ by $1-q$.
+Use the Bernoulli sum with the resulting probabilities.
+
+\begin{theorem}[Maximizers and attainment]\label{thm:main}
+Suppose \eqref{eq:feas} holds with $\tau>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each specified $j\in J$, all laws maximizing $r_j$ in the closure are
+exactly the laws with largest $r_j$ on $\Rset_j$. In particular there is at most
+one finite Bernoulli maximizer for that index.
+\item The value and all attaining pairs are given by
+\begin{equation}\label{eq:F}
+ F(\lambda,v)=\max_{j\in J}\ \max_{Y\in\Rset_j} r_j(Y).
+\end{equation}
+Every pair attaining $F$ occurs on the right. For integer $\lambda$, the only
+attaining index is $\lambda$, and every attaining law has $t=0$ and $a>0$.
+\item Every feasible restricted class described above has the same supremum,
+also for each specified central index. Keep just the maximizing pairs satisfying
+$t=0$ for strictness and $a=0$ for Bernoulli sums without a Poisson term,
+applying both tests when required. The resulting list is complete.
+An empty list in a feasible class means nonattainment.
+\item Every maximizer with $a=0$ has $\tau>t$ and length
+\begin{equation}\label{eq:length}
+ t+\left\lceil\frac{(\lambda-t)^2}{\tau-t}\right\rceil .
+\end{equation}
+Thus the minimum attaining length is the minimum of \eqref{eq:length} over
+the retained finite laws. In the strict finite class every attaining length is $N$,
+where $N=\ceil{\lambda^2/\tau}$.
+\end{enumerate}
+\end{theorem}
+
+The theorem gives an identity for real moments. Exact algorithmic decisions below
+use algebraic inputs. We keep possible ties at both stages of~\eqref{eq:F}.
+When $k=0$, the lower-index problem is meaningful on its own even though
+$r_0(X)<1$ for every law with $\tau>0$. Indeed
+$r_0(X)=\ee^{\sum_i p_i}\prod_i(1-p_i)<1$, whereas
+$\sum_j\pi_\lambda(j)r_j(X)=1$.
+
+\begin{corollary}\label{cor:unique}
+For real algebraic $\lambda,v$, if a maximizer in \eqref{eq:F} has $a>0$,
+the maximizing law is unique. The same assertion holds for a specified central
+index. Either assertion concerns laws, with all their attaining indices retained.
+\end{corollary}
+
+\begin{proof}
+Distinct positive-intensity laws in the union of the lists have distinct intensities.
+This is immediate within~\eqref{eq:mainmixed}. Equality of intensity with
+\eqref{eq:shiftmixed} would require
+\[
+ h=\frac{(t+p)^2}{t+p^2}<t+1
+\]
+since $t(1-p)^2>0$, whereas $h>\tau\ge t$. All central scores are positive and have
+the form $\ee^{\lambda-a}$ times an algebraic number. The Hermite--Lindemann theorem
+says that the exponential of a nonzero algebraic number is transcendental.
+Thus scores with distinct intensities cannot tie.
+\end{proof}
+
+\subsection{A second list indexed by deterministic successes}\label{sec:C1}
+
+The proofs also give a larger list $\Cset$ which can be used at either central
+index. It is useful for independent implementations and for tracking lengths.
+For $t=0,\ldots,\floor{\tau}$ put
+\[
+ L=\lambda-t,\qquad Q=\tau-t,\qquad s=j-t.
+\]
+We have $L>Q\ge0$, $s\ge0$ and $|s-L|<1$.
+When $Q=0$ include just $t+\Poi(L)$ in this branch.
+Otherwise write $H=L^2/Q$ and $n=\ceil H$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $H=n$, the finite candidate is $t+\Bin(n,L/n)$.
+If $H<n$, take the distinct ordered pairs $(m,h)$ among
+$(1,n-1)$ and $(n-1,1)$. Omit the latter if $m\ge2$ and $t+n\notin J$.
+With $D=nQ-L^2$, include
+\begin{equation}\label{eq:finiteC}
+ \begin{gathered}
+ t+\Bin(m,x)+\Bin(h,y),\\
+ x=\frac{L-\sqrt{hD/m}}n,\qquad
+ y=\frac{L+\sqrt{mD/h}}n
+ \end{gathered}
+\end{equation}
+only if $0<x<y<1$. The bound $H\ge1$ follows from $L=(k-t)+u$
+and $Q\le(k-t)+u^2\le L^2$.
+\item Also include the mixed branch
+\begin{equation}\label{eq:mixed}
+ Y_{t,h}=t+\Bin(h,y)+\Poi(a),\qquad
+ Q<h<H,\quad h\in\N,\quad y=\sqrt{Q/h},\quad a=L-hy.
+\end{equation}
+Equality at the lower endpoint would make the trials deterministic. Equality at
+the upper endpoint would give zero Poisson intensity.
+\end{enumerate}
+The formulas for the two probabilities and the mixed limits are those in
+\cite[Theorem~58]{YangProof}. The length and multiplicity restrictions in (a)
+make this list finite. We prove below that replacing $\Rset_j$ in~\eqref{eq:F}
+by $\Cset$ leaves the value and all attaining pairs unchanged.
+
+\section{Compactness and all maximizing indices}\label{sec:compact}
+
+\subsection{Feasibility, limits and uniqueness of the parameters}
+
+The necessity of \eqref{eq:feas} follows from \eqref{eq:model} and
+\[
+ 0\le \E[(X-k)(X-k-1)]=k+u^2-\tau .
+\]
+Equality forces the law $k+\Bern(u)$. For strict probabilities,
+$\prob(X=0)=\ee^{-a}\prod_i(1-p_i)>0$, since $-\log(1-p_i)\le2p_i$
+for all sufficiently small $p_i$. Thus equality is infeasible in the strict class
+if $k\ge1$. For $\tau>0$ choose an integer $n>\lambda$ with $\lambda^2/n\le\tau$.
+Interpolate linearly from $(\lambda/n,\ldots,\lambda/n)$ to the
+length-$n$ vector consisting of $k$ ones, a possible $u$, and zeros. The square
+sum covers $[\lambda^2/n,k+u^2]$, and every entry stays below one until the
+last vector. If $k=0$, that vector is strict too. This proves the sufficiency
+claims. The case $\tau=0$ follows directly from the sum of squares.
+
+Order the probabilities nonincreasingly and pad with zeros. From any sequence of
+admissible vectors at the given moments extract a coordinatewise convergent
+subsequence by diagonalization. The limit has sum at most $\lambda$. Give its
+missing mean to the Poisson component. The uniform estimate
+\begin{equation}\label{eq:tail}
+ \sum_{i>n}p_i^2\le p_{n+1}\sum_{i>n}p_i\le \lambda^2/(n+1)
+\end{equation}
+preserves the second power sum in the limit. A Bernoulli variable of parameter
+$p$ is at total variation distance $p(1-\ee^{-p})\le p^2$ from $\Poi(p)$,
+as its only excess mass occurs at 1 for $p>0$.
+By independent couplings and the union bound the tail together with the Poisson
+component can be replaced by $\Poi(\lambda-\sum_{i\le n}p_i)$ at cost at most
+\eqref{eq:tail}. The approximating laws are continuous in the first $n$ coordinates.
+Letting $n$ increase proves convergence in total variation. In particular every
+fixed point mass has a maximizer. This is the compactness argument of
+\cite{Gnedin,SchPS,Yang} specialized to a two-moment slice.
+
+The support is an integer interval starting at $t$ and contains $J$. Even with
+infinitely many interior probabilities, any given finite subset can succeed
+and all the others fail with positive probability. The parameters are unique
+up to zeros and permutation. Indeed, with $U_p(z)=1+p(z-1)$ the generating function
+\[
+ \ee^{a(z-1)}\prod_i U_{p_i}(z)
+\]
+is entire by locally uniform convergence. On each compact disk the tail product
+is nonvanishing once all factors are sufficiently close to one, by absolute
+convergence of their logarithms. Its zeros with multiplicities therefore recover
+all positive $p_i$ via $p_i=1/(1-z_i)$, and $\lambda$ recovers $a$.
+
+\subsection{A coefficient lemma}
+
+Coefficients with negative subscripts are zero. We will apply the following
+facts also to polynomials whose coefficients have both signs.
+
+\begin{lemma}\label{lem:newton}
+Let $W(z)=\ee^{a(z-1)}P(z)$, where $a\ge0$ and $P$ is a nonzero real polynomial
+with only real zeros. Write $w_i=[z^i]W$. Then
+\begin{equation}\label{eq:newton}
+ w_i^2\ge\frac{i+1}{i}w_{i-1}w_{i+1}\qquad(i\ge1).
+\end{equation}
+If $P(0)\ne0$, the coefficients $w_{s-1},w_s$ cannot both vanish for any
+$s\ge0$ when $a>0$, or for $0\le s\le\deg P+1$ when $a=0$.
+\end{lemma}
+
+\begin{proof}
+Differentiation acts on the polynomial factor by $R\mapsto R'+aR$.
+For nonconstant $R$ with real zeros $\xi$ of multiplicities $m_\xi$, the logarithmic
+derivative $\sum_\xi m_\xi/(z-\xi)$ is strictly decreasing between poles.
+Each old zero loses one order, each gap gives a new simple zero, and if $a>0$
+there is a new simple zero to the left of all the old ones. These account for
+the degree. Constant factors are immediate. Thus for $H=W^{(i-1)}$ the inequality
+$(H')^2-HH''\ge0$ on the real axis follows from the logarithmic derivative off
+the zeros and by continuity everywhere, including the trivial case $H\equiv0$.
+Evaluation at zero gives \eqref{eq:newton}.
+
+For $s\ge1$ in the stated range, $W^{(s-1)}$ is nonzero. If both coefficients
+vanished it would have a multiple zero at 0, which by the description of the
+zeros would force $P(0)=0$. For $s=0$ use the constant term.
+\end{proof}
+
+In particular every mass function $b$ in \eqref{eq:model}, including any deletion
+of terms, satisfies strict log-concavity $b_i^2>b_{i-1}b_{i+1}$ for $b_i>0$. For countably many terms use coefficientwise
+limits in \eqref{eq:newton}, retaining its factor $(i+1)/i$.
+At $i=0$ the claim follows from the convention on negative indices.
+
+\subsection{Equality in the two-index reduction}
+
+\begin{proposition}\label{prop:indices}
+For $\tau>0$, each law in \eqref{eq:model} attains $\rho$ in $J$.
+All its maximizing indices are in $J$ except for the following possibilities
+at integer $\lambda$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $t+\Poi(a)$ with $t\ge1$ and positive integer $a$, both
+$\lambda-1$ and $\lambda$ maximize the ratio.
+\item For $\Bin(n,p)$ with $0<p<1$ and $np=\lambda$, both $\lambda$ and
+$\lambda+1$ maximize it.
+\end{enumerate}
+There are no further maximizing indices in either case.
+\end{proposition}
+
+\begin{proof}
+Write $b_i=\prob(X=i)$ and $d_\ell$ for the mass function after deleting the
+$\ell$th positive Bernoulli parameter. Put $D_\ell=d_\ell(i)-d_\ell(i-1)$,
+$v_\ell=p_\ell(1-p_\ell)$. If $a>0$, add a formal term with $p_0=0$,
+$v_0=a$, $d_0=b$. Conditioning on the summands gives
+$i b_i=a b_{i-1}+\sum_{\ell\ge1}p_\ell d_\ell(i-1)$.
+Using $b_i=(1-p_\ell)d_\ell(i)+p_\ell d_\ell(i-1)$ yields
+\begin{align}
+ A_i&=(i+1)b_{i+1}-\lambda b_i=\sum_\ell p_\ell^2D_\ell,\label{eq:Ai}\\
+ B_i&=(\lambda-i)b_i=\sum_\ell v_\ell D_\ell .\label{eq:Bi}
+\end{align}
+Both series converge absolutely. He~\cite[p.~2, eq.~(2)]{He} gives \eqref{eq:Ai}
+with $A_i=\lambda\pi_\lambda(i)(r_{i+1}-r_i)$, identifying the sign of the ratio increment.
+
+\emph{Below the center.}
+For any such mass function $c$ with mean $\mu$ and $c_i>0$,
+$\mu>i$ implies $c_i>c_{i-1}$, and $\mu=i$ implies $c_i\ge c_{i-1}$.
+Indeed, deleting an interior parameter $p$ gives a mass function $f$ with
+\[
+ c_i f_{i-1}-c_{i-1}f_i=p(f_{i-1}^2-f_{i-2}f_i)\ge0.
+\]
+Thus $c_i\le c_{i-1}$ implies $f_i\le f_{i-1}$, strictly if the first
+inequality is strict, since $f_{i-1}=0$ would then force $f_i=c_i=0$.
+The formal Poisson term has the original sign.
+Equation~\eqref{eq:Bi} now gives both assertions. A point mass is immediate.
+
+For $i\le\lambda-1$ and $b_i>0$, each actual deletion has mean
+$\lambda-p_\ell\ge i$ and has positive mass at $i$, by its interval support.
+Thus $A_i>0$ if $i<\lambda-1$ or any parameter is interior. Otherwise the law
+is a shifted Poisson as in (a), and substitution gives $A_i=0$.
+
+\emph{Above the center.}
+Suppose $b_i>0$, $p_\ell>p_m$. Delete both trials to obtain $f$,
+deleting only the real trial if one term is formal. Expansion gives
+\begin{equation}\label{eq:det}
+ d_\ell(i)d_m(i-1)-d_m(i)d_\ell(i-1)
+ =(p_\ell-p_m)(f_i f_{i-2}-f_{i-1}^2)\le0.
+\end{equation}
+This rules out $D_\ell\ge0\ge D_m$.
+Indeed $d_\ell(i)\ge b_i>0$ and $d_m(i-1)\ge b_i>0$ in that case,
+so any strict sign would make the left side positive. If both differences
+vanish, the four entries all equal $b_i$. Interpolating $f_i$ and $f_{i-1}$
+at the two distinct parameters then gives $f_{i-1}=b_i>0$.
+Strict log-concavity makes the right side negative.
+
+Take $i\ge\lambda$ with $b_i>0$. Since $B_i\le0$ and $\sum v_\ell=v>0$,
+there is a positive-weight term with $D_m\le0$. Every deterministic success
+therefore has strictly negative difference. If there are positive differences
+among the positive-weight terms, take their largest odds $c=p_\ell/(1-p_\ell)$,
+with odds zero for the formal term. This maximum exists because the summable
+positive parameters can accumulate only at zero. At least one positive-weight
+term has negative difference. All such negative terms have odds strictly
+larger than $c$ by \eqref{eq:det} and the identical deletion laws for equal
+parameters. Thus $A_i<cB_i\le0$.
+
+If there is no positive difference, any negative difference for an actual
+parameter gives $A_i<0$. A negative formal difference would force every
+actual difference to be negative, and $\tau>0$ ensures an actual parameter.
+Consequently equality requires $t=0$, all positive-weight differences zero
+and $i=\lambda$. Equation~\eqref{eq:det} forces all positive-weight parameters
+equal, excluding a formal term. This leaves the binomial in (b), for which
+the equality follows by substitution. Zero masses outside the support cannot
+maximize. The two sign ranges leave just $J$ and the stated exceptions.
+\end{proof}
+
+He~\cite[p.~2, Theorem~2.1]{He} locates at least one maximizer in
+$[\floor{\lambda},\ceil{\lambda+1}]$ and notes that $\Bin(2,1/2)$ has
+$r_1=r_2=\ee/2$. The upper endpoint in the every-maximizer formulation
+of \cite[Proposition~1]{DW} needs this integer-mean qualification
+\cite{EDGE,YangProof}.
+
+\section{The finite Bernoulli maximizers}\label{sec:finite}
+
+Fix \emph{one} $j\in J$ and any law maximizing $\prob(X=j)$ at the two
+moments. Its mass there is positive. Remove zeros and $t$ deterministic successes,
+leaving the generating function
+\[
+ G(z)=\ee^{a(z-1)}\prod_i U_{p_i}(z),\qquad 0<p_i<1 .
+\]
+The remaining target is $s=j-t$ and the remaining mean and square sum are
+$L=\lambda-t$ and $Q=\tau-t$ as in \secs{sec:C1}. In particular $|s-L|<1$.
+
+\begin{lemma}\label{lem:few}
+Every such maximizer has only finitely many positive Bernoulli parameters.
+\end{lemma}
+\begin{proof}
+An infinite summable list of positive interior probabilities contains infinitely
+many distinct values. Keep $a$ fixed. On any three distinct interior coordinates
+the two constraints have independent gradients, those of the sum and the sum of
+squares. The three corresponding components of the objective gradient are the values of
+\[
+ D(p)=[z^s]\frac{(z-1)G(z)}{1+p(z-1)} .
+\]
+By the Lagrange multiplier rule the three points $(p,D(p))$ are collinear.
+Fixing two coordinates forces all the points onto one line. But $D$ is rational
+in $p$ with a pole of order $s+1$ at 1. The highest polar term comes from
+$-G(0)(-p)^s/(1-p)^{s+1}$, and $G(0)>0$. A rational function with a pole
+cannot agree with one affine function at infinitely many points.
+\end{proof}
+
+For the rest of this section let $a=0$ and write $n$ for the number of remaining
+interior probabilities. We have $1\le n$, $Q>0$, $0<L<n$ and $0\le s\le n$.
+
+\subsection{Three trials and the number of distinct probabilities}
+
+Fixing the sum and square sum of three probabilities fixes their first two
+elementary symmetric functions. In their monic cubic only the constant term
+$-e_3$ can change, where $e_3$ is their product. The objective is affine in
+$e_3$ with slope
+\begin{equation}\label{eq:slope}
+ [z^s](z-1)^3G_{\rm rest}(z),
+\end{equation}
+where $G_{\rm rest}$ excludes the three selected trials. Compare the raising
+and lowering selections in \cite[Theorem~2.1]{MM}. A zero trial can always
+be added. For $0<x<y<1$ and $0<p<1$ we obtain the following necessary signs.
+\[
+\begin{array}{lll}
+ \text{selected parameters}&\text{possible change of }e_3&\text{slope}\\
+ \hline
+ \text{three distinct interior values}&\text{both directions}&0\\
+ (x,x,y)&\text{decrease}&\ge0\\
+ (x,y,y),\ (0,x,y),\ (0,p,p)&\text{increase}&\le0
+\end{array}
+\]
+To see the directions, raising the cubic splits a double root at the smaller
+value, while lowering it splits a double root at the larger value. A simple
+root at zero with positive derivative moves to the right when the cubic is
+lowered. These observations apply together to the cubic $z(z-p)^2$.
+All perturbations can be made arbitrarily small.
+
+We recall a direct proof of the two-value restriction from the setting of
+\cite{KKR,SchStd}. If four distinct interior values occur, delete one of each
+and multiply the remaining generating polynomial by $(z-1)^3$, obtaining
+$W$ of degree $n-1$ with nonzero constant term. Write $w_i=[z^i]W$.
+Varying three of the four gives
+$(1-p)w_s+p w_{s-1}=0$ for each omitted value $p$. This forces two consecutive
+zeros, impossible by \lem{lem:newton} since $s\le n$.
+If exactly three values occur and one repeats, select one of each.
+The slope vanishes, so changing the constant term a little keeps the optimum.
+None of the three new roots equals any old root, and a repeated old value
+has survived. This gives at least four values. If the three occur only once,
+the slope is a coefficient of $(z-1)^3$, nonzero for every $0\le s\le3$.
+Thus there are at most two interior values.
+
+\subsection{Two groups cannot both repeat}\label{sec:groups}
+
+Let $x<y$ have respective multiplicities $m,h$, with $m+h=n$.
+Suppose $m,h\ge2$. Set
+\[
+ W=(z-1)^3U_x^{m-2}U_y^{h-2},\qquad
+ \alpha=\frac{1-x}{x}>\beta=\frac{1-y}{y}>0 .
+\]
+The signs for $(x,x,y)$, $(x,y,y)$ and $(0,x,y)$, in that order, give
+\begin{equation}\label{eq:three}
+ \begin{aligned}
+ \beta w_s+w_{s-1}&\ge0,\\
+ \alpha w_s+w_{s-1}&\le0,\\
+ \alpha\beta w_s+(\alpha+\beta)w_{s-1}+w_{s-2}&\le0 .
+ \end{aligned}
+\end{equation}
+Here $w_i=[z^i]W$. The first two signs occur in
+\cite[Part IV, end of \S11]{EDGE} for the unrestricted standardized objective.
+The third uses the zero trial under fixed moments. Newton inequalities also
+enter Yang's exclusion of distinct interior probabilities for the unrestricted
+objective~\cite{Yang}.
+
+Now $\deg W=n-1$ and $W(0)<0$. The first two inequalities and
+\lem{lem:newton} give $w_s<0<w_{s-1}$, ruling out $s=0,1$.
+Writing $r=-w_s/w_{s-1}$ gives $1/\alpha\le r\le1/\beta$.
+The last inequality then yields
+\[
+ \frac{w_{s-2}w_s}{w_{s-1}^2}
+ \ge r(\alpha+\beta-\alpha\beta r)
+ =1-(1-\alpha r)(1-\beta r)\ge1 .
+\]
+Equation~\eqref{eq:newton} gives the upper bound $(s-1)/s<1$, a contradiction.
+Thus $\min(m,h)=1$. So far this argument uses only a positive mass at the
+specified index and maximality there.
+
+\subsection{When the smaller probability repeats}
+
+Suppose $h=1$, $m=n-1\ge2$. Put $P(x)=x^s(1-x)^{n-s}$.
+Differentiating $[z^s]U_x^n=\binom nsP(x)$ three times gives a positive multiple
+of $[z^s](z-1)^3U_x^{n-3}$, and increasing $n$ by one gives the corresponding
+identity for $(1-x)P(x)$. Thus the signs for $(x,x,y)$ and $(0,x,y)$ yield
+\begin{equation}\label{eq:twoP}
+ P'''(x)\ge0,\qquad (1-x)P'''(x)-3P''(x)\le0 .
+\end{equation}
+The first excludes $s=0$. For $1\le s\le n-1$, differentiation gives
+\[
+ P''(x)=n(n-1)x^{s-2}(1-x)^{n-s-2}(x-x_-)(x-x_+),\qquad
+ x_\pm=\frac{s\pm\sqrt{s(n-s)/(n-1)}}{n}.
+\]
+By \eqref{eq:twoP}, $P''\ge0$ and any zero at the selected $x$ would have
+$P'''=0$. Interior zeros are simple, so $P''(x)>0$.
+The center condition and $L=(n-1)x+y$ give $nx<s+1$ and $(n-1)x>s-2$.
+The square root is at least 1. Hence $x<x_-\le(s-1)/n$, and
+$0<x_--x<(1-x)/n$. Consequently
+\begin{align*}
+ \frac{P'''(x)}{P''(x)}
+ &=\frac{s-2}{x}-\frac{n-s-2}{1-x}
+   -\frac1{x_--x}-\frac1{x_+-x}\\
+ &< n-1+\frac1{1-x}-\frac{n}{1-x}<0 ,
+\end{align*}
+contradicting \eqref{eq:twoP}. Thus $h=1$, $m\ge2$ requires $s=n$.
+
+We can already deduce \eqref{eq:length}. Equal interior parameters give
+$n=L^2/Q$. With two values, strict Cauchy--Schwarz gives $L^2/Q<n$.
+If $m=1$ then $Q<yL$ and $(n-1)y<L$, so $L^2/Q>n-1$.
+If $h=1$, $m\ge2$, then $s=n$ and $L^2/Q>L>n-1$.
+Thus $n=\ceil{L^2/Q}$ in every case. This attains the integer lower bound
+from Cauchy--Schwarz for the given $t$. Solving $mx+hy=L$, $mx^2+hy^2=Q$
+gives \eqref{eq:finiteC} and proves the finite part of $\Cset$.
+
+\subsection{A sign near the lower index and a reflection}
+
+\begin{lemma}\label{lem:sign}
+For $N_1\ge2$ an integer, $0<p<1$ and $1\le s\le N_1p<s+1$,
+\[
+ [z^s](z-1)^3U_p^{N_1-2}>0 .
+\]
+\end{lemma}
+\begin{proof}
+Set $q=1-p$, $d=N_1p-s$ and $B=p^s q^{N_1+1-s}$.
+Three differentiations of $[z^s]U_p^{N_1+1}$ reduce the sign to that of $B'''$.
+For clarity, writing $g=pqB'/B=-d-p$ gives
+\[
+ T=(pq)^2B''/B=g^2-(N_1+1)pq-(1-2p)g .
+\]
+Thus
+\begin{align*}
+ (pq)^3B'''/B
+ &=pqT'+(g-2(1-2p))T\\
+ &=s q(2-p+3d)+d(p^2-d^2)
+ \ \ge\ q(2-p)(1+d)>0 ,
+\end{align*}
+using $s\ge1$, $0\le d<1$ and $p^2-d^2\ge-q(1+p)$.
+\end{proof}
+
+We claim every finite maximizer satisfies
+\begin{equation}\label{eq:lowerindex}
+ s=0\qquad\text{or}\qquad s>L .
+\end{equation}
+Otherwise $1\le s\le L<s+1$, so $s<n$.
+If all interior probabilities equal $p$, use $N_1=n$ in \lem{lem:sign}.
+It contradicts the sign for $(0,p,p)$. With two distinct probabilities
+only $m=1$, $h=n-1$ remains, and
+\[
+ (n-1)y<L<s+1,\qquad ny>L\ge s .
+\]
+If $(n-1)y<s$, then $ny<s+y<s+1$. Use $N_1=n$, $p=y$ in \lem{lem:sign}
+against $(0,x,y)$. If $(n-1)y\ge s$, then $n-1\ge2$. Use $N_1=n-1$, $p=y$
+against $(x,y,y)$. This proves \eqref{eq:lowerindex}.
+It already precludes a finite maximizer at integer mean, when $s=L>0$.
+
+Suppose $t\ge1$. Reflect the $t+n$ positive probabilities by replacing each
+$p_i$ by $1-p_i$. At this \emph{fixed length} the reflected vector maximizes
+the mass at $n-s$ for mean $n-L$ and the same variance. A better vector
+would improve the original mass by reflecting back. It has $t$ zero entries,
+and $|(n-s)-(n-L)|<1$. All finite perturbations leading to \eqref{eq:lowerindex}
+need at most one available zero entry at a time. Each test starts anew from
+the maximizing vector, and the argument with three distinct values consumes
+no zero entry. Hence \eqref{eq:lowerindex} holds for the reflected problem as
+well. For $0<s<n$ the original and reflected tests would require $s>L$
+and $s<L$, respectively. Thus
+\begin{equation}\label{eq:reflection}
+ t\ge1,\quad a=0\quad\Longrightarrow\quad s=0\ \text{or}\ s=n .
+\end{equation}
+The reflection concerns a single point mass with the length held fixed.
+
+\subsection{The one possible finite law at each index}
+
+Assume $0<u<1$. At $j=k$, \eqref{eq:lowerindex} forces $s=0$ and $t=k$.
+Then $\tau>k$ and only equal parameters or a single smaller one are possible.
+The length formula gives exactly \eqref{eq:lower}. The positive entries sum
+to $u<1$.
+
+At $j=K$ we have $s>L$. If $s<n$ then $t=0$ by \eqref{eq:reflection}, and the
+law is $\A(\lambda,\tau)$ with $n=N>K$. The smaller entry in \eqref{eq:A}
+is positive since $B^2/R>d-1$, and $y<\lambda/(N-1)<1$.
+Equal entries are also strictly below one. If $s=n$, the length is $K$.
+Cauchy--Schwarz forces $N\le K$, hence $N=K$.
+Conversely, $N=K$ precludes $s<n$ by the preceding argument.
+
+In the latter case reflect the length-$K$ vector. Its target is zero, and the sum
+and square sum of its entries are
+\[
+ B=K-\lambda\in(0,1),\qquad R=K-2\lambda+\tau,\qquad B^2/K\le R\le B^2 .
+\]
+The bounds follow from $\lambda^2\le K\tau$ and $\tau\le k+u^2$.
+The reflected positive entries have at most two distinct values. A triple
+$(x,x,y)$ with $0<x<y<1$ would have strictly negative slope in
+\eqref{eq:slope} at target zero, contradicting its required sign. This test
+needs no zero entry, so works even when $t=0$. Thus the reflected positive
+entries are all equal or have one smaller entry. The length argument for that
+shape gives $\ceil{B^2/R}$ positive entries, hence \eqref{eq:upper} followed
+by padding and complementation. In both endpoint constructions, positivity
+of the smaller entry follows from $B^2/R>d-1$, and $B<1$ gives the upper
+bound. This proves all finite restrictions in $\Rset_j$.
+
+\section{Positive Poisson intensity and attainment}\label{sec:poi}
+
+\subsection{Pair variations}
+
+Retain the specified center and now assume $a>0$.
+Following the moment-preserving transfer in \cite[section on the transfer
+at index two]{Yang}, fix the sum of squares $b$ of two selected probabilities.
+Use their sum $c$ as parameter, with initial value $c_0$, and put
+\[
+ d(c)=\frac{c^2-b}{2},\qquad a(c)=a+c_0-c,\qquad w=z-1 .
+\]
+The two probabilities are $(c\pm\sqrt{2b-c^2})/2$. Their product is $d(c)$.
+They and the Poisson term contribute the factor
+$D(c)=\ee^{a(c)w}(1+cw+d(c)w^2)$, with
+\begin{equation}\label{eq:derivpair}
+ D'(c)=-d(c)\ee^{a(c)w}w^3,\qquad
+ D''(c)=\ee^{a(c)w}\bigl(-cw^3+d(c)w^4\bigr).
+\end{equation}
+Distinct interior probabilities permit both directions of motion.
+For $(p,p)$ with $0<p<1$ we can decrease $c$, and for $(0,p)$, $(p,1)$
+or $(0,1)$ we can increase it. These assertions follow from the two roots
+above. In particular, for $(0,1)$ the smaller root becomes positive and the
+larger one falls below 1 by the fixed square sum. For pairs involving zero,
+the first derivative vanishes initially and we use the right second derivative.
+
+\begin{lemma}\label{lem:poitype}
+At positive Poisson intensity a maximizer has at most one distinct interior
+probability. If $t\ge1$, it has at most one interior trial.
+\end{lemma}
+\begin{proof}
+Suppose $x<y$ are distinct interior probabilities. Remove these two and the
+deterministic successes. Multiply the remaining generating function, including
+the Poisson factor, by $w^3$ to obtain $W$, with coefficients $w_i=[z^i]W$.
+By \eqref{eq:derivpair} the first- and second-order conditions for $(x,y)$
+give $w_s=0$ and $xyw_{s-1}\le0$. The right second derivative for $(0,x)$
+gives $-x((1-y)w_s+yw_{s-1})\le0$. Thus $w_{s-1}=w_s=0$, contradicting
+\lem{lem:newton}, applicable by \lem{lem:few}.
+
+Now let $t\ge1$ and suppose there are $h\ge2$ copies of $p\in(0,1)$.
+Set $q=1-p$, $W=w^3\ee^{aw}U_p^{h-2}$. Apply \eqref{eq:derivpair} at
+$(p,p)$, $(0,p)$ and $(p,1)$ respectively. The necessary conditions are
+\begin{equation}\label{eq:poisigns}
+ w_s\le0,\qquad q w_s+p w_{s-1}\ge0,\qquad q w_{s+1}+p w_s\ge0 .
+\end{equation}
+The last test leaves $t-1$ other deterministic successes, so the coefficient
+to extract has index $s+1$. If $s=0$ the middle inequality contradicts $w_0<0$.
+If $s\ge1$ and $w_s<0$, both neighbors are positive and
+$w_{s-1}w_{s+1}\ge w_s^2$. If $w_s=0$ both neighbors are again strictly positive,
+by the consecutive-zero assertion of \lem{lem:newton}. Each case violates
+\eqref{eq:newton}.
+\end{proof}
+
+Without a deterministic success, the moment equations now give
+\eqref{eq:mainmixed}. More generally, the one-value conclusion alone gives
+\eqref{eq:mixed} when $Q>0$, and $t+\Poi(L)$ when $Q=0$.
+This proves the mixed part of $\Cset$.
+
+\subsection{When a deterministic success remains}
+
+Let $t\ge1$. Write $V=w^3\ee^{aw}$, $V_i=[z^i]V$ and $\delta=s-a$.
+Expanding the cubic gives
+\begin{equation}\label{eq:pois}
+ \frac{a^3 V_s}{\pi_a(s)}=\delta^3-3s\delta+2s,\qquad
+ \frac{a^3 V_{s+1}}{\pi_a(s+1)}=\delta^3+3\delta^2-3s\delta-s .
+\end{equation}
+If there is one interior probability $p$, the pairs $(0,p)$ and $(p,1)$
+give $V_s,V_{s+1}\ge0$, so $s\ge1$. Also $\delta<s$ and
+$\delta<1+p<2$ by $|s-L|<1$.
+For $1\le\delta<2$ we have $s\ge2$, so the first right side in
+\eqref{eq:pois} is at most $(\delta-2)(\delta^2+2\delta-2)<0$.
+For $0\le\delta<1$ the second is at most
+$(\delta-1)(\delta^2+4\delta+1)<0$.
+It follows that $s<a<L$. Thus $j=k<\lambda$, $t<k$, and $p<u$ because
+$a=L-p=s+u-p$.
+
+With no interior probability, the pair $(0,1)$ gives $V_{s+1}\ge0$.
+If $s\ge L=a>0$, then $s\ge1$ and $0\le\delta<1$, again impossible
+by the second formula. So $j=k<\lambda$ again. In both cases
+$t=\floor{\tau}$, which gives precisely the additional possibilities
+\eqref{eq:shiftmixed}. At integer mean we have therefore proved that
+every maximizing law at the center has $t=0$ and $a>0$.
+
+\subsection{Exact moment matching and the end of the proof}
+
+Every entry of the two lists has the required moments, and for each center all
+maximizers belong to both its individual list and $\Cset$.
+By Proposition~\ref{prop:indices} every law attaining $F$ also attains it at a
+center. The two exceptional laws there cannot attain $F$, by the restrictions
+just proved for integer means. This proves parts (i), (ii) and (iv) of
+\thm{thm:main}, subject only to checking the restrictions on the model.
+
+We include the exact moment approximations of \cite[\S74]{YangProof} to spell
+out their role in attainment. Take a maximizing law with $a>0$. Since $\tau>0$
+there is a probability $c>0$, possibly equal to 1.
+Replace it and the Poisson term by one trial of probability $y_M$ and $M$
+trials of probability $x_M$, where with $B=a+c$ and $R=c^2$ we take
+\begin{equation}\label{eq:approx}
+ y_M=\frac{B+\sqrt{M((M+1)R-B^2)}}{M+1},\qquad
+ x_M=\frac{B-y_M}{M}.
+\end{equation}
+Then $y_M\to c$, $Mx_M\to a>0$, and $y_M^2+Mx_M^2=R$.
+For large $M$ the parameters are interior, even if $c=1$, since $y_M^2<1$.
+The total variation error tends to zero by the Poisson approximation above
+and continuity of the finite parameters. This proves approximation by finite
+sums with both moments held exactly.
+
+Suppose now that the strict model is feasible. If $t>0$, change each unit
+probability to $1-\epsilon$, losing mean $t\epsilon$ and square sum
+$D=t(2\epsilon-\epsilon^2)$. For $a>0$, add a trial of probability $\sqrt D$
+and change the intensity to $a+t\epsilon-\sqrt D>0$ for small $\epsilon>0$.
+Apply \eqref{eq:approx} to this trial and the new Poisson component, taking
+$M$ sufficiently large for each $\epsilon$ to make the additional error
+less than $\epsilon$. For $a=0$, there must be at least two interior trials.
+No such trial would give zero variance, and just one would force the infeasible
+strict boundary. Replace two interior values $r,q$, possibly equal, by a pair
+with sum $r+q+t\epsilon$ and square sum $r^2+q^2+D$. Its squared difference is
+\[
+ (r-q)^2+2t(2-r-q)\epsilon-t(t+2)\epsilon^2>0
+\]
+for small $\epsilon>0$. The pair tends to the original pair and stays interior.
+Letting $\epsilon\downarrow0$ proves the required convergence.
+For $t=0$ the direct replacement \eqref{eq:approx}, when needed, is strict.
+
+These approximations give the same supremum in each feasible class at the
+specified index and hence for $F$. Any law attaining it in a restricted class
+also attains it in the closure, and \lem{lem:few} excludes a representation
+with infinitely many positive parameters. The stated filters are therefore
+necessary and sufficient. This proves part (iii) and completes \thm{thm:main}.
+
+\subsection{Ties and lengths}\label{sec:ties}
+
+\begin{example}[One law, two indices]\label{ex:one}
+Let $\lambda=\sqrt2$, $u=\sqrt2-1$ and $\tau=1+u^2$. The feasibility
+equality forces $X=1+\Bern(u)$. The identity $(1+u)(1-u)=2u$ gives
+$r_1=r_2$. The strict model is infeasible.
+\end{example}
+
+\begin{example}[Two laws, two lengths]\label{ex:two}
+Take
+\[
+ \lambda=\frac{31}{22},\quad u=\frac9{22},\quad
+ \epsilon=\frac7{143},\quad
+ \tau=1+u^2-\epsilon=\frac{7037}{6292},\quad v=\frac{1829}{6292}.
+\]
+Here $1<\tau<\lambda^2<2$ and $1<u^2/(\tau-1)<2$.
+There is no integer in the mixed range \eqref{eq:mainmixed}, and
+\eqref{eq:shiftmixed} is inapplicable.
+At 1 the finite law has one deterministic success and two interior trials
+whose probabilities sum to $u$ and have product $\epsilon/2$. Its mass
+there is $1-u+\epsilon/2=88/143$. At 2 the finite law has two interior
+trials with probability sum $1+u$ and product $u+\epsilon/2=62/143$.
+Both ratios equal
+\[
+ F(\lambda,v)=\ee^{31/22}\frac{176}{403}.
+\]
+The lengths are 3 and 2 respectively. The strict finite class retains
+only the second law, and the least attaining length in either finite
+class is 2.
+\end{example}
+
+\begin{example}[An arbitrarily long finite maximizer]\label{ex:long}
+Let $\lambda=6/5$ and $\tau=1+1/D$ with $D$ a positive multiple of $25$
+larger than $25$. Since $1<\tau<\lambda^2<2$, the main mixed range is empty.
+There is no extra translated Poisson candidate. The lower-index law is
+$1+\Bin(D/25,5/D)$, with mass at 1 equal to
+$(1-5/D)^{D/25}>4/5$ by the strict Bernoulli inequality.
+The upper-index law has length 2. Its mass at 2 is
+$(\lambda^2-\tau)/2=11/50-1/(2D)$, and multiplying this by $2/\lambda$
+to compare on the index-1 scale gives less than $4/5$. Hence the first law
+uniquely attains $F$, while the strict class has just a supremum.
+For $D=10^{80}$ the least attaining length is $1+4\cdot10^{78}$.
+\end{example}
+
+\begin{example}[Why the extra translated law occurs]\label{ex:shift}
+Take $\lambda=14/5$, $\tau=28/25$ and fix $j=2$.
+Here $\tau<k=2$ and $\lambda^2/\tau=7$, so $\Rset_2$ consists of $X_h$,
+$2\le h\le6$, and
+\[
+ 1+\Bern(\sqrt3/5)+\Poi((9-\sqrt3)/5).
+\]
+The latter uniquely maximizes the mass at this specified index.
+For a direct check write $y=\sqrt{(\tau-t)/h}$, $a=\lambda-t-hy$,
+$s=2-t$. In the order $(t,h)=(1,1),(0,2),\ldots,(0,6)$, the integer
+parts of
+\[
+ 10^9\ee^{-a}\sum_{i=0}^{\min(h,s)}
+ \binom hi y^i(1-y)^{h-i}\frac{a^{s-i}}{(s-i)!}
+\]
+are respectively $303021643$, $300066598$, $278097677$, $270083470$,
+$265821867$ and $263137822$. These bounds follow by enclosing $y$ between
+adjacent multiples of $10^{-15}$ using integer square roots, taking rational
+endpoint bounds on each nonnegative factor, and enclosing $\ee^{-a}$ by
+the order-19 Taylor polynomial at the upper endpoint of $a$ and the
+order-20 polynomial at its lower endpoint. The Taylor remainders have
+the required signs for $a>0$. This example concerns the lower index alone.
+\end{example}
+
+\clearpage
+\section{Searching the mixed multiplicities}\label{sec:search}
+
+A \emph{score} is the ratio for one law at one index. We count the scores
+retained for final comparison separately from root counts and derivative tests.
+Fix a branch \eqref{eq:mixed} and a central index $j$. Recall
+$L=\lambda-t$, $0<Q=\tau-t<L$, $s=j-t$ and $H=L^2/Q$.
+The score along this branch is proportional to the mass at $s$ of the
+unshifted sum.
+
+\begin{theorem}[Integer search]\label{thm:grid}
+All maximizing integers in a nonempty branch \eqref{eq:mixed} at the specified
+index can be covered by at most $5s+1$ scores. For $s=0$ only the largest legal
+integer is needed. For real algebraic moments a covering list can be found using
+$O((s+1)\log(2+\ceil H))$ root-count or derivative-sign queries at integer nodes.
+Counting all branches, at most
+\begin{equation}\label{eq:counts}
+ \sum_{t=0}^{\floor\tau}\ \sum_{j\in J}\bigl(5(j-t)+3\bigr)
+  =O((K+1)^2)
+\end{equation}
+scores suffice for $\Cset$, and at most $10K$ suffice for the lists $\Rset_j$.
+Both choices retain all maximizing pairs.
+\end{theorem}
+
+\subsection{Interpolation and a polynomial of degree \texorpdfstring{$s$}{s}}
+
+Keep every legal $h<s$ separately. There are at most $\max(0,s-1)$ of them.
+The remaining integers form the interval $[b,c]\cap\Z$ with
+\[
+ b=\max(s,\floor Q+1),\qquad c=\ceil H-1 .
+\]
+An empty interval needs no work. Treat $h$ temporarily as real on $[b,c]$ and use
+\[
+ y=\sqrt{Q/h}\in(Q/L,1),\qquad h=Q/y^2,\qquad a=L-Q/y>0 .
+\]
+For nonintegral $h$ only Taylor coefficients at zero are used. Define
+\begin{equation}\label{eq:poly}
+ P_\ell(y)=\ell![z^\ell]E(z),\qquad
+ E(z)=\ee^{a(1-y)z}(1+yz)^h .
+\end{equation}
+The falling factorials through order $s$ are nonnegative since $h\ge s$.
+The exponential alone contributes positively, so $P_s>0$.
+After rescaling the generating variable, the function
+$B_s$ interpolating the mass at integer nodes is given by
+\begin{equation}\label{eq:B}
+ B_s(y)=\ee^{-a}(1-y)^{h-s}\frac{P_s(y)}{s!}.
+\end{equation}
+
+With $b_0=a(1-y)$, \eqref{eq:poly} is the scaled Charlier polynomial
+$b_0^\ell C_\ell(h;-b_0/y)$ in the convention of \cite{DLMF}.
+Here the identity extends coefficientwise in $h$ and the reciprocal parameter.
+No orthogonality assertion at a negative parameter is needed.
+The two-moment curve gives
+$b_0+hy=L(1-y)+Q$ and $b_0y=(1-y)(Ly-Q)$.
+In fact
+\[
+ (1+yz)E'(z)=\{L(1-y)+Q+(1-y)(Ly-Q)z\}E(z).
+\]
+Equating coefficients gives
+\begin{equation}\label{eq:rec}
+ \begin{aligned}
+ P_0&=1,\qquad P_1=L(1-y)+Q,\\
+ P_{\ell+1}&=[L(1-y)+Q-\ell y]P_\ell
+       +\ell(1-y)(Ly-Q)P_{\ell-1}\qquad(\ell\ge1).
+ \end{aligned}
+\end{equation}
+Induction gives degree $\ell$ and leading coefficient $(-L)^\ell$.
+Indeed the two leading contributions to $P_{\ell+1}$ add to
+$-(L+\ell)(-L)^\ell-\ell L(-L)^{\ell-1}=(-L)^{\ell+1}$.
+
+\subsection{Monotonicity of the logarithmic derivative}
+
+Write $P=P_s$ and use primes now for differentiation in $y$.
+Since $h'=-2Q/y^3$ and $a'=Q/y^2$, the logarithmic derivative with respect
+to \emph{multiplicity} is
+\begin{equation}\label{eq:f}
+ f(y)=\frac{(\log B_s)'}{h'}
+ =\log(1-y)+\frac{y(2-y)}{2(1-y)}
+  -\frac{y^3}{2Q}\left(\frac{s}{1-y}+\frac{P'}P\right).
+\end{equation}
+In particular $f>0$ means that the mass increases with $h$.
+The first two terms have combined derivative $y^2/(2(1-y)^2)$. Thus
+\begin{align}
+ f'(y)&=\frac{y^2 T(y)}{2Q(1-y)^2P(y)^2},\label{eq:fp}\\
+ T(y)&=[Q-s(3-2y)]P^2
+ -(1-y)^2\bigl(3P'P+yP''P-y(P')^2\bigr).\label{eq:T}
+\end{align}
+The coefficient of $y^{2s+1}$ divided by $L^{2s}$ is
+$2s-3s-s(s-1)+s^2=0$. Hence $\deg T\le2s$.
+Identical vanishing would make the derivative of a rational function equal to
+$1/(1-y)$, impossible since a derivative of a rational function has zero residue
+at every finite pole. If $s=0$, then $T=Q$ and $f(0)=0$ by continuation,
+so $f>0$ on $(0,1)$.
+
+A linear bound on critical points also follows directly from the classical
+zero bound for exponential polynomials with real exponents \cite[p.~5]{AKR}.
+Multiplying \eqref{eq:f} by $2Q(1-y)P$ and setting $1-y=\ee^x$ gives a linear
+combination of $\ee^{jx}$ for $0\le j\le s+2$ and $x\ee^{jx}$ for $1\le j\le s+1$,
+with at most $2s+3$ real zeros counting multiplicity. It is $O(y^3)$ at zero.
+Equation~\eqref{eq:fp} supplies a polynomial for splitting the grid.
+
+\subsection{Cuts on the integer grid}\label{sec:cuts}
+
+Assume $s\ge1$. Map the distinct zeros of $T(\sqrt{Q/h})$ in $(b,c)$ to
+cuts. A zero at an integer $r$ gives $(r,r)$, and a zero in $(r,r+1)$ gives
+$(r,r+1)$. Merge identical cuts, even if several zeros lie in one gap.
+Process the cuts in lexicographic order, starting a block at $b$.
+For a cut $(i,j')$ end the current closed block at $i$ and begin the next one
+at $j'$. End the last block at $c$. A block can be a singleton. Every integer
+is covered, and a zero at an integer is shared by the two neighboring blocks.
+The open real interval of each block is free of zeros. There are at most
+$2s+1$ blocks, with $f$ strictly monotone as a function of $h$ on each
+nondegenerate block.
+
+One can find the cuts without rounding a computed approximation to any root.
+Form the Sturm chain of $T$ and $T'$ using negative remainders and positive
+rescalings. For a nonzero constant $T$ the chain has one term.
+Let $V(x^-)$ and $V(x^+)$ be its sign variations in the one-sided limits.
+If a chain member vanishes at $x$, use the first nonzero derivative, reversing
+its sign on the left for odd order. For $i<j'$ write $y_i=\sqrt{Q/i}$.
+By Sturm's theorem, the number of distinct zeros in the open $h$-interval
+$(i,j')$ is
+\begin{equation}\label{eq:sturm}
+ V(y_{j'}^+)-V(y_i^-).
+\end{equation}
+The order is reversed because $y$ decreases with $h$. The one-sided values
+exclude endpoint zeros. To see the count with repeated roots, divide the chain by
+the greatest common divisor of $T,T'$. This leaves variations unchanged
+away from its zeros. In the resulting chain consecutive terms have no common
+root, the last is constant, and at a zero of an intermediate term its neighbors
+have opposite signs. Thus intermediate zeros have no effect on the variation.
+The first term has only simple roots. At each such root the second term is
+a positive multiple of the derivative of the first, with the original root
+multiplicity contributing a positive factor. Hence the variation drops by
+one per distinct root in order of increasing $y$.
+
+Begin with $(b,c)$ if $b<c$. Discard an open interval with count zero.
+If its count is positive and its endpoints are consecutive integers, record
+that gap. Otherwise test the integer midpoint (rounded down) separately for
+a zero and process the two open subintervals.
+At every depth there are at most $2s$ disjoint intervals with positive count,
+so including their children costs $O((s+1)\log(2+\ceil H))$ node queries.
+Roots at $b,c$ already belong to the closed blocks.
+
+\subsection{Keeping all ties}
+
+At every algebraic node $0<1-y<1$, the number $\log(1-y)$ is transcendental by
+Hermite--Lindemann. The remaining terms in \eqref{eq:f} are algebraic, so
+$f$ cannot vanish at that node. On a block containing at most two integers
+retain them both. On a longer block use the signs of $f$ at its left and right
+endpoints, in order of increasing $h$.
+\begin{itemize}
+\item For two positive signs keep only the right endpoint. For two negative
+signs keep only the left.
+\item For a change from negative to positive the interior critical point
+is a minimum. Keep both endpoints.
+\item For a change from positive to negative, bisect by the derivative sign
+on the integers until two consecutive integers bracket the maximum. Keep both.
+\end{itemize}
+These rules follow by strict monotonicity of $f$ on the block, and require
+at most $O((s+1)\log(2+\ceil H))$ further queries. For arbitrary real moments
+the existence assertion still holds. At most two integers can maximize on
+each block by the same monotonicity, including when the critical point is an
+integer. We make no effective comparison assumption for arbitrary reals.
+
+Including the short multiplicities gives at most
+$(s-1)+2(2s+1)=5s+1$ scores for $s\ge1$. A global maximizer must maximize
+on its own branch at its own index. At most two finite candidates per $t$
+give \eqref{eq:counts}, with $Q=0$ handled separately.
+For $\Rset_j$ there is only the $t=0$ branch to search.
+If $0<u<1$ its two lists together with all extras give at most
+$(5k+1)+(5K+1)+3=10K$ scores. An integer mean gives at most $5K+1\le10K$.
+This proves \thm{thm:grid}.
+
+\subsection{A useful sign test}\label{sec:shortcut}
+
+Set $w_0=y/(2-y)$ and $\xi=w_0^2$. Using
+$\log(1-y)=-2\operatorname{atanh}w_0$ and
+$y(2-y)/(2(1-y))=2w_0/(1-w_0^2)$ gives
+\begin{equation}\label{eq:S}
+ \begin{aligned}
+ \frac{f(y)}{2w_0^3}&=S(\xi)-R_s(y),\\
+ S(\xi)&=\sum_{\ell\ge1}\frac{2\ell}{2\ell+1}\xi^{\ell-1},\qquad
+ R_s(y)=\frac{(2-y)^3}{4Q}\left(\frac{s}{1-y}+\frac{P'}P\right).
+ \end{aligned}
+\end{equation}
+For $0<\xi<1$ the coefficients give
+\begin{equation}\label{eq:Stail}
+ 0<S(\xi)-\frac23-\frac45\xi<\frac{\xi^2}{1-\xi}.
+\end{equation}
+Thus two algebraic comparisons often settle the sign even when the terms in
+\eqref{eq:f} nearly cancel. If $R_s$ is at most the lower approximation the
+sign is positive. If it is at least the upper approximation the sign is negative.
+Otherwise enclose the logarithm in~\eqref{eq:f}.
+
+\clearpage
+\section{Exact comparisons and bit complexity}\label{sec:bit}
+
+\begin{theorem}\label{thm:bit}
+For real algebraic $\lambda,v$ given by effective real algebraic representations,
+all maximizing laws and indices and the attainment and length questions in
+\thm{thm:main} are decidable. For rational inputs, let $B$ be 2 plus the
+total binary length of the reduced numerators and denominators of $\lambda,v$.
+On a Turing machine the bit cost of the exact answer using either list is
+$\operatorname{poly}(B+K)$, in the representation below. An additional
+decimal enclosure of absolute width at most $2\cdot10^{-d}$ for $F$, $d\ge1$,
+costs $\operatorname{poly}(B+K+d)$ in total.
+\end{theorem}
+
+This is polynomial in the input length for bounded numerical mean, with the
+requested precision counted separately. For unrestricted $K$ the bound is
+pseudopolynomial. Both laws and scores retain multiplicities in binary.
+Even the output of an expanded list of trials can exceed this bound.
+
+\subsection{Compact representation of central scores}
+
+Every score in the search has the form
+\begin{equation}\label{eq:score}
+ \mathcal S=\ee^{\lambda-a} A^{N_0}C,\qquad A>0,\quad C>0.
+\end{equation}
+Here $N_0$ is the multiplicity of a repeated parameter $p$, including a group
+of size one, and $A=1-p$. Write $r=p/(1-p)$. For a mixed branch use $N_0=h$
+and $p=y$ in \eqref{eq:mixed}. A translated Poisson alone has $N_0=p=0$.
+Then
+\begin{equation}\label{eq:Cmix}
+ C=\frac{j!}{\lambda^j}
+    \sum_{i=0}^{\min(N_0,s)}\binom{N_0}{i} r^i
+          \frac{a^{s-i}}{(s-i)!}.
+\end{equation}
+Equivalently the sum is the coefficient $c_s$ of $\ee^{az}(1+rz)^{N_0}$.
+From $c_{-1}=0,c_0=1$ use
+\[
+ (\ell+1)c_{\ell+1}=(a+(N_0-\ell)r)c_\ell+ar c_{\ell-1}.
+\]
+For finite sums let $b$ be the singleton parameter, using $b=0$ if all
+parameters are equal. In the latter case take $N_0=n$, otherwise $N_0=n-1$.
+For unequal singletons use the larger $p$. Then
+\begin{equation}\label{eq:Cfin}
+ C=\frac{j!}{\lambda^j}
+ \left((1-b)\binom{N_0}{s}r^s+b\binom{N_0}{s-1}r^{s-1}\right),
+\end{equation}
+omitting the second term when $s=0$ and using zero binomial coefficients
+outside their range. Both formulas follow by extracting the coefficient
+after factoring out the powers of $1-p$.
+
+With real algebraic inputs, all algebraic operations, floors, and signs in
+the Sturm and polynomial steps are effective. When intensities agree the
+algebraic factors in \eqref{eq:score} can be compared by finite algebraic
+arithmetic, even by expansion if necessary. With unequal intensities, equality
+is impossible by Hermite--Lindemann. Similarly the derivative tests in
+\eqref{eq:f} are nonzero at the tested nodes. Rational enclosures of the
+logarithms refined to convergence thus decide all remaining signs.
+This proves decidability. We now assume rational moments and bound the bit
+cost, including the case of equal scores.
+
+\subsection{Heights and coefficient lengths}\label{sec:height}
+
+Put $M=(K+1)(B+\log_2(K+2))$.
+The numbers $L,Q,H,n,h,N_0$ have $O(B)$-bit rational or integer representations
+whenever defined, since $K\le 2^B$ and the branch bounds use a constant
+number of arithmetic operations. Each law uses at most one square root
+of a positive rational. In \eqref{eq:finiteC} one may take
+$\sqrt{D/(mh)}$ as the common radical. Thus $a,A,C$ for one law belong
+to one real field of degree at most two. We write an element as
+$c_0+c_1\sqrt q$ with rational coordinates, reducing square radicands to the
+rational case. The coordinates of $a,p,b,r,A$ and the radicand $q$ have
+$O(B)$ bits by the explicit formulas, including inversion by conjugation.
+The same applies to the complemented construction in \eqref{eq:upper}.
+
+The coordinates of $C$ have $O(M)$ bits. Indeed take a common multiple $D_0$
+of the denominators of the bounded number of basic coordinates and $q$, of
+bit length $O(B)$. Each summand in \eqref{eq:Cmix} or \eqref{eq:Cfin}
+contains $O(K+1)$ factors. Reduction of the powers of the radical introduces
+at most $O(K+1)$ additional factors of $D_0$ in the denominator.
+The binomial coefficients have size at most $(1+N_0)^i$ with $i\le K$,
+and every $(s-i)!$ divides $s!$. Hence a single common denominator
+$D_0^{O(K+1)}s!$ suffices before multiplication by $j!/\lambda^j$.
+Numerators have the same bit bound by expansion and addition of at most
+$K+1$ terms. The argument applies to intermediate $c_\ell$ as well.
+
+For \eqref{eq:rec} take a common denominator $d_0$ for $L,Q$ and compute
+$d_0^\ell P_\ell$ as an integer polynomial. Each step multiplies the previous
+polynomials by degree-at-most-two polynomials with coefficient bits
+$O(B+\log(K+2))$. Submultiplicativity of the sum of absolute coefficients
+gives $O(M)$ coefficient bits for the cleared $P_s$ and then for $T$.
+At $y=\sqrt{Q/h}$, evaluating the even and odd parts by Horner's rule
+uses denominators of at most $O(K)$ powers of an $O(B)$-bit integer.
+The algebraic part of \eqref{eq:f} therefore has $O(M)$-bit coordinates.
+
+\subsection{Equality without expanding a huge power}\label{sec:equality}
+
+Let $x,y$ label two scores and abbreviate their exponents $N_0$ by $N_x,N_y$.
+If $a_x\ne a_y$ the scores are unequal. Suppose $a_x=a_y$.
+For identical bases and exponents it suffices to compare $C_x,C_y$.
+Otherwise swap the two so that $N_x\ge N_y$.
+
+\begin{lemma}\label{lem:smallpower}
+Under these assumptions $N_y\le K^2$.
+\end{lemma}
+\begin{proof}
+If the deterministic shifts differ, the smaller shift has $Q\ge1$.
+There $n=\ceil{L^2/Q}\le K^2$ and $h<H$ on a mixed branch.
+If the shifts coincide, a given positive intensity determines $h$ uniquely
+when $Q>0$ and gives just one candidate for $Q=0$.
+Two different finite candidates at the same shift are possible in
+$\Cset$ only if $t+n\in J$, so $n\le K$.
+Indeed $\Rset_j\subseteq\Cset$. For the reflected finite candidate put
+$n=K-t$. Its interior probabilities are equal or have one larger value, and
+$n-1<L<L^2/Q\le n$ by $Q<L$ and Cauchy--Schwarz. The other inclusions
+follow directly from the lists.
+\end{proof}
+
+For $U=c_0+c_1\sqrt q$ in a quadratic field let
+$\nu(U)=c_0^2-c_1^2q$. For a rational $U$ take $\nu(U)=U^2$.
+This agrees with the quadratic norm on rational elements.
+Equality of the scores implies
+\begin{equation}\label{eq:norm}
+ \nu(A_x)^{N_x}=\nu(A_y)^{N_y}\,\frac{\nu(C_y)}{\nu(C_x)} .
+\end{equation}
+For a common quadratic field use multiplicativity. For different quadratic
+fields an equal value of the algebraic products belongs to their intersection,
+which is rational. This also covers a rational candidate paired with an
+irrational one.
+
+When $N_x>0$ we have $0<\nu(A_x)<1$. For rational $A_x$ this is immediate.
+On a mixed branch the irrational case has norm $1-Q/h$.
+For a finite branch with one smaller probability, write
+$x_0=(L-(n-1)r_0)/n$, $y_0=(L+r_0)/n$ where
+$r_0=\sqrt{(nQ-L^2)/(n-1)}$. The conjugate of the repeated $y_0$ lies in
+$[x_0,y_0]$. With the smaller probability repeated, write
+$x_0=(L-r_0)/n$, $y_0=(L+(n-1)r_0)/n$ to see the same property for $x_0$.
+All endpoints are interior. When both exponents are zero both bases are 1,
+a case already settled.
+
+Write $D_x=\den(\nu(A_x))$, $D_y=\den(\nu(A_y))$ and
+$D_*=\den(\nu(C_y)/\nu(C_x))$, using reduced positive denominators.
+A nonpositive norm ratio excludes equality. Otherwise \eqref{eq:norm}
+requires
+\[
+ 2^{N_x}\le D_x^{N_x}\le D_y^{N_y}D_*.
+\]
+Indeed the left-hand norm power is in lowest terms after taking the power
+of its reduced fraction. With $\ell(D)$ the binary length of a positive
+integer, reject equality whenever
+\begin{equation}\label{eq:den}
+ N_x(\ell(D_x)-1)\ \ge\ N_y\ell(D_y)+\ell(D_*).
+\end{equation}
+The right side of \eqref{eq:den} is a strict upper bound on the base-two
+logarithm of $D_y^{N_y}D_*$. If this test is inconclusive,
+$\ell(D_x)-1\ge1$ and \lem{lem:smallpower} give $N_x=O(K^2B+M)$.
+Only then need one raise the norms to the indicated powers and, if these
+pass \eqref{eq:norm}, compare the original algebraic products exactly.
+Equality of norms alone is insufficient. Comparing two possibly different
+quadratic expressions reduces to moving one radical to the other side,
+checking signs before squaring, and testing an expression with one radical.
+All expansions made at this stage have polynomial bit length.
+
+\subsection{Bit cost of the Sturm calculations}\label{sec:sturmcost}
+
+Here we give details to account for coefficient growth in the remainder
+sequence. Let $P$ now denote the cleared nonconstant cutting polynomial $T$,
+of degree $d_1=O(K)$ with coefficient bit length $m_1=O(M)$.
+Use the Euclidean sequence starting with $P,P'$, taking negative remainders
+and positive rescalings to primitive integer polynomials.
+For a nonzero remainder $R_i$ after the first two members set
+$r=\deg R_{i-1}$. Extended division over the rationals gives
+\[
+ R_i=U_iP+V_iP',\qquad
+ \deg U_i=d_1-1-r,\quad \deg V_i=d_1-r,\quad \gcd(U_i,V_i)=1
+\]
+up to units. The degree formulas follow by induction from the degree of
+each quotient, the drop between the two preceding degrees. In the first
+step $U_i$ is constant. The determinant of successive coefficient pairs
+is a nonzero constant, proving coprimality.
+
+For any $U,V$ satisfying those degree upper bounds and $\deg(UP+VP')<r$,
+\[
+ (UV_i-U_iV)P=V_i(UP+VP')-V R_i
+\]
+has degree at most $d_1-1$. Hence the multiplier on the left vanishes.
+Coprimality and the exact degrees imply that $(U,V)$ is a scalar multiple
+of $(U_i,V_i)$. Thus the integer system setting the terms of degree at
+least $r$ in $UP+VP'$ to zero has a one-dimensional kernel. Take independent
+rows and use their signed maximal minors to obtain an integer generator
+over the rationals. The determinants have order $O(d_1)$ and bit size
+$O(d_1(m_1+\log(d_1+1)))$ by the determinant expansion. Multiplying by
+$P,P'$ and taking the primitive part preserves a polynomial bit bound
+for every completed remainder.
+
+During one pseudo-division, multiply by the absolute leading coefficient
+of the divisor and subtract the correctly signed shifted multiple to cancel
+the leading term. Removing positive content after a cancellation preserves
+the sign convention. There are at most $d_1+1$ cancellations, each increasing
+the bit length by at most the divisor's coefficient bit length plus a constant.
+Thus intermediate values too have polynomial size. Endpoint evaluations and
+the derivatives used for one-sided signs take polynomially many operations on
+polynomial-length integers. The same holds for the full search, by
+\thm{thm:grid} and $\log(2+\ceil H)=O(B)$.
+
+\subsection{Separation of unequal scores}\label{sec:separation}
+
+For the general principle of comparing products of a fixed number of large
+powers by logarithms, see Etessami, Stewart and Yannakakis
+\cite[Proposition~3.7(2)]{ESY} for integer bases. Here the bases can be
+quadratic. The difference of Poisson intensities is an additive algebraic
+constant, so we use the following inhomogeneous bound.
+
+Let
+\[
+ \Lambda=\beta_0+\sum_{i=1}^m\beta_i\log\alpha_i\ne0
+\]
+with nonzero $\alpha_i$ and nonzero chosen logarithms, the $\alpha_i$ and
+all $\beta_i$ in a number field of degree $D$.
+Write $h_{\rm abs}$ for absolute logarithmic height. For an algebraic number
+of degree $d'$ with primitive minimal polynomial of positive leading coefficient
+$c$ and conjugates $\gamma_i$, this height is
+$(\log c+\sum_i\log\max(1,|\gamma_i|))/d'$.
+Choose positive parameters satisfying
+\begin{align*}
+ V_i&\ge\max\{h_{\rm abs}(\alpha_i),|\log\alpha_i|/D,m/D\},&
+ V&=\max(1,V_1,\ldots,V_m),\\
+ 1<E&\le\min\{\exp(DV_i/m),\ee D V_i/|\log\alpha_i|\}\quad(1\le i\le m),&
+ W&\ge\max_{0\le i\le m}h_{\rm abs}(\beta_i).
+\end{align*}
+For $m\ge1$, Philippon and Waldschmidt~\cite[Theorem~2.1, pp.~282--283]{PW}
+give
+\begin{equation}\label{eq:PW}
+ -\log|\Lambda|<
+ c(m)D^{m+2}\Bigl(\prod_i V_i\Bigr)
+ (W+\log(EDV))\log(ED)(\log E)^{-m-1},
+\end{equation}
+where $c(m)\le 2^{8m+51}m^{2m}$. This version allows $\beta_0$ and does
+not require linear independence of the logarithms. We may take $E=\ee$ by
+the two lower bounds on $V_i$ involving $D$.
+
+For unequal scores use their log difference
+\begin{equation}\label{eq:Lambda}
+ \Lambda=a_y-a_x+N_x\log A_x-N_y\log A_y+\log C_x-\log C_y .
+\end{equation}
+Remove zero multiples and logarithms of 1, leaving at most four real
+logarithms in the sense of \eqref{eq:PW}. The compositum of the two fields
+has degree at most four. For a derivative test \eqref{eq:f} there is only
+one logarithm and an algebraic constant.
+
+To check the height assumptions explicitly, a quadratic expression of
+$O(M)$ coordinate bits satisfies a quadratic equation obtained by clearing
+denominators in $(X-c_0)^2-c_1^2q$. Its primitive minimal polynomial has
+leading coefficient at most $\exp(O(M))$ and all conjugates have the same
+size bound. For a nonzero value the norm, or the corresponding formula for
+the reciprocal, also bounds its magnitude below by $\exp(-O(M))$.
+These facts bound the heights and absolute real logarithms of all positive
+bases by $O(M)$. For a difference $a_y-a_x$, a common integer of $O(M)$
+bits makes both terms algebraic integers. Indeed one may use the product of
+their positive minimal-polynomial leading coefficients. The scaled difference
+has degree at most four and conjugates of size at most $\exp(O(M))$.
+Scaling back gives the same $O(M)$ height estimate. The same reasoning gives a lower magnitude bound for a
+nonzero algebraic constant. The integer coefficients have height
+$O(\log(1+N_x+N_y))=O(B)$.
+
+Thus $V_i,W=O(M)$ suffice. For both kinds of nonzero comparisons we obtain
+the convenient uniform bound
+\begin{equation}\label{eq:gap}
+ |\Lambda|\ge 2^{-O(M^5)} .
+\end{equation}
+When no logarithms remain, use just the algebraic lower bound.
+The potentially huge exponents enter \eqref{eq:PW} as coefficients of small
+logarithms. This avoids using the heights of expanded powers.
+An explicit separation bound can in principle also certify a zero by a
+sufficiently narrow enclosure containing zero. The norm test avoids working
+to such a worst-case precision on a tie.
+
+\subsection{Directed intervals and the displayed value}\label{sec:round}
+
+We detail one way to implement the comparisons within this bound.
+Enclose square roots by integer square roots on a dyadic grid.
+For a coordinate $c_0+c_1\sqrt q$ use enough extra places to absorb
+$|c_1|$ before rounding outward. For a positive argument, absolute precision
+$p+O(M)$ suffices for relative width $O(2^{-p})$ by the lower bound above.
+At each rational endpoint extract a power of two and use, for $1\le x\le2$,
+\[
+ \log x=2\sum_{i\ge0}\frac{z^{2i+1}}{2i+1},\qquad
+ z=\frac{x-1}{x+1}\in[0,1/3].
+\]
+After $m'=\ceil{p/3}$ terms the tail is at most $9^{-m'}\le2^{-p}$ by
+geometric summation. The same expansion gives $\log 2$.
+With directed fixed-point rounding at $p$ places, the power update multiplies
+by at most $1/9+O(2^{-p})$ and adds an error $O(2^{-p})$, so by geometric
+summation each power has error $O(2^{-p})$. Summation gives error
+$O((p+1)2^{-p})$. Early stopping when the next power has upper bound
+$2\cdot2^{-p}$ costs at most $5\cdot2^{-p}$ in the upper endpoint, since
+the remaining series is at most $9/4$ times that power.
+Restoring the power of two multiplies the error bound by $O(M+1)$.
+Equation~\eqref{eq:Lambda} costs at most a further factor $2^{O(B)}$.
+Hence doubling the working precision until strict separation takes at most
+$O(M^5+B)$ places, by \eqref{eq:gap}, once equality has been handled.
+The directed operations have polynomial bit cost at each precision.
+
+For the reported optimum, $F\ge1$ by the weighted average of the ratios, and
+\[
+ \log F\le\lambda+\log(j!)-j\log\lambda=O(M)
+\]
+at any attaining central index. The pure Poisson case is immediate.
+First enclose the winning logarithm to width below $1/2$.
+To exponentiate each endpoint, reduce its absolute value by a power of two
+to $[0,1]$, use the Taylor sum for the positive exponential and square
+back, taking a reciprocal for a negative argument. From any order $i\ge1$
+the remaining Taylor tail on $[0,1]$ is bounded by the last term, since the
+successive ratios are at most $1/(i+1)$. Taking $p+1$ terms beyond the
+constant suffices for a tail $O(2^{-p})$, with polynomial rounding loss.
+In the $O(\log(M+2))$ squarings the local error multipliers are bounded
+by twice the intermediate exponential plus a constant as long as the errors
+are below one. Their product is at most $\exp(O(M))$, since the intermediate
+arguments form a geometric progression of sum $O(M)$. Choosing
+$O(M+\log(M+2))$ extra bits with a sufficiently large constant keeps the
+errors below one throughout and absorbs this amplification.
+For the input logarithm include also the error factor $2^{O(B)}$ above.
+Thus polynomially many places in $B+K+d$ suffice for absolute width
+below $10^{-d}$ before outward decimal rounding, and at most $2\cdot10^{-d}$
+afterwards. This proves \thm{thm:bit}.
+
+\section{At most four scores for small means}\label{sec:small}
+
+\begin{theorem}\label{thm:small}
+Let $0<\lambda\le2$ and $\tau>0$ be feasible.
+For $\lambda\le1$ the unique maximizing law and its index are
+\begin{equation}\label{eq:small}
+ \Bern(\sqrt\tau)+\Poi(\lambda-\sqrt\tau),\qquad j=1,\qquad
+ F(\lambda,v)=\ee^{\sqrt\tau}\left(1-\sqrt\tau+\frac{\tau}{\lambda}\right).
+\end{equation}
+Finite attainment here is equivalent to $\tau=\lambda^2$.
+For $1<\lambda<2$ at most four scores suffice to recover every maximizing pair.
+At $\lambda=2$ at most three suffice. With algebraic moments the search uses
+$O(\log(2+\ceil{\lambda^2/\tau}))$ derivative signs and no Sturm chain.
+\end{theorem}
+
+We prove the reduction using the larger list $\Cset$ and the pair variation
+\eqref{eq:derivpair}, so it can be implemented independently of the individual
+lists. For the low-mean bound see \cite[Theorem~2]{DW}. The argument at index 1
+is a short adaptation of Yang's transfer at index 2~\cite{Yang}. For the range
+$1<\lambda\le2$ with $\tau/\lambda>1/2$, Yang's transfer and its endpoint
+discussion already restrict optimizers at 2 to at most two positive Bernoulli
+parameters. The calculation below treats the entire mixed branch, including
+$\tau/\lambda\le1/2$.
+
+\subsection{The mass at one}
+
+Suppose a maximizer at 1 has no deterministic success and has at least two
+positive probabilities. Take the largest two, $p\ge q>0$, and denote the
+others by $r_i$. With $a$ the current Poisson intensity, put
+$P_0=\ee^{-a}\prod_i(1-r_i)>0$. The derivative of the mass at 1 with respect
+to the pair sum $c$ at its initial value is, by \eqref{eq:derivpair},
+\[
+ -pqP_0\left(3-a-\sum_i\frac{r_i}{1-r_i}\right)<0 .
+\]
+Indeed
+\[
+ a+\sum_i\frac{r_i}{1-r_i}
+ \le\frac{\lambda-p-q}{1-q}\le2 .
+\]
+Decreasing the sum slightly is feasible even when $p=q$ or $a=0$.
+The product formula gives the left derivative also for the double root.
+The strict improvement is impossible.
+
+For $\tau<1$ there can be no unit parameter, so the sole positive parameter
+is $\sqrt\tau$ and the rest is Poisson. For $\tau\ge1$ the preceding
+argument forces a unit parameter \emph{in any maximizer at 1}. There can be
+only one by $\lambda\le2$ and $v>0$. If $\tau=1$ the maximizing law is
+$1+\Poi(\lambda-1)$, still the law in~\eqref{eq:small}.
+For $\tau>1$ and $1<\lambda<2$, removing the unit parameter leaves target
+zero and a positive square sum. If $a>0$, pair a zero with a positive
+interior trial and increase their sum slightly. On the open right-hand
+interval the product $d(c)$ is positive, so the constant coefficient of
+the derivative in \eqref{eq:derivpair} times the remaining factors is
+strictly positive. This would increase the mass at zero. Only a finite law
+remains, necessarily $1+\A(\lambda-1,\tau-1)$ by \secs{sec:finite}.
+
+For $\lambda<1$ the other center 0 cannot win, as shown after \thm{thm:main}.
+For $\lambda=1$ the integer-mean result applies. Evaluating the score at 1
+gives \eqref{eq:small} and the intensity gives the attainment condition.
+
+\subsection{Other possibilities at two}
+
+Let $1<\lambda\le2$. If a maximizer at 2 contains a deterministic success,
+its removal leaves a maximizer at 1 with mean $\lambda-1\in(0,1]$.
+The preceding argument, allowing also zero residual square sum, leaves
+at most one positive interior probability $p$. If $a>0$, pair that trial
+with the unit probability, taking $p=0$ if absent. Increase their sum
+slightly. In the open right-hand neighborhood $d(c)>0$ and $0<a(c)\le1$.
+For $0<b\le1$,
+\[
+ [z^2]\,\ee^{b(z-1)}(z-1)^3
+ =\pi_b(2)(-1+6/b-6/b^2)<0 .
+\]
+Thus \eqref{eq:derivpair} increases the mass at 2.
+We are left with $1+\Bern(\lambda-1)$, precisely the boundary
+$1<\lambda<2$, $\tau=1+(\lambda-1)^2$.
+
+For $t=0$ a possible finite law must be $\A(\lambda,\tau)$.
+Indeed the orders of multiplicities coincide when $n=2$, and for $n\ge3$
+the reverse order with the smaller probability repeated requires $s=n$,
+impossible at $s=2$. For $n\ge3$ a repeated larger probability satisfies
+$y<\lambda/(n-1)\le1$, and for $n=2$ the larger root reaches 1 only on
+the boundary just handled. This gives at most one finite score at 2.
+The small-mean procedure can retain this finite score even at $\lambda=2$,
+where \thm{thm:main} already excludes it.
+
+\subsection{Unimodality on the mixed branch at two}\label{sec:peak}
+
+It remains to search \eqref{eq:mainmixed} at $j=2$.
+Write $L=\lambda$, $Q=\tau$ and interpolate between the first and last
+legal integers, including the interval from 1 to 2 when present.
+For $h\ge1$ the falling factorial $h(h-1)$ is nonnegative and $a>0$,
+so the positivity argument for $P_2$ still applies. Put
+\[
+ U=L(1-y)+Q,\quad P_2=U^2-Q,\quad d_1=U-1,\quad \xi=(y/(2-y))^2 .
+\]
+From \eqref{eq:S}, after multiplying by $1-\xi>0$, the sign of the
+derivative in $h$ is that of $\widetilde S-\widetilde R$, where
+\begin{equation}\label{eq:tilde}
+ \widetilde S=(1-\xi)S(\xi),\qquad
+ \widetilde R=\frac{2(2-y)d_1}{U^2-Q}.
+\end{equation}
+The coefficients of $\widetilde S$ as a power series in $\xi$ are $2/3$
+followed by strictly positive successive differences of $2\ell/(2\ell+1)$.
+Their sum is 1. Thus $\widetilde S$ increases strictly with $y$ and is
+less than 1. Also $U<L\le2$ since $y>Q/L$.
+
+If $Q\ge1$, then $0<d_1<1$ and
+$d_1-2(1-y)\le Q-1$. Consequently
+$d_1(d_1-2(1-y))\le Q-1$, equivalently $\widetilde R\ge1$.
+The mass decreases strictly with $h$. Only the first legal integer is needed.
+
+For $Q<1$, at any zero of $\widetilde S-\widetilde R$ we have
+$d_1>0$ and $U^2-Q>2(2-y)d_1$. At such a point,
+\begin{align*}
+ -\tfrac12 (U^2-Q)^2\frac{\dd\widetilde R}{\dd y}
+ &=d_1(U^2-Q)+(2-y)L(1-Q-d_1^2)\\
+ &>(2-y)\bigl((2-L)d_1^2+L(1-Q)\bigr)>0.
+\end{align*}
+Every zero therefore crosses strictly from negative to positive in $y$.
+Two such zeros are impossible, since a positive value to the right of the
+first would have to reach zero from above before the negative values to
+the left of the second. As $y$ decreases in $h$, the mass is strictly
+monotone or first strictly increasing and then strictly decreasing.
+With algebraic inputs the endpoint signs and, if needed, integer bisection
+leave at most two scores. Empty or singleton ranges are immediate.
+Counting one possible score at 1 when $\lambda<2$, one finite score at 2 and
+at most two mixed scores at 2 proves \thm{thm:small}.
+
+\section{Prescribing a large optimizing multiplicity}\label{sec:asymp}
+
+In Yang's local two-moment result~\cite{Yang}, optimal multiplicities grow
+with the mean. Here the mean stays bounded and any limiting fraction of
+the range in~\eqref{eq:mainmixed} is possible. Put
+\begin{equation}\label{eq:L0}
+ L_0=3-\sqrt3,\qquad c_{\min}=-L_0/12,\qquad
+ \zeta_c=\frac{2c+2+1/\sqrt3}{3}.
+\end{equation}
+
+\begin{theorem}\label{thm:asymp}
+Write $Q=\tau$, $L=\lambda$ and $H=L^2/Q$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Fix $c>c_{\min}$ and let $Q\downarrow0$ with
+$L=L_0+cQ+O(Q^2)$. For all sufficiently small $Q$, every maximizing pair
+has $j=2$ and law $X_h$ from \eqref{eq:mainmixed}, with
+\[
+ h=\frac{1}{Q\zeta_c^2}+O(1),\qquad
+ \frac hH\ \longrightarrow\ \frac{1}{L_0^2\zeta_c^2}\in(0,1).
+\]
+These limits range over $(0,1)$ as $c$ varies. For algebraic moments
+the maximizing law is unique. Both finite models are feasible and
+neither attains the supremum.
+\item For every fixed $\theta\in(0,1)$ and every sufficiently large integer
+$m$, there are rational $\lambda_m,v_m$ of total binary length $O(\log m)$
+with unique maximizing pair $(X_m,2)$ and $m/H_m\to\theta$, where
+$H_m=\lambda_m^2/(\lambda_m-v_m)$. For fixed rational
+$\alpha=L_0\sqrt\theta$ the construction uses only rational arithmetic
+and integer square roots.
+\end{enumerate}
+\end{theorem}
+
+This excludes a rule that keeps only multiplicities within a bounded distance
+of either endpoint. The result makes no assertion at $c=c_{\min}$.
+
+\subsection{The index and the third difference}
+
+For $Q$ small we have $0<Q<1$ and $1<L<2$. Every law has $t=0$.
+With $w=z-1$, introduce the normalized differences
+\[
+ c_{r,j}(L)=\frac{[z^j]\ee^{Lw}w^r}{\pi_L(j)},\qquad
+ C_r(L)=c_{r,2}(L)=(-1)^r\left(1-\frac{2r}L+\frac{r(r-1)}{L^2}\right).
+\]
+These are Charlier coefficients in the convention of
+\cite[eqs.~(2.1), (2.6)]{ZH}.
+Uniformly over the admissible laws, $\max_i p_i\le\sqrt Q$ and
+$\sum_i p_i^3\le Q^{3/2}$. On $|z|\le1$, expand the logarithms of
+$1+p_i w$ at increment zero. Since $|p_i w|\le2\sqrt Q$, the geometric
+tail bound gives uniformly
+\[
+ \log\E z^X=Lw-\tfrac12 Qw^2+O(Q^{3/2}).
+\]
+Exponentiating and extracting coefficients, with the error controlled by
+Cauchy's formula, gives
+$r_j=1-\tfrac12 Qc_{2,j}(L)+O(Q^{3/2})$ for $j=1,2$.
+Consequently
+\[
+ r_2-r_1=Q(L-1)/L^2+O(Q^{3/2})>0
+\]
+for every admissible law once $Q$ is small. Only index 2 can maximize.
+
+The coefficient $C_3(L)=-1+6/L-6/L^2$ vanishes at $L_0$ in $(1,2)$.
+Using $L_0^2=6L_0-6$ gives
+\begin{equation}\label{eq:Ch}
+ C_3'(L_0)=C_4(L_0)=A_0=\frac{2\sqrt3}{L_0^2}>0,\qquad
+ C_5(L_0)=-A_0(2+1/\sqrt3).
+\end{equation}
+
+\subsection{Locating the continuous peak}
+
+As before take $y=\sqrt{Q/h}$. Define
+\begin{align*}
+ V(y,w)&=\frac{\log(1+yw)-yw}{y^2}
+       =-\frac{w^2}{2}+\frac{yw^3}{3}-\frac{y^2w^4}{4}+\cdots,\\
+ M(L,Q,y)&=\frac{[z^2]\exp(Lw+QV(y,w))}{\pi_L(2)},\\
+ G(L,Q,y)&=\frac{[z^2]\exp(Lw+QV(y,w))\,\partial_yV(y,w)}{\pi_L(2)}.
+\end{align*}
+At $y=0$ use the removable value. The power series and its derivatives
+converge uniformly on $|z|\le1$ for $|y|$ sufficiently small.
+Thus $M,G$ are real analytic near $(L_0,0,0)$ and $M_y=QG$.
+At legal integer nodes $M$ is the mixed score.
+Expanding in $Q,y$ uniformly for $L$ near $L_0$ gives
+\begin{equation}\label{eq:G}
+ G=\frac{C_3(L)}3-\frac{Q C_5(L)}6-\frac{y C_4(L)}2
+       +O((|Q|+|y|)^2).
+\end{equation}
+The term linear in $Q$ comes from $(-w^2/2)(w^3/3)$.
+We have $G_y(L_0,0,0)=-A_0/2<0$. By continuity, $-G_y$ is bounded
+above and below by positive constants on the whole shrinking interval
+$Q/L\le y\le\sqrt Q$ along our family. For bounded $\zeta$,
+\begin{equation}\label{eq:zeta}
+ G(L,Q,Q\zeta)=\tfrac12 Q A_0(\zeta_c-\zeta)+O(Q^2).
+\end{equation}
+The condition $c>c_{\min}$ is equivalent to $\zeta_c>1/L_0$.
+At $Q/L$ the sign is positive by \eqref{eq:zeta}, and at $\sqrt Q$
+it is negative by the linear $y$ term of \eqref{eq:G}.
+The unique zero, by the derivative bound and \eqref{eq:zeta} at
+$\zeta=\zeta_c$, satisfies
+\begin{equation}\label{eq:yopt}
+ y_*=Q\zeta_c+O(Q^2),\qquad h_*=Q/y_*^2=1/(Q\zeta_c^2)+O(1).
+\end{equation}
+The peak is strict on both sides, whether parametrized by $y$ or by $h$.
+Since $h_*/H$ tends to a number in $(0,1)$, both adjacent roundings
+$\floor{h_*},\ceil{h_*}$ are legal for small $Q$ and include every
+maximizing integer on this branch.
+
+\subsection{Separating the finite candidates}\label{sec:gapfinite}
+
+Any finite maximizer here must have $n=\ceil{L^2/Q}$ positive entries.
+We compare all vectors of this length and the prescribed moments.
+Let $S_r=\sum_i p_i^r$, $\mu=L/n$ and $\delta_i=p_i-\mu$. Then
+\[
+ \sum_i\delta_i^2=Q-L^2/n\le Q/n=O(Q^2),\qquad
+ \mu/Q=1/L_0+O(Q).
+\]
+In particular $\max_i p_i=O(Q)$, and $\sum_i\delta_i=0$ gives
+\begin{align*}
+ S_3-\mu Q&=2\mu\sum_i\delta_i^2+\sum_i\delta_i^3=O(Q^3),\\
+ S_4-\mu^2 Q&=\sum_i p_i^2\delta_i^2+2\mu(S_3-\mu Q)=O(Q^4).
+\end{align*}
+For the mixed candidates rounding $h_*$, $S_r=Qy^{r-2}$ for $r\ge2$,
+and $y/Q=\zeta_c+O(Q)$ by \eqref{eq:yopt}. In both cases we obtain
+\begin{equation}\label{eq:Sr}
+ S_3/Q^2=\zeta+O(Q),\qquad S_4/Q^3=\zeta^2+O(Q),\qquad S_5=O(Q^4),
+\end{equation}
+with $\zeta=1/L_0$ for the finite vectors and $\zeta=\zeta_c$ for the
+rounded mixed candidates.
+
+Subtract the common approximation $I(L,Q)=[z^2]\ee^{Lw-Qw^2/2}/\pi_L(2)$
+of \cite[\S5.1]{ZH} from each score.
+Expanding the logarithm through $w^4$ and then exponentiating on $|z|\le1$
+gives
+\begin{equation}\label{eq:I}
+ r_2-I(L,Q)
+ =\frac{S_3}3\left(C_3(L)-\frac Q2 C_5(L)\right)
+   -\frac{S_4}4 C_4(L)+O(Q^4).
+\end{equation}
+Indeed, the logarithmic tail is $O(S_5)$ by $\max_i p_i=O(Q)$,
+and the quadratic error from exponentiating the cubic and quartic terms
+is $O(S_3^2)=O(Q^4)$. The further errors $Q^2 S_3$ and $Q S_4$ from
+the common factor are of the same order. The errors remain uniform after
+coefficient extraction since $\pi_L(2)$ is bounded away from zero.
+
+By \eqref{eq:Ch} and \eqref{eq:Sr} the right side of \eqref{eq:I} is
+$Q^3\Phi_c(\zeta)+O(Q^4)$, where
+\[
+ \Phi_c(\zeta)=
+ \frac{2c C_3'(L_0)-C_5(L_0)}6\,\zeta-\frac{A_0}4\zeta^2 .
+\]
+The vertex is at $\zeta_c$. Thus either rounding beats each such finite vector by
+\begin{equation}\label{eq:asympgap}
+ \frac{A_0}{4}(\zeta_c-1/L_0)^2Q^3+O(Q^4)>0 .
+\end{equation}
+This comparison is restricted to the length forced for finite maximizers.
+Longer finite laws can still approach the supremum arbitrarily closely.
+Theorem~\ref{thm:main} and Corollary~\ref{cor:unique} give part (i)
+of \thm{thm:asymp}, since $1/(L_0^2\zeta_c^2)$ decreases continuously
+from 1 to 0 as $c$ ranges from $c_{\min}$ to infinity.
+
+\subsection{Forcing a particular integer}\label{sec:force}
+
+Fix $\theta\in(0,1)$ and put $\alpha=L_0\sqrt\theta$.
+For each sufficiently large integer $m$ take
+\[
+ y_m=\frac{\floor{\alpha m^2}}{m^3},\qquad Q_m=m y_m^2.
+\]
+For rational $\alpha$ we can instead take $y_m=\alpha/m$.
+In either case $Q_m\sim\alpha^2/m$ and
+$y_m/Q_m=1/\alpha+O(m^{-2})$. We now select the mean, temporarily writing
+$y=y_m$, $Q=Q_m$.
+
+Using \eqref{eq:S} and $U=L(1-y)+Q$ gives
+\begin{equation}\label{eq:R2}
+ R_2(y)=\frac{(2-y)^3(U-1)}{2(1-y)(U^2-Q)},\qquad
+ G(L,Q,y)=-\frac{4M(L,Q,y)}{(2-y)^3}\bigl(S(\xi)-R_2(y)\bigr),
+\end{equation}
+where $\xi=(y/(2-y))^2$. The second identity follows from
+$M_y=M f(y)h'(y)$ and $h'=-2Q/y^3$. At these small $y$ the interpolated
+score and the analytic expression for $M$ agree by expanding
+$\exp(Lw+QV)$.
+Put $S_0=2/3+4\xi/5$ and
+\begin{equation}\label{eq:target}
+ b=\frac{2(1-y)S_0}{(2-y)^3},\quad
+ \Delta=1-4b(1-bQ),\quad
+ U_0=\frac{1-\sqrt\Delta}{2b},\quad
+ L^\circ=\frac{U_0-Q}{1-y}.
+\end{equation}
+Here $U_0$ is the smaller root of $bU^2-U+1-bQ=0$, exactly the equation
+$R_2=S_0$. Since $b\to1/6$ and $\Delta\to1/3$, we have
+$L^\circ\to L_0$. The point lies in the mixed range for large $m$ since
+$m Q_m\to\alpha^2<L_0^2$. By \eqref{eq:Stail},
+$G(L^\circ,Q_m,y_m)=O(\xi^2)=O(Q_m^4)$.
+
+Round $\sqrt\Delta$ down to the $m^{-5}$ grid and then round the implied
+mean down to the $m^{-3}$ grid. Explicitly take
+\[
+ d_m=\frac{\left\lfloor\sqrt{\lfloor m^{10}\Delta\rfloor}\right\rfloor}{m^5},
+ \qquad
+ L_m=\frac1{m^3}\left\lfloor
+ \frac{m^3}{1-y}\left(\frac{1-d_m}{2b}-Q\right)\right\rfloor .
+\] Since $2b(1-y)$ stays bounded away from zero, this gives
+$|L_m-L^\circ|\le2m^{-3}$ for large $m$. Set
+$\lambda_m=L_m$, $v_m=L_m-Q_m$. They are feasible for large $m$ by
+\eqref{eq:feas}. Boundedness of $G_L$ gives
+\[
+ G(L_m,Q_m,y_m)=O(Q_m^3).
+\]
+By \eqref{eq:G} and $C_3'(L_0)>0$ we first get $L_m-L_0=O(Q_m)$.
+Substituting once more and using $y_m/Q_m=1/\alpha+O(m^{-2})$ yields
+\[
+ L_m=L_0+cQ_m+O(Q_m^2),\qquad
+ c=\frac{3/\alpha-2-1/\sqrt3}{2}>c_{\min}.
+\]
+Thus part (i) applies. The lower bound on $-G_y$ gives
+$|y_*-y_m|=O(Q_m^3)$. The two neighbors $m\pm1$ have distances from $y_m$
+equal to
+\[
+ y_m\left|\sqrt{m/(m\pm1)}-1\right|=\Theta(Q_m^2).
+\]
+Taylor's theorem and $M_{yy}=Q_mG_y$ bound the score loss from the continuous
+peak above and below by positive constants times $Q_m|y-y_*|^2$.
+Thus the loss for $m$ is $O(Q_m^7)$ and for each neighbor it is
+$\Theta(Q_m^5)$. The strict monotonicity on each side of the peak rules out
+all more distant integers. The maximizing multiplicity is exactly $m$, and
+$m/H_m=mQ_m/L_m^2\to\theta$.
+
+All output numerators and denominators are bounded by fixed powers of $m$
+up to constant factors, hence require $O(\log m)$ bits. For general real
+$\theta$ this is an existence construction using $\floor{\alpha m^2}$.
+It makes no assumption that arbitrary real numbers are computable.
+This completes the proof of \thm{thm:asymp}.
+
+\section{Two large examples with independent checks}\label{sec:giant}
+
+The asymptotic theorem leaves its threshold unspecified. We give two
+particular rational examples for which short interval checks suffice
+independently of that threshold. Continue to write $L=\lambda$ and $Q=\tau$,
+so $v=L-Q$.
+
+\paragraph{Example A.}
+Take $D=10^{80}$, $Q=1/D$ and
+$L=3-\floor{\sqrt3\,D^2}/D^2+1/D$. This follows the family with $c=1$.
+The unique maximizing pair is $(X_h,2)$ with
+\begin{equation}\label{eq:giant}
+ \begin{aligned}
+ h={}&4295504869013682682653108149546091302581\cdot10^{40}\\
+    &{}+9559310862733559979433790782366154264337 .
+ \end{aligned}
+\end{equation}
+
+\paragraph{Example B.}
+Take $m=10^{80}+12345$, $\alpha=1$, $y_m=1/m$ and $Q=1/m$.
+Use \eqref{eq:target} with the specified two downward roundings
+in \secs{sec:force}. The unique maximizing pair is $(X_m,2)$.
+In both examples the strict closure attains the maximum and both finite
+models have only a supremum.
+
+\subsection{Reduction to five alternatives}
+
+Here $5/4\le L\le13/10$, $0<Q\le1/100$ and $1<h-1<h+1<H$ for the proposed
+integer $h$ (set $h=m$ for B). The only shift is zero.
+For the mixed interpolation $0<y\le1/10$, $9/8\le U=L(1-y)+Q\le131/100$
+and $\xi\le1/361$. For $j=1$, \eqref{eq:S} gives
+\[
+ S(\xi)\le\frac{361}{360}<
+ \frac{(19/10)^3}{4(131/100)}
+ \le R_1(y)=\frac{(2-y)^3}{4(1-y)U}.
+\]
+The mixed maximum at 1 therefore occurs at $h=1$.
+For $j=2$, $S(\xi)$ increases in $y$ and \eqref{eq:R2} gives
+\begin{align*}
+ \frac{\dd}{\dd y}\log R_2(y)
+ &=-\frac3{2-y}-\frac{L}{U-1}+\frac1{1-y}+\frac{2LU}{U^2-Q}\\
+ &\le-\frac32-\frac{5/4}{31/100}+\frac{10}9+
+       \frac{2(13/10)(131/100)}{(9/8)^2-1/100}<0 .
+\end{align*}
+Thus $S-R_2$ decreases strictly with $h$. We check that its signs at
+$h-1,h+1$ are positive and negative respectively. Every other mixed
+score at 2 is then bounded by the larger of the two neighboring scores.
+Since $n=\ceil H>2$, the only finite law in $\Cset$ is $\A(L,Q)$.
+This leaves five comparison scores, the two neighbors, the mixed maximum
+at 1, and both scores of that finite law.
+
+\subsection{Reproducible rational inequalities}\label{sec:certificate}
+
+Here are the formulas and precision for verifying the numerical claims
+without the Sturm computations or evaluating any logarithm.
+Write $E_0(x)=\sum_{\ell\ge0}x^\ell/(\ell+2)$, so
+$\log(1-x)=-x-x^2E_0(x)$ for $0\le x<1$.
+At a mixed node with $y=\sqrt{Q/h}$ write $r=L+Q/(1-y)$.
+The two scores, in order of increasing index, are
+\begin{equation}\label{eq:directmixed}
+ \ee^{-Q E_0(y)}\frac rL,\qquad
+ \ee^{-Q E_0(y)}\frac{r^2-Q/(1-y)^2}{L^2}.
+\end{equation}
+These follow by taking the first two coefficients of
+$\ee^{az}(1+yz/(1-y))^h$.
+For the finite vector let $x$ be its single smaller probability and
+$y$ its repeated probability of multiplicity $b$. Use $x=0$, $b=n$
+in the equal case. Put $u_0=x/(1-x)$, $v_0=y/(1-y)$ and
+$A=\exp(-x^2E_0(x)-by^2E_0(y))$. Its two scores are
+\begin{equation}\label{eq:directfinite}
+ A\frac{u_0+bv_0}L,\qquad
+ A\frac{2bu_0v_0+b(b-1)v_0^2}{L^2}.
+\end{equation}
+
+For A and B respectively take scale $T=10^{672}$ and $10^{680}$.
+Use exact rational input construction and integer floors, then enclose
+each rational $q$ by $[\floor{Tq},\ceil{Tq}]/T$ and $\sqrt q$ by
+$[b_1,b_1+1]/T$ with $b_1=\floor{\sqrt{\floor{T^2q}}}$.
+Use interval addition and subtraction, round the extreme endpoint products
+outward to this grid after multiplication, and divide by multiplying by
+the outward-rounded reciprocal of a positive interval. For \eqref{eq:R2}
+use \eqref{eq:Stail}. In \eqref{eq:directmixed}--\eqref{eq:directfinite} use
+\[
+ 0\le E_0(x)-\sum_{\ell=0}^{15}\frac{x^\ell}{\ell+2}
+       \le\frac{x^{16}}{1-x},\qquad
+ \sum_{i=0}^{7}\frac{(-w)^i}{i!}\le\ee^{-w}
+       \le\sum_{i=0}^{6}\frac{(-w)^i}{i!}\quad(0\le w\le1).
+\]
+The second enclosure follows by alternating terms. Check its argument
+range and all denominators before use. Powers in $E_0$ are built successively
+from 1, and the exponential term of order $i$ is the preceding term times
+$-w$ divided by $i$.
+
+\begin{samepage}
+For brevity put $D_i=S(\xi_i)-R_2(y_i)$ at node $i$ and
+$W=r_2(X_h)$ at the proposed $h$. The following are strict lower bounds
+from the indicated interval operations. The two signs and five positive
+differences certify the claims.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Example A & Example B\\
+\midrule
+$D_{h-1}$             & $2.74\cdot10^{-160}$ & $1.07\cdot10^{-160}$\\
+$-D_{h+1}$            & $4.90\cdot10^{-160}$ & $1.07\cdot10^{-160}$\\
+$W-r_1(X_1)$          & $1.66\cdot10^{-81}$  & $1.66\cdot10^{-81}$\\
+$W-r_1(\A(L,Q))$      & $1.66\cdot10^{-81}$  & $1.66\cdot10^{-81}$\\
+$W-r_2(\A(L,Q))$      & $2.92\cdot10^{-241}$ & $2.40\cdot10^{-242}$\\
+$W-r_2(X_{h-1})$      & $7.38\cdot10^{-401}$ & $1.34\cdot10^{-401}$\\
+$W-r_2(X_{h+1})$      & $2.65\cdot10^{-400}$ & $1.34\cdot10^{-401}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+The resulting positive gaps apply to the other central entries of $\Cset$.
+The fixed-moment finite approximations in \secs{sec:poi} preclude any such
+uniform gap to all other admissible laws.
+
+\subsection{Implementation and scope}
+
+The Python 3.10+ program \texttt{fast\_moments.py} uses the standard library
+and returns all global maximizing pairs for rational moments.
+Its default mode (C1) uses $\Cset$,
+\texttt{-{}-refined} (D1) uses $\Rset_j$, and \texttt{-{}-small} (F5)
+uses \thm{thm:small}. Scores are returned in the form \eqref{eq:score}.
+In A the default list before searching has more than $3\cdot10^{80}$ central
+scores. The saved run retained seven, using 270 Sturm nodes and 271 derivative
+nodes. Example B retained six scores. Both runs requested at most 3072
+fractional bits, excluding internal guard bits. These are run-specific counts.
+
+The companion \texttt{RUN.md} gives the commands. Replaying
+\texttt{examples/interior80.json} and \texttt{examples/target80.json}
+with \texttt{-{}-verify} recomputes all fields using the optimizer.
+The separate \texttt{check\_giant.py} implements the inequalities above,
+checks the exact parameter and score expressions, the displayed interval
+and attainment flags, and imports no optimizer code. The two checks share
+the mathematical classification. The independent check is specific to these
+families and does not verify the search trace.
+The implementation accepts rational inputs only. Its resources depend on
+the expanded rational bit lengths, the numerical mean and the requested
+output precision. Host limits on memory and integer-to-decimal conversion
+also apply.
+
+
+\begin{thebibliography}{DLMF}
+\small
+\setlength{\itemsep}{.46em}
+\bibitem[AKR]{AKR}
+J.~M. Aldaz, O. Kounchev and H. Render.
+Bernstein operators for exponential polynomials.
+\emph{Constructive Approximation} \textbf{29} (2009), 345--367.
+\href{https://arxiv.org/abs/0805.1618v1}{arXiv:0805.1618v1}.
+
+\bibitem[A]{Anon}
+Anonymous. A variance bound for Poisson-binomial density ratios.
+Evidence Press, version 0.1.0-candidate, 3 November 2026.
+\href{https://doi.org/10.5281/zenodo.23913938}{Zenodo 23913938}.
+\href{https://github.com/ipitchford/poisson-binomial-density-ratio/blob/v0.1.0-candidate/poisson_binomial_density_ratio.tex\#L769-L772}{Question in \S8}.
+
+\bibitem[DLMF]{DLMF}
+NIST Digital Library of Mathematical Functions.
+Charlier polynomials,
+\href{https://dlmf.nist.gov/18.23.E5}{eq.~18.23.5},
+\href{https://dlmf.nist.gov/18.22.E2}{eq.~18.22.2} and
+\href{https://dlmf.nist.gov/18.22.T1}{Table~18.22.1}.
+
+\bibitem[DW]{DW}
+L. D\"umbgen and J.~A. Wellner.
+The density ratio of Poisson binomial versus Poisson distributions.
+\emph{Statistics \& Probability Letters} \textbf{165} (2020), 108862.
+\href{https://doi.org/10.1016/j.spl.2020.108862}{Journal article}.
+\href{https://arxiv.org/abs/1910.03444v4}{arXiv:1910.03444v4}.
+
+\bibitem[E]{EDGE}
+EDGE Public. Poisson density ratios of heterogeneous Bernoulli sums.
+Finite bounds, large-mean stability, and sharp second-order losses.
+Public research manuscript \#208, commit \texttt{d27b2509}.
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/d27b2509be22992211634793683041bf26fa37d1/papers/sharp-poisson-binomial-density-ratio/paper.en.md\#L642-L753}{Part III, \S2}.
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/d27b2509be22992211634793683041bf26fa37d1/papers/sharp-poisson-binomial-density-ratio/paper.en.md\#L1517}{Part IV, \S11}.
+
+\bibitem[ESY]{ESY}
+K. Etessami, A. Stewart and M. Yannakakis.
+A note on the complexity of comparing succinctly represented integers,
+with an application to maximum probability parsing.
+\href{https://arxiv.org/abs/1304.5429v3}{arXiv:1304.5429v3} (2014).
+
+\bibitem[G]{Gnedin}
+A. Gnedin. Cross modality of the extended binomial sums.
+\href{https://arxiv.org/abs/2408.06477v1}{arXiv:2408.06477v1} (2024).
+
+\bibitem[H]{He}
+Z. He. Poisson-binomial density ratios: modes, square-root bounds and the
+sharp edge constant. World Research State, 13 December 2026.
+\href{https://worldresearchstate.com/research/papers/WRS-P009124/v/1/}{WRS-P009124-v1}.
+\href{https://worldresearchstate.com/research/papers/WRS-P009124/v/1/paper.pdf\#page=2}{Theorem~2.1 and eq.~(2)}.
+
+\bibitem[KKR]{KKR}
+A. Kova\v{c}ec, S. Kuhlmann and C. Riener.
+A note on extrema of linear combinations of elementary symmetric functions.
+\emph{Linear and Multilinear Algebra} \textbf{60} (2012), 219--224.
+Theorem numbering follows
+\href{https://arxiv.org/abs/1103.0430v2}{arXiv:1103.0430v2}.
+
+\bibitem[MM]{MM}
+S. Mani and P. Mittal.
+Beyond the square-root barrier: sharp coefficient inequalities and extremal rooted forests.
+\href{https://hexagonmath.org/2612.05296v1}{Hexagon 2612.05296v1} (2026).
+
+\bibitem[M]{Mattner}
+L. Mattner. Extreme expectations of Bernoulli convolutions given their first few
+moments are attained at shifted convolutions of as few binomials.
+\href{https://arxiv.org/abs/2204.06040v1}{arXiv:2204.06040v1} (2022).
+
+\bibitem[PW]{PW}
+P. Philippon and M. Waldschmidt. Lower bounds for linear forms in logarithms.
+In \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, pp.~280--312.
+\href{https://doi.org/10.1017/CBO9780511897184.019}{Chapter~18}.
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/Durham1986PW.pdf\#page=2}{Author's scan, Theorem~2.1}.
+
+\bibitem[Sc1]{SchConc}
+S. Schubr. Strict concavity of optimal standardized Bernoulli point probabilities.
+LO-2026-0354, edition 1 (2026).
+\href{https://doi.org/10.5281/zenodo.24735015}{Zenodo 24735015}.
+
+\bibitem[Sc2]{SchStd}
+S. Schubr. Maximizers and strict concavity of optimal standardized Bernoulli
+point probabilities. LO-2026-0352, edition 3 (2026).
+\href{https://doi.org/10.5281/zenodo.25644973}{Zenodo 25644973}.
+
+\bibitem[Sc3]{SchPS}
+S. Schubr. Real-rooted polynomials and Bernoulli sums with prescribed power
+sums: simultaneous extremisers beyond sums of functions.
+LO-2026-0723, edition 1 (2026).
+\href{https://doi.org/10.5281/zenodo.25555026}{Zenodo~25555026}.
+
+\bibitem[Y1]{Yang}
+Y.-G. Yang. The sharp square-root constant for Poisson-binomial density ratios.
+\emph{Inequality Problems, Volume I}, PC-IP-01-017, version 1.0.0 (2026).
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md}{Main manuscript}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md\#L441-L456}{Local two-moment result}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md\#L1108-L1144}{Index-two transfer}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md\#L1200-L1213}{Endpoint extension}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md\#L1374-L1400}{Approximation grid}.
+
+\bibitem[Y2]{YangProof}
+Y.-G. Yang. Supporting proofs for \cite{Yang}, commit \texttt{82544c6c}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/proof.md\#s072}{\S72, Theorem~56}.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/proof.md\#s074}{\S74, Theorem~58 and approximation arguments}.
+
+\bibitem[ZH]{ZH}
+V. Zacharovas and H.-K. Hwang.
+A Charlier-Parseval approach to Poisson approximation and its applications.
+\emph{Lithuanian Mathematical Journal} \textbf{50} (2010), 88--119.
+\href{https://arxiv.org/abs/0810.4756v1}{arXiv:0810.4756v1}.
+\end{thebibliography}
+\end{document}
+

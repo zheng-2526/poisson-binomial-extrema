@@ -1,0 +1,121 @@
+{
+  "mode": "C1",
+  "mean": "31/22",
+  "variance": "1829/6292",
+  "tau": "7037/6292",
+  "digits": 32,
+  "F_interval": [
+    "1.78717889838534223210230022022295",
+    "1.78717889838534223210230022022296"
+  ],
+  "winners": [
+    {
+      "t": 0,
+      "m": 1,
+      "h": 1,
+      "x": "(31/44 + (-1/2)*sqrt(1581/6292))",
+      "y": "(31/44 + (1/2)*sqrt(1581/6292))",
+      "a": "0",
+      "length": 2,
+      "j": 2,
+      "ratio": {
+        "exp": "31/22",
+        "base": "(13/44 + (-1/2)*sqrt(1581/6292))",
+        "power": 1,
+        "factor": "(1144/217 + (1936/217)*sqrt(1581/6292))"
+      }
+    },
+    {
+      "t": 1,
+      "m": 1,
+      "h": 1,
+      "x": "(9/44 + (-1/2)*sqrt(437/6292))",
+      "y": "(9/44 + (1/2)*sqrt(437/6292))",
+      "a": "0",
+      "length": 3,
+      "j": 1,
+      "ratio": {
+        "exp": "31/22",
+        "base": "(35/44 + (-1/2)*sqrt(437/6292))",
+        "power": 1,
+        "factor": "(35/62 + (11/31)*sqrt(437/6292))"
+      }
+    }
+  ],
+  "finite": {
+    "status": "attained",
+    "min_trials": 2
+  },
+  "strict_finite": {
+    "status": "attained",
+    "min_trials": 2
+  },
+  "strict_closure": "attained",
+  "counts": {
+    "sturm_nodes": 0,
+    "derivative_nodes": 0,
+    "derivative_log_tests": 0,
+    "max_bits": 144,
+    "comparisons": 5,
+    "norm_rejections": 0,
+    "largest_equality_expansion": 1,
+    "full_scores": 6,
+    "scored": 6
+  },
+  "branches": [
+    {
+      "s": 1,
+      "domain": [
+        2,
+        1
+      ],
+      "blocks": [],
+      "t": 0,
+      "j": 1,
+      "H": "403/227",
+      "h": []
+    },
+    {
+      "s": 2,
+      "domain": [
+        2,
+        1
+      ],
+      "blocks": [],
+      "t": 0,
+      "j": 2,
+      "H": "403/227",
+      "h": []
+    },
+    {
+      "s": 0,
+      "domain": [
+        1,
+        1
+      ],
+      "blocks": [],
+      "reason": "increasing",
+      "t": 1,
+      "j": 1,
+      "H": "1053/745",
+      "h": [
+        1
+      ]
+    },
+    {
+      "s": 1,
+      "domain": [
+        1,
+        1
+      ],
+      "blocks": [],
+      "reason": "short",
+      "t": 1,
+      "j": 2,
+      "H": "1053/745",
+      "h": [
+        1
+      ]
+    }
+  ]
+}
