@@ -1,0 +1,28 @@
+A   Delta > 0, 0 < v-hat < 19/100, both kernel inequalities certified
+B   24 A1 > 25 A2 and derivative upper bound certified
+C   global exclusion boxes
+T>=1 leaves 352 depth 23 counts [129, 131, 18, 0, 30, 44]
+high z leaves 55 depth 13 counts [35, 20]
+high T leaves 1 depth 0 counts [0, 1]
+small m leaves 84 depth 15 counts [50, 34]
+D   comparison near the equal lower group
+G(0,T)>G(z,T) leaves 1 depth 0 counts [1]
+H(0,T)>H(z,T) leaves 1 depth 0 counts [1]
+G(0,T) strictly increasing leaves 1 depth 0 counts [1]
+H(0,T) strictly decreasing leaves 1 depth 0 counts [1]
+V(0,low)<1 leaves 1 depth 0 counts [1]
+G(0,low)>C leaves 1 depth 0 counts [1]
+V(0,1/2)>1 leaves 1 depth 0 counts [1]
+E   candidate variance strictly increasing on 0 <= T < 1/a
+n   floor(10^8 T0)  floor(10^8 K*)   sign(K*-B_n)
+5 82433564 52706814 +
+6 48682527 47978653 +
+7 35058676 45086855 +
+8 27521468 43145067 +
+9 22698348 41752799 +
+10 19334287 40706129 -
+11 16849023 39890733 -
+12 14935583 39237642 -
+20 7850916 36619048 -
+100 1373975 33937805 -
+All exact sign checks passed.

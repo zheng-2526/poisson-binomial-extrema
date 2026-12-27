@@ -1,0 +1,1481 @@
+% Run pdfLaTeX twice. The bibliography and the certificate specification are included.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=26mm,
+  headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\definecolor{link}{RGB}{22,69,103}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={First-descent minimizers of Bernoulli sums at every length},
+  pdfsubject={Exact finite-length bounds for local log-concavity},
+  pdfauthor={},pdfcreator={}}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape First-descent minimizers}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.45em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dv}{\mathrm d}
+\newcommand{\G}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi~#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries First-descent minimizers of Bernoulli sums\\[3pt]
+  at every length\par}
+\end{center}
+
+\begin{abstract}
+Let $W$ be a sum of $n$ independent Bernoulli variables with
+$\Var W\ge1$. We minimize the product of $\Var W$ and the normalized
+Tur\'an deficit at the first strict decrease within the support of $W$.
+For each $n\ge4$ the minimizing multiset is unique and gives variance
+one. At lengths $5$ through $9$ it is the binomial example of Reynolds.
+For $n\ge10$ it has one large probability and $n-1$ equal smaller ones,
+with tied modes $1,2$. This determines the exact threshold for a
+minimizer previously known for all sufficiently large $n$.
+The proof combines conditional inclusion probabilities, second-order
+necessary conditions and exact polynomial sign checks on rational boxes.
+\end{abstract}
+
+\section{The change at ten trials}\label{sec:theorem}
+
+Let $W=\sum_{i=1}^n\xi_i$ for independent Bernoulli variables with
+parameters $p_i\in[0,1]$. We call the vector $p$ a row of length $n$.
+Write $f_j=\Prb(W=j)$, extended by zero off the support, $\mu=\E W$
+and $V=\Var W$. For $V\ge1$ define
+\[
+ D=\min\{j:f_{j-1}>f_j>0\},\qquad
+ \delta_j=1-\frac{f_{j-1}f_{j+1}}{f_j^2}\quad(f_j>0),\qquad
+ K=V\delta_D .
+\]
+The index $D$ follows the rightmost mode, even at a tie. Its existence
+is proved in Section~\ref{sec:tools}. At the upper endpoint of the
+support the deficit is $1$. Since $V\le n/4$ there are no feasible
+rows for $n<4$. For every $n\ge4$ put
+\[
+ \kappa_n=\inf_{\substack{p\in[0,1]^n\\ V\ge1}}K,\qquad
+ B_n=\frac{n+1}{3(n-1)} .
+\]
+
+\begin{theorem}\label{thm:classification}
+For every $n\ge4$ the minimum is attained by a unique multiset of
+probabilities. All its entries lie in $(0,1)$ and $V=1$.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Length & Probabilities & $D$ & $\kappa_n$\\
+\midrule
+$4$ & all $1/2$ & $3$ & $5/8$\\[2pt]
+$5\le n\le9$ & all $(1-\sqrt{1-4/n})/2$ & $2$ & $B_n$\\[2pt]
+$n\ge10$ & $n-1$ copies of $x$ and one $1-y$ & $3$ & $1-f_2f_4/f_3^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $n\ge5$ let $f_j$ in the following system be the masses
+for the row of $n-1$ copies of $x$ and one copy of $1-y$. The system
+\begin{equation}\label{eq:system}
+ (n-1)x(1-x)+y(1-y)=1,\qquad f_1=f_2,\qquad 0<x,y<1/2
+\end{equation}
+has exactly one solution. This row has $D=3$ and its value $K_*$
+is greater than $B_n$ for $5\le n\le9$ and less than $B_n$ for $n\ge10$.
+The sequence $(\kappa_n)_{n\ge4}$ decreases strictly to $1/3$.
+\end{theorem}
+
+Section~\ref{sec:comparison} reduces \eqref{eq:system} to a single
+equation with a strictly increasing left side. The theorem applies
+unchanged on the open cube. Thus every feasible length has a
+minimum, whereas the infimum over all lengths is unattained.
+
+\newpage
+
+\subsection{Background and proof strategy}
+
+Reynolds \cite[Theorem 1.1, Proposition 1.2 and (1.4)]{Reynolds}
+placed the infimum over all finite lengths between $1/4$ and $1/3$
+and exhibited the binomial row giving $B_n$ for $n\ge5$.
+The value for four fair trials also appears in the correction
+\cite{Fair}. The earlier paper \cite[Theorems 1--3]{First} established
+the strict lower bound $1/3$, characterized all sequences approaching it
+and proved that the last row of Theorem~\ref{thm:classification}
+is the unique minimizer for all sufficiently large $n$. Its Appendix~A
+gave $n\ge10^{12}$ as a sufficient range. It also established attainment
+on the closed cube for all feasible lengths \cite[Corollary 5.1]{First}.
+
+The following intervals from Section~\ref{sec:E} illustrate the transition.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$n$ & $B_n$ & Half-open interval containing $K_*$\\
+\midrule
+$8$ & $3/7$   & $[0.43145067,0.43145068)$\\
+$9$ & $5/12$  & $[0.41752799,0.41752800)$\\
+$10$& $11/27$ & $[0.40706129,0.40706130)$\\
+$11$& $2/5$   & $[0.39890733,0.39890734)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We include the local bounds from \cite{First}. After deleting
+deterministic trials write $c=D-1$. Newton's inequality settles $c=1$.
+For $c=2$ scaling all the odds rules out a unique mode. For $c\ge3$
+we force two probabilities above $147/200$ and compare derivatives
+there, using a second derivative test if the entries coincide.
+
+Only the tie $f_1=f_2$ remains. Separating a largest odds ratio reduces
+the comparison to three real variables. A bound retaining the variance
+handles rows arbitrarily close to \eqref{eq:system}.
+The exclusion of $c\ge3$ and the tie comparison both use polynomial
+sign certificates. These are part of the proof. Section~\ref{sec:certificate}
+specifies every test in \texttt{verify.py}.
+
+\section{Conditional increments and local bounds}\label{sec:tools}
+
+Deleting the deterministic trials translates the support to
+$\{0,\ldots,N\}$, where $N$ counts the remaining trials. The translation
+subtracts the number of certain successes from the mean, modes and
+descent index. It preserves the variance and the corresponding deficits.
+For this section work with $N\ge1$ and $0<p_i<1$. We do not yet
+require $V\ge1$. Set
+\[
+ a_i=\frac{p_i}{1-p_i},\qquad w_i=p_i(1-p_i),\qquad
+ m_i(j)=\Prb(\xi_i=1\mid W=j),\qquad I_i(j)=m_i(j+1)-m_i(j).
+\]
+
+\subsection{The order of the increments}
+
+For the formula in \eqref{eq:inc} see Hillion and Johnson \cite[proof of Proposition 5.2
+and Remark 5.3]{HJ1} with only $p_i'$ positive and the other rates zero.
+The strict pairwise order is a case of Schubr
+\cite[Lemma 2.3, Proposition 2.4 and proof of Theorem 1.2]{Newton}.
+For atoms $-a_i$ the weights in his (2.12) at $k=j+1$ are $I_i(j)$.
+His (2.6) and (2.10) compare pairs. For weighted sums see Anonymous
+\cite[(6.3) and Corollary 7.1]{Anon}. We give a determinant proof.
+
+\begin{lemma}\label{lem:increments}
+For $0\le j<N$, with $g$ the mass function after deletion of trial $i$,
+\begin{equation}\label{eq:inc}
+ I_i(j)=\frac{w_i(g_j^2-g_{j-1}g_{j+1})}{f_j f_{j+1}}>0,\qquad
+ \sum_i I_i(j)=1 .
+\end{equation}
+For $i\ne l$ and $0\le j\le N-2$,
+\begin{equation}\label{eq:order}
+ \sgn\big(I_i(j)I_l(j+1)-I_l(j)I_i(j+1)\big)=\sgn(p_i-p_l).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $g$ is the mass function of a sum of $M$ nondeterministic
+Bernoulli variables, including $M=0$, then
+\begin{equation}\label{eq:minor}
+ \det(g_{j+r-s})_{0\le r,s<k}>0\qquad(0\le j\le M,\ k\ge1).
+\end{equation}
+Indeed the lower triangular matrix $(g_{r-s})$ on nonnegative indices
+is a product of lower bidiagonal matrices with diagonal $1-p_i$
+and subdiagonal $p_i$. All minors of each factor are nonnegative,
+since a nonzero matching preserves order. Apply Cauchy--Binet on a
+finite principal block containing indices $0,\ldots,j+k-1$.
+Moving all $k$ indices down by one in each of $j$ factors and
+leaving them fixed in the rest gives a positive term.
+
+Taking $k=2$ proves strict log-concavity. Now
+$f_j=(1-p_i)g_j+p_i g_{j-1}$ and $m_i(j)=p_i g_{j-1}/f_j$ give
+\eqref{eq:inc}, using $\sum_i m_i(j)=j$.
+For \eqref{eq:order}, let $h_j$ be the coefficient of $z^j$ in
+$\prod_{s\ne i,l}(1+a_s z)$. Direct expansion gives
+\[
+ \frac{f_j}{f_0}\big(1,m_i(j),m_l(j)\big)
+ =(h_j,h_{j-1},h_{j-2})
+ \begin{pmatrix}
+  1&0&0\\
+  a_i+a_l&a_i&a_l\\
+  a_i a_l&a_i a_l&a_i a_l
+ \end{pmatrix}.
+\]
+Stack the three rows at $j,j+1,j+2$. The determinant of the
+coefficient matrix built from $h$ is positive by \eqref{eq:minor}
+with $M=N-2$ and $k=3$. The displayed square matrix has determinant
+$a_i a_l(a_i-a_l)$. On the left remove the positive row factors and
+take successive row differences to obtain \eqref{eq:order}.
+\end{proof}
+
+For real $b_i$ ordered like the $p_i$, $\sum_i b_i I_i(j)$
+is nonincreasing in $j$. Indeed its drop to the next index is
+\[
+ \sum_{i<l}(b_i-b_l)\big(I_i(j)I_l(j+1)-I_l(j)I_i(j+1)\big).
+\]
+It is positive for nonconstant probabilities if $b_i$ increases
+strictly with $p_i$. For any coordinate $i$ attaining the minimum
+probability in a nonconstant row, summing \eqref{eq:order} over $l$
+gives the strict inequality
+\begin{equation}\label{eq:mininc}
+ I_i(j)<I_i(j+1)\qquad(0\le j\le N-2).
+\end{equation}
+
+\subsection{Three convex sequences}\label{sec:convex}
+
+Take first $b_i=p_i$. The forward Stein kernel and its drops satisfy
+\begin{equation}\label{eq:kernel}
+ \tau_j=\sum_i p_i(1-m_i(j)),\qquad
+ t_k=\tau_{k-1}-\tau_k=\sum_i p_i I_i(k-1),\qquad
+ 1>t_1\ge\cdots\ge t_N>0 .
+\end{equation}
+In particular $\tau$ is convex, $\tau_N=0$ and $\E\tau_W=V$.
+The kernel identity
+\begin{equation}\label{eq:stein}
+ \tau_{j-1}f_{j-1}-\tau_j f_j=(j-\mu)f_j\qquad(1\le j\le N)
+\end{equation}
+follows from $\tau_j f_j=\sum_i w_i f^{(-i)}_j$, where the superscript
+means deletion. In the difference, summand $i$ equals
+$(m_i(j)-p_i)f_j$.
+
+Next take $b_i=-1/a_i$. It follows that
+\[
+ (N-j+1)r_j=\sum_i m_i(j)/a_i,\qquad
+ r_j=f_{j-1}/f_j,\qquad r_0=0
+\]
+is convex in $j$, strictly so for nonconstant probabilities.
+The identity follows by counting the $N-j+1$ ways to mark a failure
+in an outcome of size $j-1$. This is Schubr's convexity for ratios
+of elementary symmetric functions applied to the odds
+\cite[(3.2), Proposition 3.2]{Shift}.
+
+Finally, taking $b_i=a_i$ gives the nonnegative, nonincreasing convex
+sequence
+\[
+ (j+1)f_{j+1}/f_j=\sum_i a_i(1-m_i(j)).
+\]
+Here one marks a success in an outcome of size $j+1$. Products of
+nonnegative nonincreasing convex sequences retain all three properties.
+Indeed, the drop of a product $u_jv_j$ equals
+$(u_j-u_{j+1})v_j+u_{j+1}(v_j-v_{j+1})$, a sum of nonnegative
+nonincreasing terms. Multiplication by $1/(j+1)$ therefore shows that
+$f_{j+1}/f_j$ is convex, even when continued by zero from $j=N$
+onward. For earlier ratio inequalities see Hillion and Johnson
+\cite[Appendix A, (78)--(79)]{HJ1} and the identities in
+\cite[Appendix A, (33)--(34)]{HJ2}. The kernel and the convexities
+of $\tau_j$ and $(j+1)f_{j+1}/f_j$ also follow from Anonymous
+\cite[(2.3), Lemma 2.3 and Proposition 2.4, (2.7)--(2.8)]{Anon}.
+
+\subsection{Propagation and the modal estimate}
+
+Put $L_j=1/\delta_j$. We use the step bound in \cite[(38)]{First}
+and its reflection. For $0\le j<N$,
+\begin{equation}\label{eq:step}
+ L_{j+1}\le1+\frac{N-j-1}{N-j+1}L_j,\qquad
+ L_j\le1+\frac{j}{j+2}L_{j+1}.
+\end{equation}
+For $j<N-1$, convexity of $(N-j+1)r_j$ at $j+1$ gives
+\[
+ (N-j-1)(r_{j+2}-r_{j+1})\ge(N-j+1)(r_{j+1}-r_j).
+\]
+Use $L_j=r_{j+1}/(r_{j+1}-r_j)$ and
+$L_{j+1}-1=r_{j+1}/(r_{j+2}-r_{j+1})$.
+At $j=N-1$ the first bound in \eqref{eq:step} is $L_N=1$.
+Apply it to $N-W$ at $N-j-1$ for the second bound.
+Eliminating $L_{j+1}$ and using $L_N=1$ gives Newton's inequality
+\begin{equation}\label{eq:newton}
+ \delta_j\ge\frac{N+1}{(j+1)(N-j+1)}\qquad(0\le j\le N).
+\end{equation}
+At $0<j<N$ equality holds exactly for constant probabilities.
+Indeed the reflected step is strict there for nonconstant probabilities,
+and direct binomial ratios give equality in the constant case.
+Reflection here only compares specified indices. It need not preserve a
+first descent.
+
+We recall the modal estimate from \cite[Theorem 4]{First} with the
+intermediate bounds needed below.
+\begin{lemma}\label{lem:mode}
+For any mode $c$, put $d=c-\mu$ and $T=\tau_c$. Then
+\begin{equation}\label{eq:mode}
+ L_c\le1+V-d^2,\qquad L_c<1+V,\qquad
+ L_j\le1+V+|j-c|\quad(0\le j\le N).
+\end{equation}
+At an interior mode write $t=t_c$, $v=t_{c+1}$. Then
+\begin{equation}\label{eq:lines}
+ T\ge L_c-1,\qquad V\ge T+td,\qquad V\ge T+vd,\qquad d\le t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0<c<N$, \eqref{eq:stein} gives
+\begin{equation}\label{eq:ratios}
+ \frac{f_{c-1}}{f_c}=\frac{T+d}{T+t}\le1,\qquad
+ q:=\frac{f_{c+1}}{f_c}=\frac{T}{T+1+d-v}\le1 .
+\end{equation}
+Thus $d\le t$. The lines through $(c,T)$ with slopes $-t$ and $-v$
+support the convex sequence $\tau$. Taking expectations at $W$ gives
+the two lower bounds on $V$ in \eqref{eq:lines}. Substituting the
+ratios yields
+\[
+ (1+T)\delta_c-1=q\left(t-v+\frac{(t-d)(1-t)}{T+t}\right)\ge0 ,
+\]
+which proves the other bound on $T$, regardless of the sign of $d$.
+When $d\ge0$, $V\ge T+td\ge T+d^2$, and for $d=0$ the display
+is strict. At $c=N$ we have $T=0$, $L_N=1$, $d>0$ and
+$d\le t_N$ by \eqref{eq:stein}. The left supporting line gives
+$V\ge t_Nd$. For $d<0$ apply the argument to $N-W$, using its own
+kernel. This also handles $c=0$. Iteration of \eqref{eq:step}
+proves the last assertion of \eqref{eq:mode}.
+\end{proof}
+
+Now suppose $V\ge1$. The endpoint ratios are
+\[
+ f_1/f_0=\sum_i a_i>V,\qquad f_{N-1}/f_N=\sum_i 1/a_i>V,
+\]
+as each summand exceeds $w_i$. Both endpoints are excluded as modes.
+Strict log-concavity gives $D=c+1$ for the rightmost mode $c$,
+so $2\le D\le N$. In particular \eqref{eq:mode} and \eqref{eq:step}
+give the useful strict inequality
+\begin{equation}\label{eq:third}
+ K>V/(V+2)\ge1/3.
+\end{equation}
+
+\section{Restrictions at a minimum}\label{sec:min}
+
+\subsection{Existence and the short rows}
+
+For $n=4$ the only feasible row has all entries $1/2$. Its rightmost
+mode is $2$, $D=3$ and $K=5/8$. For $n\ge5$ take the smaller
+root of $np(1-p)=1$ in Reynolds's example
+\cite[Proposition 1.2]{Reynolds}. Then $1<(n+1)p<2$.
+For the upper inequality use $2(n-1)/(n+1)^2>1/n$.
+The binomial mass ratios give $D=2$ and
+\begin{equation}\label{eq:benchmark}
+ \kappa_n\le B_n\le1/2.
+\end{equation}
+
+We include the compactness argument of \cite[Corollary 5.1]{First}
+because the index can jump. In a minimizing sequence choose a convergent
+subsequence in $[0,1]^n$ with $D$ fixed. The limit has $V\ge1$ and
+$c=D-1$ remains a mode with $f_c\ge1/(n+1)$. If $f_D=0$, contiguous
+support makes $c$ an upper endpoint, contrary to the endpoint ratios
+after deletion of deterministic trials. Thus $V\delta_D$ at this
+fixed index passes to the limit. If $f_D=f_c$, then $D$ is a mode
+and \eqref{eq:mode} gives $V\delta_D>V/(1+V)\ge1/2$, contradicting
+\eqref{eq:benchmark}. Hence $f_D<f_c$ and all earlier steps remain
+nondecreasing, so the first descent is preserved.
+The limit attains $\kappa_n$.
+
+Fix a minimizer for $n\ge5$. Remove its deterministic coordinates,
+leaving $N$ trials. Until we restore the length, all mass indices,
+$c$ and $D$ refer to this reduced row. It is a local minimum in
+$(0,1)^N$ subject to $V\ge1$, since the deleted entries could be
+adjoined to any competing row. Its value satisfies
+\begin{equation}\label{eq:competitive}
+ K\le B_n\le B_N .
+\end{equation}
+We call a row satisfying $V\ge1$ and $K\le B_N$ competitive at
+length $N$.
+
+There are at least four trials left. If $N=4$ then $K=5/8$, impossible.
+If $N=5$, \eqref{eq:newton} gives $K\ge1/2$ with equality only if
+$n=N=5$, $V=1$, the probabilities are constant and $D=2$ or $3$.
+The larger root of $5p(1-p)=1$ has rightmost mode $4$, so only
+the smaller root remains. Henceforth suppose $N\ge6$.
+If $c=1$, \eqref{eq:newton} gives $K\ge B_N$. Equality throughout
+requires $n=N$, $V=1$ and constant probabilities. The larger root
+has $(N+1)p>2$, so again only the smaller root can occur.
+
+\subsection{The range of the rightmost mode}
+
+Suppose now $c\ge2$. Since $D=N$ would give $K=V\ge1$, we have
+\[
+ m=N-c\ge2,\qquad U=\frac{m-1}{m+1}>0 .
+\]
+For every such competitive row, with $d=c-\mu$,
+\[
+ \frac V{B_N}\le L_D\le 1+U L_c\le1+U(1+V-d^2),\qquad L_c<1+V .
+\]
+As $V\ge1$ and $1/B_N>U$, this implies $1/B_N<1+2U$,
+equivalently $m+1>2c$. Thus
+\begin{equation}\label{eq:range}
+ m\ge2c,\qquad
+ V\le\frac{1+U}{1/B_N-U},\qquad
+ \max(2-L_c,d^2)\le 2-\frac{1/B_N-1}{U}.
+\end{equation}
+For the $d^2$ bound use $d^2\le1+V-(V/B_N-1)/U$, whose right side
+decreases with $V$.
+
+\subsection{First and second variations}\label{sec:kkt}
+
+In a neighborhood of the reduced row the strict inequality
+$f_c>f_{c+1}$ persists. On the side $g=\log(f_c/f_{c-1})\ge0$,
+strict log-concavity keeps $D=c+1$, including $g=0$. A local minimum
+therefore minimizes the smooth function $V(1-\ee^{-J})$ locally
+subject to $g\ge0$ and $V\ge1$, where
+\[
+ R=\frac{f_cf_{c+2}}{f_{c+1}^2}>0,\qquad J=-\log R .
+\]
+Differentiation in $p_i$ gives $\partial_i\log f_j=(m_i(j)-p_i)/w_i$,
+hence
+\begin{equation}\label{eq:partials}
+ \partial_i J=\frac{I_i(c)-I_i(c+1)}{w_i},\qquad
+ \partial_i g=\frac{I_i(c-1)}{w_i},\qquad \partial_i V=1-2p_i .
+\end{equation}
+
+We apply the multiplier conditions only where the active gradients
+are independent. We check this at each application. With nonnegative
+multipliers $\lambda,\eta$ for $g$ and $V-1$, divide the stationarity
+equation by $VR$ at the point in question to get
+\begin{equation}\label{eq:stationary}
+ \nabla J-\alpha\nabla g+\beta\nabla V=0,\qquad
+ \alpha=\frac{\lambda}{VR}\ge0,\quad
+ \beta=\frac{\delta_D-\eta}{VR},\quad
+ \alpha g=\eta(V-1)=0.
+\end{equation}
+For example, independence lets us use the active constraints as part
+of a local coordinate system. The objective has nonnegative derivatives
+in the inward coordinate directions and zero derivatives in the free
+directions, giving these multipliers.
+
+Consider exponential tilting as in Pitman \cite[p.~285, (14)--(16)]{Pitman}
+and Reynolds \cite[proof of Proposition 1.4]{Reynolds}.
+Multiplying all odds by $\ee^u$ changes $f_j$ by a factor proportional
+to $\ee^{ju}$ and gives initial velocity $(w_i)_i$. Thus $J$ stays
+constant and $g$ increases by $u$. In particular
+\begin{equation}\label{eq:scale}
+ \alpha=\beta S,\qquad S=\sum_i w_i(1-2p_i).
+\end{equation}
+If the row is nonconstant with $p_{\min}<1/2$, then $\beta>0$.
+At an index realizing this minimum, \eqref{eq:mininc}
+and \eqref{eq:partials} give $\partial_iJ<0$, $\partial_i g>0$
+and $\partial_i V>0$.
+
+For any vector $h$ tangent to all active constraints and satisfying
+$\dv J(h)=\dv V(h)=0$, the second-order condition is
+\begin{equation}\label{eq:hessian}
+ h^\top\nabla^2(J-\alpha g+\beta V)h\ge0 .
+\end{equation}
+Indeed, take a smooth curve on the active equalities with initial
+velocity $h$. Such a curve exists by independence. The Lagrangian
+$V(1-\ee^{-J})-\lambda g-\eta(V-1)$ is stationary and agrees with
+the objective on this curve. Its second derivative divided by $VR$
+is the left side of \eqref{eq:hessian} plus
+$2\,\dv V(h)\dv J(h)/V-(\dv J(h))^2$, and the extra terms vanish.
+Since the gradient in \eqref{eq:stationary} is zero, one can
+evaluate the quadratic form along any curve of the same initial
+velocity, keeping $\alpha,\beta$ fixed.
+
+\subsection{A rightmost mode at two forces a tie}\label{sec:two}
+
+At $c=2$, \eqref{eq:range} with $m=N-2\ge4$ gives
+\begin{equation}\label{eq:two}
+ V\le\frac{m(m+3)}{m^2+2m+3}<\frac{11}{10},\qquad
+ d^2\le\frac{2(m-3)}{(m+3)(m-1)}<\frac14 .
+\end{equation}
+Consequently $\mu<5/2$ and $p_{\min}<1/2$. Constant probabilities
+would satisfy $2/(N+1)\le p<3/(N+1)<1/2$, implying
+$V\ge2N(N-1)/(N+1)^2\ge60/49$, a contradiction.
+
+Suppose $g>0$. Only the variance constraint can be active, and
+$\nabla V\ne0$. Thus $\alpha=0$ and $\beta>0$.
+By \eqref{eq:scale}, $S=0$. The odds scaling curve has
+$\dv J(h)=\dv V(h)=0$ at $h=(w_i)_i$, which is tangent to any
+active constraint. Since $J$ is constant along that curve,
+\eqref{eq:hessian} and $\beta>0$ imply
+\[
+ V'(0)=\sum_i w_i(1-2p_i)=0,\qquad
+ V''(0)=\sum_i w_i(1-6w_i)\ge0.
+\]
+Let $P$ equal $p_i$ with weight $w_i/V$. Then $\E P=1/2$ and
+$\E[P(1-P)]\le1/6$. Cauchy--Schwarz gives
+\[
+ \frac{\mu}{V}=1+\E\frac{P}{1-P}
+ \ge1+\frac{(\E P)^2}{\E[P(1-P)]}\ge\frac52.
+\]
+This contradicts $\mu<5/2$ and $V\ge1$. Thus $g=0$, or $f_1=f_2$.
+
+\section{Excluding higher modes}\label{sec:high}
+
+\begin{proposition}\label{prop:high}
+No competitive row in $(0,1)^N$ with rightmost mode $c\ge3$ is a local
+minimum subject to $V\ge1$.
+\end{proposition}
+
+Throughout this section fix such a competitive row. We first show that
+at least two probabilities exceed $147/200$. We will compare derivatives
+at these entries using an expansion in inverse odds. The cutoff makes
+the alternating tail of the differentiated expansion small enough to
+control its sign. All terminating decimals below are exact.
+
+\subsection{Bounds for a kernel drop}
+
+Since $m=N-c\ge2c\ge6$, we can relax $B_N$ to
+$B=(m+4)/(3(m+2))\le5/12$. Write
+\[
+ e=\frac{2(m-5)}{(m+4)(m-1)}\le\frac2{25}.
+\]
+By \eqref{eq:range},
+\[
+ 1\le V\le\frac{m(m+4)}{m^2+3m+5}\le\frac{26}{25},\qquad
+ d^2\le e,\qquad L_c\ge2-e .
+\]
+The constant upper bounds on $e$ and $V$ follow from
+$(m-11)^2\ge0$ and $(m-11)^2+9>0$, respectively.
+Retain $T=\tau_c$ and $v=t_{c+1}$, and put
+\[
+ Q_j=\frac{f_{c+j+1}}{f_{c+j}}\quad(-1\le j\le m),\quad
+ Q_j=0\quad(j>m),\qquad q=Q_0,\quad r=f_{c-1}/f_c .
+\]
+By \eqref{eq:lines}--\eqref{eq:ratios},
+\begin{equation}\label{eq:uniform}
+ |d|<0.283,\quad T\ge L_c-1\ge0.92,\quad
+ 1>q=\frac{T}{T+1+d-v}\ge rq\ge q_*:=\frac{1-e}{2-e}\ge\frac{23}{48}.
+\end{equation}
+
+\begin{lemma}\label{lem:drop}
+Put
+\[
+ h=\frac{1-e}{m},\qquad
+ \Delta=\frac{1717}{1000}(1-2h)-\frac{26}{25}+(m+2)h^2,\qquad
+ \widehat v=h+\frac{13}{200}\Delta .
+\]
+Then $v<0.17$ and $v<\widehat v$.
+\end{lemma}
+
+\begin{proof}
+With $w=t_{c+2}\le v$, \eqref{eq:stein} gives
+\[
+ 1-\delta_{c+1}=\frac{Q_1}{q}
+ =\frac{(T-v)(T+1+d-v)}{T(T+2+d-v-w)}
+ \le\frac{(T-v)(T+1+d-v)}{T(T+2+d-2v)} .
+\]
+Hence
+\begin{equation}\label{eq:E}
+ K\ge V E(T,d,v),\qquad
+ E(T,d,b)=\frac{1+b(1+d-b)/T}{T+2+d-2b}.
+\end{equation}
+For $0\le b\le v$ we have $b<\min(T,1,1+d)$ since $T-v=\tau_{c+1}>0$
+and $q<1$. In this range $E$ decreases with $T$ and increases with $b$.
+For the latter assertion differentiate $\log(1-E)$ in $b$ to get
+\[
+ -\frac1{T-b}-\frac1{T+1+d-b}+\frac2{T+2+d-2b}<0 .
+\]
+
+Take $b=0.17$ or $b=\widehat v$. Certificate A
+in Section~\ref{sec:certificate} gives $\Delta>0$, $0<\widehat v<0.19$
+and
+\begin{equation}\label{eq:certA}
+ E(1-x^2,x,b)>B\qquad(0\le x\le0.283,\ m\ge6).
+\end{equation}
+Suppose $v\ge b$. We explain why the comparison at $V=1$ and
+nonnegative $x$ suffices.
+
+If $d\ge0$, \eqref{eq:lines} gives $T\le V-d^2$. For $0\le x\le0.283$
+and $0\le b\le0.19$ the function $V E(V-x^2,x,b)$ increases on
+$1\le V\le1.04$. Indeed, with $J_0=V-x^2$, $A=2+x-2b$ and
+$C=b(1+x-b)$, the numerator of the derivative is
+\[
+ J_0^2(A-C-x^2)-2x^2 CJ_0-x^2 CA>0 .
+\]
+Use $0.919<J_0\le1.04$, $1.62\le A\le2.283$, $0\le C\le0.244$
+and $x^2<0.081$. Thus $K\ge E(1-d^2,d,b)>B$, impossible.
+
+If $d<0$, first observe that $v<1/4$. Otherwise $T\le V-vd\le V-d$
+by \eqref{eq:lines}, so
+\[
+ K\ge V E(V-d,d,1/4)
+ \ge\frac1{2.5}\left(1+\frac{0.75-0.283}{4(1.04+0.283)}\right)
+ >\frac5{12} .
+\]
+Here $V/(V+1.5)\ge1/2.5$. We now have $T\le V-d/4$.
+On $-0.283\le d\le0$ the expression
+\[
+ E(V-d/4,d,b)=
+ \frac{1+b(1+d-b)/(V-d/4)}{V+2+3d/4-2b}
+\]
+decreases in $d$. The logarithmic derivative of the numerator is
+at most $b(V+(1-b)/4)/(V-d/4)^2\le1.25b$, and that of the denominator
+is at least $0.75/3.04>1.25\cdot0.19$. Consequently
+$K\ge V E(V,0,b)\ge E(1,0,b)>B$, again a contradiction.
+\end{proof}
+
+In particular \eqref{eq:lines} and \eqref{eq:uniform} give
+\begin{equation}\label{eq:smallv}
+ 0.92\le T\le V-vd<1.09,\qquad
+ q\le\frac{1.09}{1.09+1-0.283-0.17}<\frac23 .
+\end{equation}
+
+\subsection{Two large entries}
+
+Write $Y_i=I_i(c)$, so that $\sum_i Y_i=1$ and $\sum_i p_iY_i=v$.
+Let $g^{(i)}$ denote the mass function after deleting entry $i$.
+Summing $g^{(i)}_j=(1-p_i)g^{(i)}_j+p_i g^{(i)}_j$ over $i$ gives
+$(N-j)f_j+(j+1)f_{j+1}$ by counting failures and successes.
+Since $Y_i/p_i=g^{(i)}_c/f_{c+1}-g^{(i)}_{c-1}/f_c$, we obtain
+\[
+ \sum_i\frac{Y_i}{p_i}=\frac m q+1-(m+1)r
+ \le\frac m{q_*}+1-(m+1)=\frac1h .
+\]
+Indeed $r\ge q_*/q$, $m-(m+1)q_*>0$ and $q\ge q_*$.
+Expanding squares thus yields
+\begin{equation}\label{eq:harmonic}
+ \sum_i\frac{Y_i}{p_i}(p_i-h)^2\le v-h .
+\end{equation}
+
+To bound the weights from below, fix $i$, set $p=p_i$ and write
+$g_j=g^{(i)}_j$. The inequalities $f_{c-1}\le f_c>f_{c+1}$ and
+log-concavity of $g$ give $g_{c-2}\le g_{c-1}$ and $g_c>g_{c+1}$.
+Indeed, failure of the first forces a strict decrease in $g$ through
+$c$, giving $f_{c-1}>f_c$. Failure of the second gives $f_c\le f_{c+1}$.
+Thus $g$ has a mode at $c-1$ or $c$. Lemma~\ref{lem:mode} applies
+even though $V-w_i$ may be below one. It gives
+$\delta_c(g)\ge1/(2+V-w_i)$. Using
+$1+Y_i=(1-p+p/q)g_c/f_c$ and \eqref{eq:inc} we obtain
+\begin{equation}\label{eq:Y}
+ \frac{Y_i}{(1+Y_i)^2}
+ \ge\frac{w_i q}{(2+V-w_i)(q+(1-q)p)^2}.
+\end{equation}
+
+Put $P=147/200$ and $k=113/500$. For $p\le P$ the right side of
+\eqref{eq:Y} is at least $kw_i$. To see this, bound $2+V$ by $3.04$.
+The denominator then increases with $p$, as its derivative divided by
+$q+(1-q)p$ is at least $-1+2(1-2/3)(3.04-1/4)>0$. At $p=P$ the
+factor $q/(q+(1-q)P)^2$ increases in $q$, and inserting $q=23/48$
+gives the claim. Apply $Y_i\ge kw_i$ once more in \eqref{eq:Y} to get
+\[
+ \frac{Y_i}{p_i}\ge k(1-p_i)(1+2kp_i(1-p_i))
+ \ge k(1-P)(1+2kP(1-P))>\frac{13}{200},
+\]
+since the derivative of $(1-p)(1+2kp(1-p))$ is at most $-1+2k<0$.
+
+Relabel so $p_N$ is largest. If at most one entry exceeds $P$, this
+weight bound holds for every $i<N$. Since $h\le1/6$ and
+$p_N^2-2hp_N\le1-2h$,
+\[
+ \sum_{i<N}(p_i-h)^2
+ \ge(\mu-1)(1-2h)-V+(N-1)h^2\ge\Delta ,
+\]
+using $\sum_i p_i^2=\mu-V$, $\mu=c-d>3-0.283$ and $N-1\ge m+2$.
+Equation~\eqref{eq:harmonic} would give $v\ge\widehat v$,
+contrary to Lemma~\ref{lem:drop}. Thus at least two entries exceed $P$.
+
+\subsection{An expansion at large probabilities}
+
+For $j=-1,0,1,2$ and $l\ge1$ let
+\[
+ R_{j,l}=\frac{f_{c+j+l}}{f_{c+j}}=\prod_{k=0}^{l-1}Q_{j+k},\qquad
+ A_l=R_{0,l}-2R_{1,l}+R_{2,l},\qquad C_l=R_{-1,l}-R_{0,l}.
+\]
+The products are nonnegative, nonincreasing and convex in $j$ by
+Section~\ref{sec:convex}. Thus $A_l,C_l\ge0$. Both vanish for large $l$.
+Form the polynomials
+\[
+ \Psi(s)=(1+s)^2\sum_{l\ge1}(-s)^{l-1}A_l,\qquad
+ \chi(s)=(1+s)^2\sum_{l\ge1}(-s)^{l-1}C_l.
+\]
+For the fixed row, put $s_i=(1-p_i)/p_i$. Then
+\begin{equation}\label{eq:polys}
+ \partial_i J=\Psi(s_i),\qquad \partial_i g=\chi(s_i).
+\end{equation}
+Indeed, the familiar inclusion recurrence
+\[
+ m_i(j)=1-s_i\frac{f_{j+1}}{f_j}m_i(j+1)
+\]
+equates the contribution of trial $i$ failing at size $j$ with its
+success at size $j+1$ after multiplying by the inverse odds.
+See Chen, Dempster and Liu \cite{Chen} as reported in
+\cite[Result 1, (4.3)]{Matei}, and \cite[(36)]{Fermions}.
+Iteration back from $m_i(N)=1$ gives
+$m_i(c+j)=1+\sum_{l\ge1}(-s_i)^l R_{j,l}$.
+This is the fermion occupation expansion \cite[(10)]{Schmidt},
+\cite[(37)]{Fermions} applied to failures with weights $s_i$.
+Substitute in \eqref{eq:partials} and use $s_i/w_i=(1+s_i)^2$.
+
+\begin{lemma}\label{lem:derivatives}
+For $0\le s\le53/147$,
+\begin{equation}\label{eq:signs}
+ \Psi'(s)>0,\qquad
+ (1+s)^2\chi'(s)<19/10\quad\text{if }f_{c-1}=f_c .
+\end{equation}
+The first inequality holds with or without a tie.
+\end{lemma}
+
+\begin{proof}
+\emph{The first two coefficients.}
+Put $k_1=Q_1$, $z=Q_2$, $b=Q_3$ and $\ell=24/25$. Then
+\[
+ \ell A_1-A_2=q(\ell-k_1)-2\ell k_1+z(\ell+2k_1-b).
+\]
+Write $w=t_{c+2}$, $u=t_{c+3}$, $x=t_{c+4}$ and $P_0=T-v-w$.
+By \eqref{eq:kernel} and \eqref{eq:stein},
+\begin{align*}
+ k_1&\le k_0:=\frac{T-v}{T+2+d-2v},\qquad
+ z=\frac{P_0}{P_0+3+d-u}\ge\frac{P_0}{P_0+3+d},\\
+ b&=\frac{P_0-u}{P_0-u+4+d-x}\le\frac{P_0}{P_0+4+d}.
+\end{align*}
+For the last inequality use $x\le u$ and $P_0<4+d$.
+With $a=3+d$ the function
+\[
+ \frac{P}{P+a}\left(\ell+2k_1-\frac{P}{P+a+1}\right)
+\]
+increases for $0<P\le1.09$. The logarithmic derivative
+$a/[P(P+a)]$ of the first factor exceeds $0.64$, while the second
+exceeds $0.73$ and decreases at rate at most $1/(a+1)<0.27$.
+Hence we may replace $P_0$ in the lower bound by $T-2v>0$.
+Set
+\[
+ z_0=\frac{T-2v}{T-2v+3+d},\qquad
+ b_0=\frac{T-2v}{T-2v+4+d} .
+\]
+The coefficient of $k_1$ is now $-q-2\ell+2z_0<0$. It follows that
+\begin{equation}\label{eq:certB1}
+ \ell A_1-A_2\ge q(\ell-k_0)-2\ell k_0+z_0(\ell+2k_0-b_0)>0 .
+\end{equation}
+The last strict sign is Certificate B in Section~\ref{sec:certificate},
+on the entire box for $(T,d,v)$ given by \eqref{eq:uniform},
+Lemma~\ref{lem:drop} and \eqref{eq:smallv}. Thus $A_1>0$ and
+$A_2<(24/25)A_1$.
+
+\emph{The alternating tails.}
+By \eqref{eq:mode} we have, up to the endpoint and then trivially,
+\[
+ \frac{Q_j}{q}\le\prod_{i=1}^j\frac{V+i}{V+i+1}
+ =\frac{V+1}{V+j+1}\qquad(j\ge1).
+\]
+Indeed each factor bounds $1-\delta_{c+i}$.
+Thus for $l\ge3$, $Q_l/q\le17/42$ and $Q_l\le17/63$. Consequently
+\[
+ A_l\ge R_{0,l}(1-2Q_l/q)\ge(4/21)R_{0,l},\qquad
+ A_{l+1}\le R_{0,l+1}\le(17/63)R_{0,l} .
+\]
+In particular $A_{l+1}\le(17/12)A_l$, including zero terms.
+The first two terms of $\Psi'(s)/(1+s)$ are $2A_1-(1+3s)A_2$.
+For $l\ge2$ the term of index $l$ is
+\[
+ (-1)^{l-1}s^{l-2}\big((l-1)+(l+1)s\big)A_l .
+\]
+Pair each odd index from $3$ on with the following even one. The
+second absolute value is at most $(53/147)(3/2)(17/12)<1$ times
+the first. Finally $2/(1+3\cdot53/147)=49/51>24/25$.
+Together with \eqref{eq:certB1} this proves $\Psi'(s)>0$.
+
+At a tie $Q_{-1}=1$. For $l\ge4$ we have
+\[
+ C_l=R_{-1,l}(1-Q_{l-1})\ge(46/63)R_{-1,l},\qquad
+ C_{l+1}\le(17/63)R_{-1,l}.
+\]
+The same pairing, now beginning with the negative term at $4$,
+gives a nonpositive tail for $\chi'(s)/(1+s)$. As $C_1=1-q$,
+$C_2=q(1-k_1)$ and $C_3=qk_1(1-z)\le qk_1$, we obtain
+\begin{equation}\label{eq:certB2}
+ (1+s)^2\chi'(s)
+ \le(1+s)^3\left[2(1-q)-(1+3s)q(1-k_1)+(2s+4s^2)qk_1\right]<19/10 .
+\end{equation}
+For the strict bound increase $k_1$ to $(51/76)q$ and apply
+Certificate B. The substitution uses $Q_1/q\le(V+1)/(V+2)\le51/76$.
+\end{proof}
+
+\subsection{The contradiction for both equal and unequal entries}
+
+\begin{proof}[Proof of Proposition~\ref{prop:high}]
+Suppose the row is a local minimum. Since $m\ge2c$ and $|d|<0.283$,
+we have $\mu<N/2$. Thus $p_{\min}<1/2$ and at least two entries
+exceed $147/200$. The gradient of $V$ has both positive and negative
+components while those of $g$ are all positive. Hence the conditions
+\eqref{eq:stationary}--\eqref{eq:hessian} apply with $\beta>0$ and
+$0\le S=\alpha/\beta\le V\le26/25$.
+
+Choose two such large entries $p_i,p_j$. For unequal entries set
+\[
+ F=\frac{\partial_iJ-\partial_jJ}{p_j-p_i},\qquad
+ A=\frac{\partial_i g-\partial_j g}{p_j-p_i}.
+\]
+For equal entries use the continuous extensions.
+Indeed \eqref{eq:polys} evaluates \emph{the same} two polynomials at
+$s_i$ and $s_j$ in each row. Since $\dv s/\dv p=-(1+s)^2$, at equality
+the extensions are $(1+s_i)^2\Psi'(s_i)$ and $(1+s_i)^2\chi'(s_i)$.
+The coefficients vary continuously with the row.
+The mean value theorem and Lemma~\ref{lem:derivatives} give $F>0$
+and, at a tie of the modes, $A<19/10$. Therefore
+\[
+ F-\alpha A+2\beta>0 .
+\]
+If $\alpha>0$, use $g=0$ and $(26/25)(19/10)<2$.
+
+For $p_i\ne p_j$ subtraction of the stationarity equations contradicts
+this inequality. If $p_i=p_j$, take $h=e_i-e_j$ with $e_i$ the
+coordinate vectors. The first derivatives of $J$, $g$ and $V$ along $h$ vanish by symmetry.
+Along $p+\epsilon h$ the directional derivative of $J-\alpha g+\beta V$
+equals $-2\epsilon(F-\alpha A+2\beta)$ with the quotients evaluated at
+the perturbed row. The varying coefficients therefore cause no extra
+term at zero. The left side of \eqref{eq:hessian} is
+$-2(F-\alpha A+2\beta)<0$, another contradiction.
+\end{proof}
+
+For a related use of variations with coordinate sum zero inside
+a constant block, see Schubr \cite[proof of Lemma 6.1]{Point}.
+There the objective is the standardized point mass $\sqrt V f_j$.
+
+\section{Rows with tied modes at one and two}\label{sec:tie}
+
+If the reduced minimizer has $c=2$, Section~\ref{sec:two} gives
+$f_1=f_2$. Restore the original length by appending one zero for
+\emph{each} deleted trial, including each certain success. This keeps
+the reduced indices and preserves $V$ and $K$. We now compare all
+such rows, including the possible zero entries.
+
+\begin{proposition}\label{prop:tie}
+Let $n\ge6$, $p\in[0,1)^n$, $V\ge1$ and $f_1=f_2>0$.
+Then $D=3$. For $6\le n\le9$ one has $K>B_n$.
+For $n\ge10$ one has $K\ge K_*$ with equality only for the multiset
+from \eqref{eq:system}, and $K_*<B_n$.
+\end{proposition}
+
+The first assertion follows from strict log-concavity, since the
+support starts at zero and at least four entries are positive.
+In particular $f_4>0$. We prove the other assertions here and in
+Section~\ref{sec:comparison}.
+
+\subsection{Separating one largest odds ratio}
+
+From now on $m=n-1$, counting all the remaining positions including zeros.
+Use the notation
+\[
+ a=\frac1m,\qquad B=B_n=\frac{1+2a}{3},\qquad C=1-B,\qquad
+ R=\frac{f_2f_4}{f_3^2}=1-\delta_3,\qquad K=V(1-R).
+\]
+In these sections $S$ and $T$ have new meanings.
+Write one largest odds ratio as $S/T$ and the remaining $m$ as
+$S\lambda_i$, where
+\[
+ S>0,\qquad T>0,\qquad 0\le\lambda_i\le1/T,\qquad
+ \sum_{i=1}^m\lambda_i=1 .
+\]
+Thus $S$ is the sum of the latter odds. For the elementary symmetric
+polynomials $e_j=e_j(\lambda_1,\ldots,\lambda_m)$ put
+\[
+ t=\sum_i\lambda_i^2=a+(1-a)z^2,\quad 0\le z<1,\qquad
+ A=e_2=\frac{1-t}{2},\qquad E=e_3,\qquad F=e_4 .
+\]
+At least three $\lambda_i$ are positive, so $t<1$ and $A,E>0$.
+We allow $F=0$. The three variables $(a,z,T)$ will suffice for the
+comparison.
+
+Dividing the probability generating function by $f_0$ gives
+$(1+Su/T)\prod_i(1+S\lambda_i u)$. Its coefficient of $u^j$ is
+$S^j(e_j+e_{j-1}/T)$ for $j\ge1$. The tie and the ratio $R$ thus give
+\begin{equation}\label{eq:exactR}
+ S=\frac{1+T}{1+AT},\qquad R=\frac{(1+AT)(E+TF)}{(A+TE)^2}.
+\end{equation}
+Applying Jensen's inequality to $(1+Sx)^{-2}$ with weights $\lambda_i$
+at the points $\lambda_i$ gives
+\begin{equation}\label{eq:variance}
+ V=\frac{ST}{(S+T)^2}+S\sum_i\frac{\lambda_i}{(1+S\lambda_i)^2}
+ \ge\V(a,z,T):=\frac{ST}{(S+T)^2}+\frac{S}{(1+St)^2}.
+\end{equation}
+When $z=0$ all $\lambda_i=a$, so equality holds. We will force $z=0$
+separately, as zero weights would disappear in Jensen's inequality.
+
+\subsection{Two bounds on the mass ratio}
+
+Let $X=AT$, $r=E/A^2$ and
+$\nu=3(1-3a)/(4(1-2a))\ge1/2$ since $m\ge5$.
+Newton's inequality gives $F\le\nu E^2/A$. Apply \eqref{eq:newton}
+at index $3$ to the odds $\lambda_i$, using continuity at zero entries.
+Hence
+\begin{equation}\label{eq:G}
+ R\le G(r,X):=r\frac{(1+X)(1+\nu rX)}{(1+rX)^2},\qquad
+ \partial_rG=\frac{(1+X)(1+(2\nu-1)rX)}{(1+rX)^3}>0.
+\end{equation}
+
+First, we bound the third power sum at a fixed second power sum.
+This is the classical sample skewness bound of Wilkins \cite{Wilkins},
+in the form recorded by Sharma and Bhandari \cite[(2)--(4)]{SB}.
+For clarity we give the short calculation. Since
+$\lambda_i^2+(1-\lambda_i)^2/(m-1)\le t$, each
+$\lambda_i\le M:=a+(1-a)z$. Put $L=a(1-z)$. The vector
+$(M,L,\ldots,L)$ has the prescribed first and second power sums.
+Expanding $\sum_i(M-\lambda_i)(\lambda_i-L)^2\ge0$ gives an upper
+bound on $\sum_i\lambda_i^3$ depending only on those sums, attained
+by this vector. Inserting it into $6E=1-3t+2\sum_i\lambda_i^3$ yields
+\[
+ E\le\frac{(1-a)(1-2a)}6(1-z)^2(1+2z),\qquad
+ r\le r_+:=\frac{2(1-2a)(1+2z)}{3(1-a)(1+z)^2}.
+\]
+Consequently
+\begin{equation}\label{eq:upperG}
+ R\le\G(a,z,T):=G(r_+,AT).
+\end{equation}
+At $z=0$ both this power sum bound and Newton's inequality are exact,
+so $R=\G(a,0,T)$.
+
+Second, the largest odds ratio gives $\lambda_i\le1/T$. Therefore
+$t\le1/T$, $\sum_i\lambda_i^3\le t/T$ and
+\begin{equation}\label{eq:upperO}
+ 0<r\le r_o:=\frac{1-3t+2t/T}{6A^2},\qquad
+ R\le\G_o:=G(r_o,AT).
+\end{equation}
+We only need the second bound for $T\ge1$.
+
+\subsection{Four exclusions}\label{sec:far}
+
+If $K\le B$, then $R\ge C$ since $V\ge1$. Every upper bound $R\le H$
+therefore has to satisfy
+\begin{equation}\label{eq:necessary}
+ H\ge C,\qquad \V(1-H)\le B .
+\end{equation}
+For the latter inequality use $V\ge\V$ if $H<1$. It is automatic for
+$H\ge1$.
+
+Certificate C in Section~\ref{sec:certificate} proves that the following
+requirements fail on each indicated region. In the table the common
+ranges are $0\le a\le1/5$ and $0\le z\le1$. The test takes place
+after clearing denominators, including on the added limiting faces.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Region & Necessary conditions\\
+\midrule
+$T\ge1$, using $u=1/T\in[0,1]$ & $t\le u$, $1-3t+2tu\ge0$ and\\
+ & \eqref{eq:necessary} for both $\G$ and $\G_o$\\[2pt]
+$0\le T\le1$, $z\ge3/25$ & \eqref{eq:necessary} for $\G$\\[2pt]
+$1/2\le T\le1$, $z\le3/25$ & \eqref{eq:necessary} for $\G$\\[2pt]
+$0\le T\le1/2$, $z\le3/25$, $a\ge1/8$ & \eqref{eq:necessary} for $\G$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four regions require $352$, $55$, $1$ and $84$ final boxes,
+respectively. On each box at least one requirement fails strictly.
+It follows that every row under consideration with $K\le B$ satisfies
+\begin{equation}\label{eq:near}
+ 0<a\le1/9,\qquad 0\le z<3/25,\qquad 0<T<1/2 .
+\end{equation}
+Here $a<1/8$ implies $a\le1/9$ by integrality of $m$.
+This already proves the claim for $6\le n\le9$.
+
+\section{The candidate and the strict comparison}\label{sec:comparison}
+
+\subsection{Locating the candidate for every length}
+
+Set $m=n-1\ge4$, $a=1/m$ and $z=0$. In this subsection allow $m=4$
+as well. With $A=(1-a)/2$, put
+\[
+ S=\frac{1+T}{1+AT},\qquad H=1+2T+AT^2 .
+\]
+For $m$ equal smaller odds and one larger odds ratio the tie in
+\eqref{eq:exactR} gives the probabilities
+\begin{equation}\label{eq:candidate}
+ x=\frac{S}{m+S}=\frac{2a(1+T)}{(1+a)(2+T)},\qquad
+ 1-y=\frac{S}{S+T}=\frac{1+T}{H}.
+\end{equation}
+The equalities $V=\V(a,0,T)$ and $R=\G(a,0,T)$ follow by direct
+substitution, including $m=4$. The bound $\nu\ge1/2$ is used only for $m\ge5$.
+
+At $T=0$ the limiting variance is $1/(1+a)^2<1$. By
+\eqref{eq:candidate}, $x$ and $y$ increase strictly for $T>0$.
+We always have $x<2/(m+1)<1/2$. The condition $y<1/2$
+is equivalent to $AT^2<1$. Hence the variance increases strictly while
+$y<1/2$. Certificate E gives the stronger monotonicity on $0\le T<1/a$.
+The following upper endpoints suffice for existence.
+For $m=4$, $\V(1/4,0,1)=18656/18225>1$.
+For $m\ge5$, take $T=1/2$. Then
+\[
+ x=\frac{6}{5(m+1)},\qquad y=\frac{5m-1}{17m-1}.
+\]
+The quantities $mx$, $1-x$ and $y$ increase with $m$ and $y<1/2$,
+so $V\ge\V(1/5,0,1/2)=246/245>1$.
+
+There is therefore a unique root $T_0$ of $\V(a,0,T_0)=1$ with
+$0<T_0<1$ for $m=4$ and $0<T_0<1/2$ for $m\ge5$.
+Equation~\eqref{eq:candidate} at $T_0$ gives a solution of
+\eqref{eq:system}. Conversely, any solution in the stated range of
+$x,y$ has largest odds at $1-y$. It has $z=0$ and $T<1/a$,
+and must arise by \eqref{eq:candidate}. This proves uniqueness in
+the required range. The restriction matters. For $m=4$ the variance
+at $T=4$ equals $10/9$ and its limit at infinity is $24/25$,
+so there is also a root beyond $4$ with $y>1/2$.
+The admissible solution has $D=3$, and we write
+\begin{equation}\label{eq:value}
+ K_*=\delta_*:=1-\G(a,0,T_0).
+\end{equation}
+For $m=4$ the strict Newton bound at $3$ gives $K_*>B_5$.
+For $5\le m\le8$ the exclusions of Section~\ref{sec:far}
+give $K_*>B_n$.
+
+The tie has a familiar interpretation. For $X\sim\mathrm{Bin}(m,x)$
+write $g_j=\Prb(X=j)$. Since $1<S<2$ at $0<T_0<1$, we have
+$g_1/g_0=S>1$ and $g_2/g_1=(1-a)S/2<1$, so $X$ has unique mode $1$.
+The equality
+\[
+ 1-y=\frac{g_1-g_2}{2g_1-g_0-g_2}
+\]
+is Gnedin's threshold for an added Bernoulli trial to move the
+rightmost mode to $2$ \cite[Section 7, pp.~27--28]{Gnedin}.
+In terms of $X-Y$, where $Y$ is an independent Bernoulli variable
+of parameter $y$, the same threshold and the choice of the later
+descent at equality occur in \cite[lines 110--143]{One}.
+The theorem there assumes $\Var X\ge1$, whereas here
+$\Var X=1-y(1-y)<1$.
+
+\subsection{Comparison with the binomial value}
+
+Let $0<a\le1/9$. The polynomial
+\[
+ b(a)=a\left(\frac43+\frac52 a+7a^2\right)
+\]
+satisfies $0<b(a)\le b(1/9)<1/2$. Certificate D in
+Section~\ref{sec:certificate} gives
+\begin{equation}\label{eq:bracket}
+ \V(a,0,b(a))<1<\V(a,0,1/2),\qquad \G(a,0,b(a))>C .
+\end{equation}
+It also gives $\partial_T\G(a,0,T)>0$ for $0\le T\le1/2$.
+For integer $m$, strict increase in $T$ also follows from Schubr
+\cite[Theorem 1.2]{Newton}, since the ratio of the exceptional odds
+to each of the others is $m/T$ and the mass index is fixed at $3$.
+Thus
+\begin{equation}\label{eq:better}
+ b(a)<T_0<1/2,\qquad \delta_*<B_n\qquad(n\ge10).
+\end{equation}
+
+This is the branch in \cite[Theorem 3]{First}. Indeed $T_0\to0$ by
+compactness since $\V(0,0,T)>1$ for $0<T\le1/2$.
+From $\V(a,0,T)=1-2a+3T/2+O((a+T)^2)$ the implicit function theorem
+gives $T_0=4a/3+O(a^2)$. Thus $mx\to1$ and $my\to4/3$
+by \eqref{eq:candidate}.
+
+\subsection{A comparison that retains the variance}
+
+Schubr's one-gap bound \cite[Corollary 3.4]{Newton} controls $R$
+at fixed index. Increasing $R$ can nevertheless increase $K$.
+For example, consider the two odds vectors at $n=10$
+\[
+ \frac{338}{16909}(283,7,6,\ldots,6),\qquad
+ \frac{346}{19593}(283,7,\ldots,7).
+\]
+Each vector is scaled by its original $e_1/e_2$, giving $f_1=f_2$.
+The ratio of the two largest odds is $283/7$ in both rows.
+The second attains Schubr's bound at this ratio.
+Using $V=\sum_i a_i/(1+a_i)^2$ and $R=e_2e_4/e_3^2$ for the
+scaled odds $a_i$ gives
+\[
+ \begin{array}{c|ccc}
+ &\lfloor10^5 V\rfloor&\lfloor10^5 R\rfloor&\lfloor10^5 K\rfloor\\ \hline
+ \text{first}&100032&59279&40733\\
+ \text{second}&102014&59425&41391
+ \end{array}
+\]
+Thus both rows are feasible and only the first gives $K<B_{10}=11/27$.
+To retain the variance in the comparison, put
+\[
+ h=\frac3{20},\qquad \HH(a,z,T)=\G(a,z,T)-h\V(a,z,T).
+\]
+On the box in \eqref{eq:near}, Certificate D gives
+\begin{equation}\label{eq:H}
+ \begin{aligned}
+ \G(a,z,T)&\le\G(a,0,T),\\
+ \HH(a,z,T)&\le\HH(a,0,T),\qquad \partial_T\HH(a,0,T)<0 .
+ \end{aligned}
+\end{equation}
+Both weak inequalities are strict when $z>0$. In each test the
+difference is divided by $z^2$ before proving positivity, so the
+comparison covers arbitrarily small positive $z$.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:tie}]
+It remains to consider $n\ge10$ and a row with $K\le\delta_*<B_n$.
+By Section~\ref{sec:far} it satisfies \eqref{eq:near}. Since $V\ge1$,
+\[
+ \G(a,0,T_0)=1-\delta_*\le R\le\G(a,z,T)\le\G(a,0,T).
+\]
+Hence $T\ge T_0$ by strict increase at $z=0$.
+Now \eqref{eq:variance}, \eqref{eq:upperG} and \eqref{eq:H} give
+\[
+ R-hV\le\HH(a,z,T)\le\HH(a,0,T)\le\HH(a,0,T_0)=1-\delta_*-h .
+\]
+Rearranging and multiplying by $V$ gives
+\[
+ K\ge\delta_*+(V-1)(\delta_*-hV).
+\]
+Here $\delta_*>1/3$ by \eqref{eq:third} applied to the candidate.
+After deleting zeros from the competing row, at most five remaining
+entries would give $K\ge1/2$ by \eqref{eq:newton}. Thus $N\ge6$ and
+$K\le B_n\le B_N$, so \eqref{eq:two} gives $V<11/10$.
+It follows that $\delta_*-hV>0$. Necessarily $V=1$ and there is
+equality throughout the comparison. Strictness in \eqref{eq:H}
+forces $z=0$ and $T=T_0$. Therefore every $\lambda_i=1/m$ and
+the entire multiset is determined by \eqref{eq:candidate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+Section~\ref{sec:min} proves attainment and settles $n=4,5$.
+For larger $n$, a minimum with reduced rightmost mode $1$ can only
+be the binomial row with value $B_n$. Proposition~\ref{prop:high}
+rules out modes $c\ge3$. The case $c=2$ requires $f_1=f_2$ by
+Section~\ref{sec:two}. Restore length by zeros as in
+Section~\ref{sec:tie}. Proposition~\ref{prop:tie} rules out this
+case through $n=9$, and from $n=10$ gives the unique minimizing
+multiset, strictly better than $B_n$. It has no zero entries, so no
+deterministic successes or failures could have been removed.
+
+Appending a zero preserves the value at any minimum. Since every
+minimizer at the next length has all entries in $(0,1)$, this
+extension cannot minimize. Thus $\kappa_{n+1}<\kappa_n$ for every
+$n\ge4$. Finally \eqref{eq:third} and \eqref{eq:benchmark} squeeze
+the sequence to $1/3$. The infimum over all lengths is never attained
+at a finite length.
+\end{proof}
+
+\section{Exact sign certificates}\label{sec:certificate}
+
+Run \texttt{python -I -B -S verify.py} with assertions enabled.
+The script uses only the Python standard library and works over the
+integers and rationals. It checks Certificates A through E in order.
+The last table in \texttt{checks.txt} is supplementary. The proof
+for all lengths uses signs on whole boxes.
+
+\subsection{Checking a box}
+
+For a polynomial $P$ of degree $d$ on $[l,h]$, form
+$\widetilde P(u)=(1+u)^d P((l+hu)/(1+u))$.
+If its coefficients are nonnegative and those at $0,d$ are positive,
+then $P>0$ on $[l,h]$. The two extreme coefficients are $P(l),P(h)$.
+In several variables transform each bounded axis this way, requiring
+strict positivity at every combination of endpoint indices. Leave any
+axis on $[0,\infty)$ in the power basis and use only index zero there
+in the strict test. This is \texttt{Poly.positive}.
+
+For subdivision use the Bernstein coefficients of $P=\sum_i p_i x^i$ on $[l,h]$,
+\[
+ b_j=\binom dj^{-1}
+ \sum_{i=0}^d p_i\sum_{r+s=j}\binom ir l^{i-r} h^r\binom{d-i}s .
+\]
+Indeed these are the coefficients of $\widetilde P$ divided by
+$\binom dj$. With $t=(x-l)/(h-l)$, $P$ is their weighted sum with
+weights $\binom dj t^j(1-t)^{d-j}$, which are nonnegative and sum
+to one. Apply this transformation successively to every axis of the
+coefficient array. The routine \texttt{tensor} uses common positive
+integer factors to clear all denominators, including the binomial
+divisors, without affecting any signs.
+
+For a midpoint subdivision, start with $v_j^{(0)}=b_j$ and iterate
+$v_j^{(i+1)}=v_j^{(i)}+v_{j+1}^{(i)}$. By the de Casteljau formula,
+the left child takes $2^{d-i}v_0^{(i)}$ at index $i$ and the right
+child takes $2^{d-i}v_{d-i}^{(i)}$ at index $d-i$, for $0\le i\le d$.
+In both children the coefficients are multiplied by $2^d$. These
+formulas also follow by expanding the Bernstein basis on each half.
+The routine \texttt{halve} applies them to all slices along one axis.
+
+Given an ordered list, \texttt{prove\_any} must prove that at each point
+some polynomial is positive. Accept a box if one polynomial has all
+Bernstein coefficients strictly positive. Discard any polynomial with
+all coefficients nonpositive on that box and its descendants.
+For an unresolved box, bisect the prescribed axis and require success on
+\emph{both} closed children. An empty list or reaching depth $30$
+causes failure.
+
+\subsection{Certificates A and B for higher modes}\label{sec:AB}
+
+These tests are in \texttt{large\_c}. The letters below refer to
+Section~\ref{sec:high}.
+
+\paragraph{A. Kernel drop.}
+Put $u=m-6\ge0$ and
+\[
+ \begin{aligned}
+ h_0&=(m+4)(m-1)-2(m-5),\qquad k=m(m+4)(m-1),\\
+ W_0&=\frac{1717}{1000}(k-2h_0)k-\frac{26}{25}k^2+(m+2)h_0^2,
+ \qquad s_0=h_0 k+\frac{13}{200}W_0 .
+ \end{aligned}
+\]
+Then $h=h_0/k$, $\Delta=W_0/k^2$ and $\widehat v=s_0/k^2$.
+The code names for $h_0,W_0,s_0$ are \texttt{h,W,v}.
+Check $W_0>0$ and $0.19k^2-s_0>0$.
+To verify \eqref{eq:certA}, set $T=1-x^2$ and clear the denominators
+for $b=p/H$. Check
+\[
+ 3(m+2)\left[TH^2+p((1+x)H-p)\right]
+ -(m+4)T\big((T+2+x)H-2p\big)H>0 .
+\]
+For $(p,H)=(0.17,1)$ take $u\ge0$, $0\le x\le0.283$.
+For $(p,H)=(s_0,k^2)$ partition the finite part into $15$ closed
+rectangles using the consecutive cuts
+\[
+ u\in\{0,3,5,7,12,30\},\qquad x\in\{0,0.2,0.25,0.283\}.
+\]
+For the remaining strip replace $u$ by $30+u'$ and check $u'\ge0$
+with the same full interval for $x$. The two scalar tests following
+these checks verify the constants $113/500$ and $13/200$ after
+\eqref{eq:Y}.
+
+\paragraph{B. Derivatives.}
+For $0.92\le T\le1.09$, $|d|\le0.283$, $0\le v\le0.17$ check
+\[
+ \frac{24}{25}(q-2k_0+z_0)-(qk_0-2k_0z_0+z_0 b_0)>0 .
+\]
+Multiply by the four positive denominators defining $q,k_0,z_0,b_0$
+in \eqref{eq:uniform} and the proof of Lemma~\ref{lem:derivatives}.
+This is the last expression in \eqref{eq:certB1}. For the bound in
+\eqref{eq:certB2} put $k=(51/76)q$ and check
+\[
+ \frac{19}{10}-(1+s)^3\left[2(1-q)-(1+3s)q(1-k)+(2s+4s^2)qk\right]>0
+\]
+on $23/48\le q\le2/3$, $0\le s\le53/147$.
+Both tests use \texttt{Poly.positive} directly.
+
+\subsection{Certificate C for the four exclusions}\label{sec:C}
+
+Return to the notation of Section~\ref{sec:tie}. In \texttt{polynomials}
+write $T=v/u$. Use $(u,v)=(1,T)$ for bounded $T$ and $(1/T,1)$
+on the first region of Section~\ref{sec:far}. Define
+\[
+ \begin{aligned}
+ t&=a+(1-a)z^2,& A&=(1-t)/2,& B&=(1+2a)/3,\quad C=1-B,\\
+ L&=u+Av,& J&=(1+t)(u+v/2),& H&=u^2+2uv+Av^2.
+ \end{aligned}
+\]
+Write $w=(1-z)(1+2z)$ and
+\[
+ P=3(1+z)u+(1-2a)wv,\qquad Q=4(1+z)u+(1-3a)wv .
+\]
+Then
+\begin{equation}\label{eq:fractions}
+ \begin{aligned}
+ \V&=N_V/D_V,& N_V&=(u+v)L(H^2+uvJ^2),& D_V&=J^2H^2,\\
+ \G&=N_G/D_G,& N_G&=3(1-2a)(1+2z)LQ,& D_G&=2(1-a)(1+z)P^2.
+ \end{aligned}
+\end{equation}
+These four polynomials are \texttt{VN,VD,GN,GD}.
+For the first ratio use $S=(u+v)/L$, $1+St=J/L$ and
+$S+T=H/(uL)$ in \eqref{eq:variance}. For the second substitute
+\[
+ r_+A=\frac{(1-2a)w}{3(1+z)},\qquad
+ \nu r_+A=\frac{(1-3a)w}{4(1+z)}
+\]
+into \eqref{eq:G}--\eqref{eq:upperG}.
+For $u=1/T$, $v=1$ put
+\[
+ b=1-3t+2tu,\qquad P_o=6Au+b,\qquad
+ Q_o=24(1-2a)Au+3(1-3a)b .
+\]
+Using $r_o=b/(6A^2)$ gives
+\[
+ \G_o=N_o/D_o,\qquad N_o=bLQ_o,\qquad D_o=4(1-2a)A P_o^2.
+\]
+All actual denominators are positive. In particular $b\ge6E>0$ by
+\eqref{eq:upperO}. Limiting faces such as $u=0$ or $z=1$ are included
+only in the polynomial tests.
+
+For an upper bound $N/D$ define
+\[
+ M_1(N,D)=CD-N,\qquad M_2(N,D)=N_V(D-N)-BD_VD.
+\]
+By \eqref{eq:necessary} both must be nonpositive.
+The routine \texttt{far} proves that at least one of the following
+ordered polynomials is positive, using only the first two outside
+the first region.
+\begin{equation}\label{eq:marginlist}
+ M_1(N_G,D_G),\quad M_2(N_G,D_G),\quad t-u,\quad -b,\quad
+ M_1(N_o,D_o),\quad M_2(N_o,D_o).
+\end{equation}
+The axes are split cyclically in the order $z,u,a$ in the first
+region and $a,z,T$ in the other three. With the precise closed boxes
+from Section~\ref{sec:far}, the counts by first successful polynomial
+in \eqref{eq:marginlist} are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Region in the output & Leaves & Max.\ depth & Counts\\
+\midrule
+\texttt{T>=1} & 352 & 23 & $129,131,18,0,30,44$\\
+\texttt{high z} & 55 & 13 & $35,20$\\
+\texttt{high T} & 1 & 0 & $0,1$\\
+\texttt{small m} & 84 & 15 & $50,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Certificate D near the equal group}\label{sec:D}
+
+Use $u=1$, $v=T$ and the closed box $0\le a\le1/9$,
+$0\le z\le3/25$, $0\le T\le1/2$. For this computation only, let
+\[
+ (V,D,G,E)=(N_V,D_V,N_G,D_G)\big|_{z=0},\qquad
+ U_G=G D_G-N_G E,\qquad U_V=V D_V-N_V D .
+\]
+These are the capital letters and the differences \texttt{gv,vv}
+in \texttt{near}. For $[P,Q]=(\partial_T P)Q-P(\partial_T Q)$
+check positivity of
+\[
+ \frac{U_G}{z^2},\qquad
+ \frac{20U_GDD_V-3U_VED_G}{z^2},\qquad
+ [G,E],\qquad 3[V,D]E^2-20[G,E]D^2 .
+\]
+The first two test the differences in \eqref{eq:H} after clearing
+denominators and removing $z^2$. The last two test
+$\partial_T\G(a,0,T)>0$ and $\partial_T\HH(a,0,T)<0$.
+
+For \eqref{eq:bracket} substitute $T=b(a)$ and check
+$(D-V)/a^2>0$ and $(G-CE)/a>0$. At $T=1/2$ check $V-D>0$.
+The routine \texttt{cancel} checks that every nonzero term is divisible
+by the indicated power before removing it. The quotients extend
+polynomially to $z=0$ or $a=0$. Each of these seven tests checks
+a single polynomial and succeeds before any subdivision.
+
+\subsection{Certificate E and the numerical table}\label{sec:E}
+
+At $z=0$ put $A=(1-a)/2$ and $H=1+2T+AT^2$ as in
+Section~\ref{sec:comparison}. Differentiating \eqref{eq:candidate}
+in $\V=x(1-x)/a+y(1-y)$ gives
+\[
+ (1+a)^2(2+T)^3H^3\,\partial_T\V(a,0,T)
+ =(1-aT)\sum_{j=0}^6 q_j(a)T^j ,
+\]
+where
+\[
+ \begin{aligned}
+ q_0&=12+12a+8a^2,& q_1&=46+14a+16a^2,\\
+ q_2&=84-26a+14a^2+4a^3,& q_3&=86-72a+10a^2+8a^3,\\
+ q_4&=48-66a+12a^2+6a^3,& q_5&=(27-51a+21a^2+3a^3)/2,\\
+ q_6&=(3-7a+5a^2-a^3)/2 .
+ \end{aligned}
+\]
+All are positive on $0\le a\le1/4$, even by bounding the negative
+terms alone at $a=1/4$. This proves strict increase on $0\le T<1/a$
+for $0<a\le1/4$. The routine \texttt{candidate} differentiates
+$N_V/D_V$ in \eqref{eq:fractions} independently and verifies the
+polynomial identity and all seven signs.
+
+For the table the code starts from the brackets in
+Section~\ref{sec:comparison} and performs $52$ exact bisections.
+If $l\le T_0\le h$, put $r=r_+|_{z=0}$ and
+\[
+ g(l,h)=r\frac{(1+Al)(1+\nu rAl)}{(1+rAh)^2}.
+\]
+Bounding each positive factor gives $1-g(h,l)\le K_*\le1-g(l,h)$.
+The code verifies the sign of $K_*-B_n$ and checks that both endpoints
+of each interval for $T_0$ and $K_*$ have the same integer part after
+multiplication by $10^8$. The printed integers give the half-open
+intervals in Section~\ref{sec:theorem}.
+
+\clearpage
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\markboth{References}{References}
+\small
+\setlength{\itemsep}{4pt}
+
+\bibitem{Anon}
+Anonymous.
+\emph{A variance bound for Poisson-binomial density ratios}.
+Candidate preprint, version 0.1.0-candidate, 3 November 2026.
+\doi{10.5281/zenodo.23913938}.
+
+\bibitem{Fermions}
+H. Barghathi, J. Yu and A. Del Maestro.
+\emph{Theory of noninteracting fermions and bosons in the canonical
+ensemble}. Physical Review Research \textbf{2} (2020), 043206.
+\arxiv{2007.15661}.
+
+\bibitem{Fair}
+\texttt{BrettRey}.
+\href{https://github.com/BrettRey/erdos-problem-993/issues/5#issuecomment-4882211840}{Correction for the fair binomial case}.
+GitHub comment of 4 July 2026 on issue~5 of \texttt{BrettRey/erdos-problem-993}.
+
+\bibitem{One}
+\texttt{BrettRey}.
+\href{https://github.com/BrettRey/erdos-problem-993/blob/666dab08639bd7ca0ad85eae2772f4cab9c0869a/notes/literature/one_reflected_bernoulli_effective_drop_2026-07-10.md#L110-L143}{\emph{One Reflected Bernoulli Effective-Drop Theorem}}.
+Research note, 10 July 2026, revision \texttt{666dab0}.
+
+\bibitem{Chen}
+X.-H. Chen, A. P. Dempster and J. S. Liu.
+\emph{Weighted finite population sampling to maximize entropy}.
+Biometrika \textbf{81} (1994), 457--469. \doi{10.1093/biomet/81.3.457}.
+
+\bibitem{Gnedin}
+A. Gnedin.
+\emph{Cross Modality of the Extended Binomial Sums}.
+\arxiv{2408.06477v1}, 2024.
+
+\bibitem{HJ1}
+E. Hillion and O. Johnson.
+\emph{Discrete versions of the transport equation and the Shepp--Olkin conjecture}.
+Annals of Probability \textbf{44} (2016), 276--306.
+\arxiv{1303.3381v3}.
+
+\bibitem{HJ2}
+E. Hillion and O. Johnson.
+\emph{A proof of the Shepp--Olkin entropy monotonicity conjecture}.
+\arxiv{1810.09791v1}, 2018. We use the numbering of this version.
+
+\bibitem{Matei}
+A. Matei.
+\href{https://libra.unine.ch/server/api/core/bitstreams/93669154-3cd3-4ce4-8a12-48765e2e27f2/content#page=95}{\emph{Computational aspects of sample surveys}}.
+Doctoral thesis, University of Neuch\^atel, 2005.
+
+\bibitem{Pitman}
+J. Pitman.
+\href{https://www.stat.berkeley.edu/~pitman/453.pdf#page=7}{\emph{Probabilistic bounds on the coefficients of polynomials with only real zeros}}.
+Journal of Combinatorial Theory, Series A \textbf{77} (1997), 279--303.
+
+\bibitem{Reynolds}
+B. Reynolds.
+\emph{Variance and local log-concavity of Poisson--binomial laws}.
+Preprint, 2026. \doi{10.5281/zenodo.23137930}.
+
+\bibitem{Schmidt}
+H.-J. Schmidt and J. Schnack.
+\emph{Investigations on finite ideal quantum gases}.
+\arxiv{cond-mat/9803151v1}, 1998.
+
+\bibitem{Point}
+S. Schubr.
+\emph{Maximizers and strict concavity of optimal standardized Bernoulli
+point probabilities}. Preprint, archive edition 3, 25 December 2026.
+\doi{10.5281/zenodo.25644973}.
+
+\bibitem{Newton}
+S. Schubr.
+\emph{Newton ratios of elementary and complete symmetric functions are
+monotone under spreading}. Preprint, archive edition 1, 23 December 2026.
+\doi{10.5281/zenodo.25554306}.
+
+\bibitem{Shift}
+S. Schubr.
+\emph{Symmetric polynomial ratios along the diagonal shift}.
+Preprint, archive edition 3, 25 December 2026. \doi{10.5281/zenodo.25644555}.
+
+\bibitem{SB}
+R. Sharma and R. Bhandari.
+\emph{Skewness, kurtosis and Newton's inequality}.
+Rocky Mountain Journal of Mathematics \textbf{45} (2015), 1639--1643.
+\doi{10.1216/RMJ-2015-45-5-1639}.
+
+\bibitem{First}
+\href{https://github.com/zheng-2526/poisson-binomial-extrema/blob/8ae9c30fd7a678a2b2663c832ff8212a71c4f2e9/first-descent/first-descent.pdf}{\emph{Sharp local log-concavity at the first descent of a Bernoulli sum}}.
+Earlier paper, fixed revision \texttt{8ae9c30}, 2026.
+
+\bibitem{Wilkins}
+J. E. Wilkins.
+\emph{A note on skewness and kurtosis}.
+Annals of Mathematical Statistics \textbf{15} (1944), 333--335.
+\doi{10.1214/aoms/1177731243}.
+
+\end{thebibliography}
+\end{document}

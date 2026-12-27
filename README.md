@@ -23,3 +23,9 @@ With $d=1-\operatorname{Var}(X)/\mathbb E X$ fixed and the mean free, the paper 
 At fixed relative variance deficit, one approximate lattice coordinate selects at most two consecutive candidates without a search over the indices. For each pair $k,k+1$, the algorithm compares their scores only within a deficit interval of length less than $0.00115/k^8$. A uniform expansion of every transition places the unique minimum of its scaled sixth-order remainder at index three.
 
 The standard-library Python implementation returns the winning index for rational and real algebraic inputs. Section 6 bounds the bit cost in terms of the input and the gap between adjacent optimized logarithmic scores. Appendix B applies Waldschmidt's Theorem A to give a single-exponential worst-case upper bound in the input length.
+
+## [First-descent minimizers of Bernoulli sums at every length](first-descent-all-lengths/)
+
+This sequel settles the cutoff left open in the [earlier first-descent paper](first-descent/). Four trials must be fair. At lengths 5 through 9 the binomial example of Reynolds minimizes the objective. From length 10 onward the minimum occurs at one large probability and equal smaller ones, with tied modes 1 and 2. The minimizing multiset is unique at each feasible length.
+
+[Paper](first-descent-all-lengths/first-finite.pdf) · [Source and exact verification](first-descent-all-lengths/README.md)
