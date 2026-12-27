@@ -1,0 +1,1615 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=158mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006764}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Poisson-binomial density ratios at a fixed relative variance deficit}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Poisson-binomial density ratios}
+\fancyhead[R]{\small\color{ink}Fixed relative variance deficit}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus 0.8ex minus 0.4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus 0.7ex minus 0.3ex}{0.8ex}
+\setlist[enumerate]{leftmargin=*,itemsep=0.3em,topsep=0.5em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus 0.45pt}
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\coef}[2]{[z^{#1}]\,#2}
+\newcommand{\LX}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\labelpart}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\yang}[2]{\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Poisson-binomial density ratios at a fixed\\[3pt]
+   relative variance deficit\par}
+\end{center}
+\begin{abstract}
+For a sum of independent Bernoulli variables, how large can a point
+probability be relative to the Poisson probability with the same mean?
+We determine the sharp factor at every prescribed
+$d=1-\operatorname{Var}(X)/\mathbb E X\in(0,1)$.
+Allowing an independent Poisson summand gives a maximum.
+The optimizing law starts as a single Bernoulli variable, then passes
+through a binomial law with $n$ trials plus a positive Poisson summand
+for every $n=2,3,\ldots$, in order. The optimal count is $n$.
+Exactly two consecutive laws maximize at each transition, all
+transitions are transverse, and all their locations are transcendental.
+Bernoulli sums alone attain the sharp factor precisely up to and
+including the first transition. The proof combines variations of the
+success probabilities with a real interpolation of the trial count.
+Two accompanying Python files certify the finite inequalities by
+integer and rational arithmetic.
+\end{abstract}
+
+\section{The sharp factor and its transitions}\label{sec:statement}
+For a sum $X$ of independent random variables write
+\[
+  \lambda=\EE X,\qquad v=\Var X,\qquad
+  d=1-v/\lambda,\qquad \delta=1-d,\qquad
+  \pi_\lambda(j)=e^{-\lambda}\lambda^j/j!.
+\]
+Fix $0<d<1$. Both $\lambda$ and $v$ may vary. The problem in
+\cite[Proposition 8.1]{anon}, also listed as project 2 in \cite{release},
+is to determine
+\begin{equation}\label{eq:C}
+ C(d)=\sup_X\sup_{j\ge0}\frac{\PP(X=j)}{\pi_\lambda(j)}
+\end{equation}
+over finite Bernoulli sums with success probabilities in $[0,1)$,
+positive mean and the prescribed deficit. Indices of point masses are
+integers. We use $\NN=\{1,2,\ldots\}$.
+
+In the \emph{extended class} we admit
+\begin{equation}\label{eq:class}
+ \begin{gathered}
+ X=\Poi(a)+\sum_i\Bern(p_i),\qquad a\ge0,\qquad 0\le p_i\le1,\\
+ 0<\lambda=a+\sum_i p_i<\infty,\qquad \tau:=\sum_i p_i^2=d\lambda .
+ \end{gathered}
+\end{equation}
+All summands are independent. We allow countably many trials and disregard
+zeros and permutations. The supremum in \eqref{eq:C} equals the maximum
+in \eqref{eq:class}, as we prove below.
+
+\subsection{One branch for each count}
+Put $p_1=d$, $X_1(d)=\Bern(d)$ and $C_1(d)=e^d$. For $n\ge2$ let
+\[
+ a(n,p,d)=np(p-d)/d,\qquad
+ R_i(n,p,d)=\PP\{\Bin(n-1,p)+\Poi(a(n,p,d))=i\}.
+\]
+There is a unique $p_n=p_n(d)\in(d,1)$ solving
+\begin{equation}\label{eq:root}
+ R_{n-2}(n,p,d)=R_n(n,p,d).
+\end{equation}
+Set $a_n=a(n,p_n,d)$ and $X_n(d)=\Bin(n,p_n)+\Poi(a_n)$.
+The mean is $\lambda_n=np_n^2/d$. Define the score at a free
+parameter $p$ and its value at the root by
+\begin{align}
+ T_n(p,d)&=e^{np}n!\left(\frac{d}{np}\right)^n
+    \sum_{i=0}^n\binom ni\frac{[n(1-p)(p-d)/d]^i}{i!},
+       \label{eq:score}\\
+ C_n(d)&=T_n(p_n,d)=\frac{\PP(X_n(d)=n)}{\pi_{\lambda_n}(n)} .
+       \label{eq:branch}
+\end{align}
+The formula follows by summing over the number of Poisson arrivals.
+Here $C_n$ always denotes a single branch.
+
+\begin{theorem}\label{thm:main}
+Each $p_n$ and $C_n$ is real analytic on $(0,1)$. There are numbers
+\[
+ 0=d_0<d_1<d_2<\cdots,\qquad \lim_{n\to\infty}d_n=1,
+\]
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $d_{n-1}<d<d_n$, the sharp factor is $C(d)=C_n(d)$.
+The only maximizing law and count in \eqref{eq:class} are $(X_n(d),n)$.
+\item At $d=d_n$ the only maximizing pairs are
+$(X_n(d),n)$ and $(X_{n+1}(d),n+1)$.
+Each $d_n$ for $n\ge1$ is transcendental. It is the unique root of
+$C_n(d)=C_{n+1}(d)$ in the indicated open interval
+\begin{equation}\label{eq:windows}
+\begin{aligned}
+ &\tfrac35<d_1<\tfrac58,\qquad
+   \tfrac58<d_2<1-\tfrac{11}{60},\\
+ &1-\frac{33}{40n}<d_n<1-\frac{11}{20(n+1)}
+       &&(n\ge3).
+\end{aligned}
+\end{equation}
+At this root $C_{n+1}'(d_n)>C_n'(d_n)$.
+\item Finite Bernoulli sums attain \eqref{eq:C} exactly when
+$0<d\le d_1$. Their only attaining law is then $\Bern(d)$, at count $1$.
+This statement still holds for countable Bernoulli sums and when
+deterministic successes are permitted, provided $a=0$.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+The windows isolate the transitions of the upper envelope. No assertion
+is needed about intersections of branches that lie below it.
+The pointwise result also gives the sharp inequality for every event by
+summation. A nonempty set of counts gives equality for a maximizing law
+only if it consists of that law's single maximizing count, since the
+Poisson mass is positive at every count.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+$n$ & Strict lower bound for $d_n$ & Strict upper bound for $d_n$\\
+\midrule
+1 & $0.618076558848248186647753$ & $0.618076558848248186647754$\\
+2 & $0.736566450506701855541565$ & $0.736566450506701855541566$\\
+3 & $0.801975720215016848455664$ & $0.801975720215016848455665$\\
+4 & $0.841550305710096599662586$ & $0.841550305710096599662587$\\
+5 & $0.867980441225874914463193$ & $0.867980441225874914463194$\\
+6 & $0.886865783730354207025364$ & $0.886865783730354207025365$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row is checked at both rational endpoints in
+Appendix~\ref{app:intervals}. For example, $d=4/5$ selects the
+three-trial law and $d=81/100$ selects the four-trial law. Both sharp
+factors are limits for finite Bernoulli sums.
+
+\subsection{Prior work and scope}
+The bounds in \cite[Proposition 8.1]{anon} are
+\[
+ \max\{e^d,(1-d)^{-1/2}\}\le C(d)\le(1-d)^{-1}.
+\]
+He \cite[Theorem 4.1]{he} determines the limiting coefficient of
+$(1-d)^{-1/2}$ as $d\uparrow1$. Yang \cite{yang} determines the sharp
+uniform square-root constant and studies the fixed-deficit problem
+separately. In particular, the following parts of the picture are
+already available in the cited version of that work.
+\begin{itemize}[leftmargin=*,itemsep=0.35em,topsep=0.5em]
+\item The supporting arguments \cite[Section 80, Theorem 63]{yangproof}
+give finite-mean attainment in the extended model, approximation
+in the original model and a procedure for computing the optimum to
+arbitrary precision at any fixed deficit.
+\item Yang solves the restriction to at most two Bernoulli trials with
+a Poisson component for all $d$. His restricted maximum includes the
+single-trial competitor. He proves the first unrestricted transition,
+locates it in $(0.61807655884,0.61807655885)$, classifies the optimizers
+through $d=71/100$ and bounds the central count two for all $d\ge3/5$.
+He also proves strict improvement over $e^d$ throughout $d>d_1$.
+\item For $d$ sufficiently close to one, Yang proves that only consecutive
+sizes compete, with a unique transverse transition in each tail cell.
+He gives finer lattice corrections and analytic information about those
+transitions in \cite[sections on the lattice correction and the location
+of a tie]{yang}.
+\end{itemize}
+For the narrower problem in which all trials have probability $d$
+and $a=0$, Christensen, Fischer and Kvols obtained a piecewise linear
+logarithmic envelope, as reported in \cite[Section 3.1, (9)]{dsw}.
+The reduction there to $n\le1/(1-d)$ permits the upper support point
+by the binomial adjacent ratios. The log score $nd+\log(n!/n^n)$
+has forward difference $d-n\log(1+1/n)$. Hence the restricted
+transitions are $n\log(1+1/n)$, starting at $\log 2$. These thresholds
+increase with $n$ and exceed $n/(n+1)$, so the next size is available
+at each crossing.
+
+Theorem~\ref{thm:main} connects Yang's initial and terminal ranges
+by a single classification for every size. The proof excludes every
+other maximizing law and gives a common argument for transcendence
+at all ties. We include proofs on the
+overlapping ranges so that no external classification program is required.
+
+\subsection{Proof strategy}
+We first establish attainment and explicit lower bounds for the
+normalized ratio. Sections~\ref{sec:structure} and~\ref{sec:reduce}
+use two different kinds of variation. Freezing both moments at a
+maximizer restricts the possible Bernoulli parameters. Varying the mean
+at fixed deficit then eliminates deterministic successes and all pure
+Bernoulli candidates except one trial. The resulting mixed family
+still has two integer labels, the binomial size $h$ and the count $j$.
+Sections~\ref{sec:mixed} and~\ref{sec:diagonal} force $h=j$.
+Section~\ref{sec:interpolate} interpolates the common integer as a real
+variable. One derivative controls the shape as size varies, and a
+second controls the order of consecutive scores as deficit varies.
+Section~\ref{sec:finish} combines them. The appendices specify the
+finite parts of the proof, verified by \texttt{verify.py} and
+\texttt{interpolation.py}.
+
+\section{Bounds and attainment}\label{sec:bounds}
+Write $P_j=\PP(X=j)$ and
+\[
+ Z_j(X)=\sqrt{\delta}\,P_j/\pi_\lambda(j),\qquad
+ Z^*=\sup_{X,j}Z_j(X)
+\]
+in the extended class. When comparing laws with different deficits
+we normalize each by its own $\sqrt{v/\lambda}$.
+
+\subsection{Central counts}
+For each law it suffices to consider $\lfloor\lambda\rfloor$ and
+$\lceil\lambda\rceil$ to find a maximizing count
+\cite[Section 72]{yangproof}. We recall the short argument. For a
+finite sum, fix its length and mean. At either extremum of
+$(j+1)P_{j+1}-\lambda P_j$ choose a vector with the fewest parameters
+in $(0,1)$. If two interior values are distinct, vary them with their
+sum fixed. The objective is affine in their product, which can move
+both ways. A nonzero slope contradicts extremality. A zero slope
+allows a move to an endpoint, reducing the number of interior values.
+It thus suffices to check $t+\Bin(n,p)$, with $t$ deterministic successes.
+Inside its support,
+\[
+ \frac{(j+1)P_{j+1}}{\lambda P_j}
+ =\frac{n-j+t}{n-\lambda+t}
+  \frac{(j+1)(\lambda-t)}{\lambda(j+1-t)} .
+\]
+Both factors are at most one for $j\ge\lambda$, and at least one
+for $j+1\le\lambda$. The corresponding weak inequalities without
+division also hold at the support boundaries, off the support and
+for point masses.
+
+For the extension, a single $\Bern(p)$ differs in total variation from
+$\Poi(p)$ by $p(1-e^{-p})\le p^2$. The coupling bound for independent
+sums therefore allows the whole tail of a summable family to be
+replaced by a Poisson variable of equal mean with error at most the
+tail sum of squares. A Poisson term can in turn be approximated by many
+equal small trials of exactly the same total mean. Passing to the limit
+proves the central-count assertion. We need only one maximizing count
+with $|j-\lambda|<1$ here. All ties for an optimizing law will be
+addressed later.
+
+\subsection{Factorial and Fourier estimates}
+For $k\in\NN$ and $u>-k$, set
+\[
+ R_k^{\rm St}=\log k!-(k+\tfrac12)\log k+k-\tfrac12\log(2\pi),
+ \qquad U_k(u)=(k+\tfrac12)\log(1+u/k)-u.
+\]
+The superscript distinguishes the factorial remainder from a deleted
+mass. We have $U_k'(u)=(1/2-u)/(k+u)$ and
+\begin{equation}\label{eq:st}
+ \sqrt{2\pi(k+u)}\,\pi_{k+u}(k)=\exp\{U_k(u)-R_k^{\rm St}\},\qquad
+ \frac{5}{64}<k(k+1)(R_k^{\rm St}-R_{k+1}^{\rm St})\le\frac1{12}.
+\end{equation}
+Indeed, with $w=(2k+1)^{-2}$ the difference is
+$U_k(1)=\sum_{\ell\ge1}w^\ell/(2\ell+1)$. A geometric majorant gives
+the upper bound, and the first two terms after multiplication give
+$(1-w)(1/12+w/20)\ge32/405$. By Stirling's formula the remainder tends
+to zero. Summation gives
+$5/(64k)<R_k^{\rm St}\le1/(12k)$ and the corresponding difference
+bounds between any two positive integers.
+
+We use the Fourier estimate of Baillon, Cominetti and Vaisman
+\cite[proof of Theorem 1]{bcv}. For $v>0$ define
+\begin{equation}\label{eq:fourier}
+ H(v)=\frac1\pi\int_0^\pi e^{-v(1-\cos u)}\,\dd u=e^{-v}I_0(v),
+ \qquad F(v)=\sqrt{2\pi v}\,H(v).
+\end{equation}
+Here $I_0(v)=\sum_{k\ge0}(v/2)^{2k}/(k!)^2$, as follows by taking the
+constant Fourier coefficient of $\exp((v/2)(e^{iu}+e^{-iu}))$.
+A Bernoulli characteristic function has squared modulus
+$1-2p(1-p)(1-\cos u)$. Multiplying the resulting exponential bounds
+and including the Poisson factor gives $P_j\le H(v)$ by inversion.
+After scaling $u$ by $1/\sqrt v$, dominated convergence using
+$1-\cos u\ge 2u^2/\pi^2$ on $[0,\pi]$ gives $F(v)\to1$.
+
+\subsection{Uniform lower bounds}
+The following strict margins will also exclude large sizes. Details of
+the few rational endpoint checks are in Appendix~\ref{app:bounds}.
+
+\begin{lemma}\label{lem:witness}
+In the extended class,
+\[
+ \begin{array}{ll}
+ \log Z^*>d/3 & (0<d\le1/4),\\
+ Z^*>1.11 & (1/4\le d\le7/20),\\
+ Z^*>1.133 & (7/20\le d<1).
+ \end{array}
+\]
+In particular $\log Z^*>1/10$ throughout $d\ge1/4$.
+\end{lemma}
+\begin{proof}
+For one trial the log score is $d+\frac12\log(1-d)$. Its derivative
+exceeds $1/3$ up to $1/4$ in the open interval. Concavity and the
+values at $1/4,7/20,16/25$ give the next two bounds up to $16/25$.
+
+For $d\ge16/25$ set $p=\sqrt d$, $q=1-p$,
+$h=\lceil4/(15q)\rceil$ and $x=hq$. Then $p\ge4/5$, $h\ge2$ and
+$4/15\le x\le2/5$. For the upper bound use $q\le1/5$ if $h=2$ and
+$x<4h/(15(h-1))$ otherwise. The law $\Bin(h,p)+\Poi(x)$ has mean
+$h$ and deficit $d$. The contributions from zero and one Poisson
+arrival give $P_h\ge e^{-x}p^h(1+x^2/p)$. Using
+$\log p\ge-q-q^2/(2p)$ and \eqref{eq:st} gives $Z^*\ge G(x,p)$, where
+\[
+ G(x,p)=\sqrt{2\pi x(1+p)}
+   \exp\!\left(-2x-\frac{x(1-p)}{2p}+\frac{5(1-p)}{64x}\right)
+    (1+x^2/p).
+\]
+On the indicated rectangle,
+\begin{align*}
+ \partial_p\log G
+ &=\frac{1}{2(1+p)}-\frac5{64x}+\frac{x}{2p^2}
+             -\frac{x^2}{p(p+x^2)}\\
+ &\ge \frac14-\frac5{64x}+x(1/2-x)+\frac{x^4}{1+x^2}>0 .
+\end{align*}
+For the inequality factor $x/p^2$ from the last two terms of the
+first line. In the lower bound $x(1/2-x)$ is decreasing and the other
+nonconstant terms are increasing. Substituting the respective minima
+gives the strict sign. At $p=4/5$ the second $x$-derivative of $\log G$
+is at most $-1/(2x^2)+1/(32x^3)+5/2<0$, by evaluation at the right
+endpoint of this increasing majorant. Both endpoint values of
+$G(x,4/5)$ exceed $1.133$. Finally $e^{1/10}<1.11$.
+\end{proof}
+
+\subsection{Existence in the extended class}
+For a central count and $\lambda\to\infty$, \eqref{eq:st} gives
+$\sqrt{2\pi\lambda}\,\pi_\lambda(j)\to1$ uniformly in $|j-\lambda|<1$.
+As $v=\delta\lambda$, \eqref{eq:fourier} implies $\limsup Z_j\le1$
+at fixed $d$. Lemma~\ref{lem:witness} therefore confines the supremum
+to a bounded range $\lambda\le M$. Also $\lambda\ge d$ by
+$d\lambda=\sum p_i^2\le\lambda^2$. There are only finitely many central
+counts on this range and their denominators stay bounded away from zero.
+
+Order the probabilities decreasingly and append zeros if necessary.
+Take a subsequence with convergent means and coordinatewise limits.
+Since $p_{N+1}\le M/(N+1)$, we have
+$\sum_{i>N}p_i^2\le M^2/(N+1)$. Thus the limiting vector has the
+required square sum. Its sum is at most the limiting mean, and the
+difference is assigned to the Poisson component. The tail replacement
+bound above gives convergence of all point masses by first fixing $N$
+and then letting $N$ increase. Keeping a maximizing sequence's central
+count fixed on a further subsequence gives attainment. This argument
+also explains the role of the extended class in \cite{yangproof}.
+
+\section{Variations at the maximizing moments}\label{sec:structure}
+Fix any maximizing law and choose a maximizing central count $j$.
+At its own mean and variance it must maximize the probability of this
+particular count, since those moments fix the deficit and denominator.
+Remove the $t$ deterministic successes and put
+\[
+ s=j-t,\quad L=\lambda-t,\quad
+ u_p(z)=1+p(z-1),\quad G(z)=e^{a(z-1)}\prod_{0<p_i<1}u_{p_i}(z).
+\]
+Then $s\ge0$, $|s-L|<1$ and $\coef{s}{G}>0$. Negative coefficient
+indices will always mean zero. We keep both moments fixed in this section.
+
+\subsection{Finiteness and a real-rootedness fact}
+There cannot be infinitely many positive interior probabilities.
+Otherwise there are infinitely many distinct ones. Fix $a$ and vary
+any three distinct interior probabilities with their sum and sum of
+squares fixed. The constraint gradients are independent. The Lagrange
+multiplier condition puts their three points $(p,D(p))$ on one line,
+where
+\[
+ D(p)=\coef{s}{\frac{(z-1)G(z)}{1+p(z-1)}} .
+\]
+Fixing two distinct values puts all such points on the same line.
+But $G(0)>0$ by summability after deterministic successes are removed.
+As a rational function of $p$, $D(p)$ has a pole of order $s+1$ at
+one from $-G(0)(-p)^s/(1-p)^{s+1}$. It cannot agree with an affine
+function at infinitely many points.
+
+For $W(z)=e^{a(z-1)}P(z)$ with a nonzero real-rooted polynomial $P$,
+write $w_i=\coef{i}{W}$. We will use the inequalities
+\begin{equation}\label{eq:newton}
+ w_i^2\ge\frac{i+1}{i}w_{i-1}w_{i+1}\quad(i\ge1),
+ \qquad (w_{s-1},w_s)\ne(0,0)\quad\text{if }P(0)\ne0.
+\end{equation}
+For the second assertion require $s\ge0$, and $s\le\deg P+1$ if $a=0$.
+Indeed differentiation replaces $P$ by $P'+aP$. At every old root
+the multiplicity drops by one. Away from the roots, $P'/P$ is strictly
+decreasing on each interval for nonconstant $P$. The new roots are
+simple, one between each consecutive pair, with one more to the left
+when $a>0$. These exhaust the degree. Thus a multiple zero at zero of
+$W^{(s-1)}$ would imply $P(0)=0$. The constant and leading coefficients
+cover the endpoints. For the inequality apply
+$(T')^2-TT''\ge0$ to $T=W^{(i-1)}$ at zero. The derivative of the
+logarithmic derivative off the roots is a sum of nonpositive terms,
+and the inequality at a root is immediate.
+
+\subsection{Purely Bernoulli maximizers at a central count}
+Suppose $a=0$ and there are $n$ interior parameters. Then $n\ge1$ and
+$0\le s\le n$. We give the needed two-value argument of
+Kova\v{c}ec, Kuhlmann and Riener \cite[Theorem 2]{kkr} in the form
+used for a point mass by Schubr \cite[Lemma 2.2 and Appendix A]{schubr}.
+Fix the number $n$ and the deterministic terms, and among maximizing
+vectors choose one with the largest number $r$ of distinct interior
+values. If $r\ge3$, choose one copy of each and perturb the constant
+term of the monic polynomial having these $r$ simple roots. In either
+direction all roots remain real and interior for a small perturbation.
+The first two elementary symmetric functions stay fixed, and the
+point mass is affine in the perturbation. Its slope must be zero.
+If any copy was left unselected, the altered roots together with an
+old value would give more than $r$ distinct values at the same
+maximum. If none was left, the slope has absolute value $\binom ns$
+from the coefficient of $(z-1)^n$. This proves $r\le2$, hence the
+restriction holds for every maximizing vector.
+
+For three parameters with fixed sum and sum of squares the slope of
+the mass in their product is
+\begin{equation}\label{eq:three}
+ \coef{s}{(z-1)^3G_{\rm rest}(z)},
+\end{equation}
+where the three factors have been removed. For $0<x<y<1$ the slope
+must be nonnegative at $(x,x,y)$, and nonpositive at $(x,y,y)$,
+$(0,x,y)$ and $(0,p,p)$ with $0<p<1$. In the monic cubic with these
+roots the constant term is the negative of the product. Raising it
+splits a smaller double root, lowering it splits a larger double root
+and moves a simple zero root inward when present. Each variation
+requires at most one available zero parameter.
+
+Assume now that $x<y$ occur with multiplicities $m,h$, respectively.
+If $m,h\ge2$, set
+\[
+ W=(z-1)^3u_x^{m-2}u_y^{h-2},\quad
+ \alpha=(1-x)/x,\quad \beta=(1-y)/y,\qquad \alpha>\beta>0.
+\]
+The first three signs from \eqref{eq:three} give
+\begin{align*}
+ \beta w_s+w_{s-1}&\ge0,\qquad \alpha w_s+w_{s-1}\le0,\\
+ \alpha\beta w_s+(\alpha+\beta)w_{s-1}+w_{s-2}&\le0.
+\end{align*}
+Since $\deg W=n-1$, \eqref{eq:newton} gives $w_s<0<w_{s-1}$.
+Thus $s\ge2$ as $w_0<0$. For $r=-w_s/w_{s-1}\in[1/\alpha,1/\beta]$
+the last sign gives
+\[
+ \frac{w_{s-2}w_s}{w_{s-1}^2}\ge
+ 1-(1-\alpha r)(1-\beta r)\ge1,
+\]
+contradicting \eqref{eq:newton}.
+
+If $m=n-1\ge2$ and $h=1$, let $B(x)=x^s(1-x)^{n-s}$.
+Differentiating the binomial mass for $n$ and $n+1$ trials three
+times, the signs for $(x,x,y)$ and $(0,x,y)$ give
+\[
+ B'''(x)\ge0,\qquad (1-x)B'''(x)-3B''(x)\le0 .
+\]
+The first sign excludes $s=0$. If $1\le s<n$, then
+\[
+ B''(x)=n(n-1)x^{s-2}(1-x)^{n-s-2}(x-x_-)(x-x_+),\qquad
+ nx_\pm=s\pm\sqrt{\frac{s(n-s)}{n-1}} .
+\]
+An interior zero of $B''$ would be simple, whereas the two signs
+would force $B'''=0$ there. Hence $B''>0$.
+Since $nx<L<s+1$ and $(n-1)x=L-y>s-2$, the square root being at
+least one gives $x<x_-\le(s-1)/n$ and
+$0<x_--x<(1-x)/n$. Consequently
+\[
+ \frac{B'''}{B''}=\frac{s-2}{x}-\frac{n-s-2}{1-x}
+      -\frac1{x_--x}-\frac1{x_+-x}
+ <(n-1)+\frac1{1-x}-\frac n{1-x}<0.
+\]
+This contradiction leaves only $s=n$ when the smaller value is repeated.
+
+We next show that a positive $s$ must exceed $L$. For $N\ge2$ and
+$1\le s\le Np<s+1$, put $q=1-p$, $D=Np-s$ and $B=p^s q^{N+1-s}$.
+Leibniz's rule gives
+\[
+ (pq)^3 B'''/B=sq(2-p+3D)+D(p^2-D^2)
+       \ge q(2-p)(1+D)>0 .
+\]
+Here $p^2-D^2\ge-q(1+p)$. Thus
+$\coef{s}{(z-1)^3u_p^{N-2}}>0$ by differentiating $u_p^{N+1}$.
+Suppose $1\le s\le L$. Equal parameters contradict the sign at
+$(0,p,p)$ with $N=n$. For distinct values the preceding argument
+leaves one $x$ and $n-1$ copies of $y$. If $(n-1)y<s$, then
+$s<ny<s+1$, and we use $(0,x,y)$ with $N=n$, $p=y$.
+If $(n-1)y\ge s$, then $n-1\ge2$ and we use $(x,y,y)$ with $N=n-1$,
+$p=y$. Both give the same contradiction.
+
+If $t>0$, reflect all $n+t$ parameters by $p\mapsto1-p$. At this
+fixed length the reflected vector maximizes the mass at $n-s$ for
+the reflected moments, since an improvement reflects back to an
+improvement. It has $t$ zero parameters, so the argument just given
+applies to it without increasing its length. Its mean is $n-L$.
+Combining $n-s=0$ or $n-s>n-L$ with $s=0$ or $s>L$ gives
+\begin{equation}\label{eq:finite}
+ \begin{aligned}
+ t>0&\ \Longrightarrow\ s\in\{0,n\},\\
+ 0<s<n&\ \Longrightarrow\ t=0,\quad s>L,\quad
+ \text{all equal or one smaller and the rest equal}.
+ \end{aligned}
+\end{equation}
+
+\subsection{A positive Poisson component}
+Suppose $a>0$. We use the two-trial transfer from
+\cite[section on the transfer at index two]{yang} with the sum as parameter.
+Keep the square sum $b$ of two trials fixed and vary their sum $c$.
+Their product is $e_c=(c^2-b)/2$. Adjust the Poisson intensity to
+$A=a+c_0-c$ from the original sum $c_0$. With $w=z-1$, the factors
+being varied and their first two derivatives in $c$ are
+\begin{equation}\label{eq:pair}
+ e^{Aw}(1+cw+e_cw^2),\qquad
+ -e_c e^{Aw}w^3,\qquad e^{Aw}(-cw^3+e_cw^4).
+\end{equation}
+The two probabilities are $(c\pm\sqrt{2b-c^2})/2$. Unequal interior
+values permit both directions, $(p,p)$ permits a decrease, and
+$(0,p)$ and $(p,1)$ permit an increase. At a pair containing zero
+the first derivative vanishes, so the one-sided second derivative
+must be nonpositive.
+
+If two interior values $x<y$ occur, set $W=w^3G/(u_xu_y)$.
+The first and second conditions at $(x,y)$ give $w_s=0$ and
+$xyw_{s-1}\le0$. Using $(0,x)$ in \eqref{eq:pair} gives
+$-x[(1-y)w_s+yw_{s-1}]\le0$. This forces two consecutive zeros,
+contrary to \eqref{eq:newton}. Hence there is at most one interior
+value, say $p$ with multiplicity $h$.
+
+Suppose $t\ge1$ and $h\ge2$. Put $q=1-p$ and
+$W=w^3 e^{aw}u_p^{h-2}$. Using $(p,p)$, $(0,p)$ and $(p,1)$ in turn
+gives
+\[
+ w_s\le0,\qquad q w_s+p w_{s-1}\ge0,\qquad q w_{s+1}+p w_s\ge0 .
+\]
+The last index increases because one deterministic success is used.
+For $s=0$ the middle sign fails. Otherwise the adjacent coefficients
+have product at least $w_s^2$, and both are positive even if $w_s=0$
+by \eqref{eq:newton}. This again contradicts \eqref{eq:newton}.
+
+Finally, if $t\ge1$ and $h=1$, take $W=w^3e^{aw}$. The pairs
+$(0,p)$ and $(p,1)$ give $w_s,w_{s+1}\ge0$. Hence $s\ge1$. With
+$D=s-a<\min(s,1+p)$, the signs after multiplying $w_i$ by
+$a^3/\pi_a(i)$ become
+\[
+ D^3-3sD+2s\ge0,\qquad D^3+3D^2-3sD-s\ge0 .
+\]
+If $1\le D<2$, then $s\ge2$ and the first left side is at most
+$(D-2)(D^2+2D-2)<0$. If $0\le D<1$, the second is at most
+$(D-1)(D^2+4D+1)<0$. We conclude that
+\begin{equation}\label{eq:shift}
+ t\ge1,\quad a>0,\quad h=1\quad\Longrightarrow\quad
+ 1\le s<a<L<s+1 .
+\end{equation}
+
+\section{Reduction at fixed deficit}\label{sec:reduce}
+\begin{proposition}\label{prop:mixed}
+Each maximizing law in \eqref{eq:class} is either $\Bern(d)$ or
+\begin{equation}\label{eq:mixed}
+ \Bin(h,p)+\Poi(a),\qquad h\in\NN,\quad d<p<1,\quad a=hp(p-d)/d .
+\end{equation}
+\end{proposition}
+The proof occupies this section. We continue to use the maximizing
+central count chosen for the given law. In particular we are excluding
+representations of every maximizer.
+
+\subsection{The two ends of a finite support}
+At the left endpoint $j=t>0$, even with a Poisson component,
+\[
+ \frac{P_t}{\pi_\lambda(t)}
+ \le e^t t!/\lambda^t\le e^t d^t t!/t^t<e^{td}t!/t^t.
+\]
+Use $\prod(1-p_i)\le\exp(-\sum p_i)$ over interior trials and
+$\lambda\ge t/d$. The last inequality is $de^{1-d}<1$ and the final
+score is attained by $\Bin(t,d)$ at $t$. At $j=t=0$ the ratio is at
+most one.
+
+At the right endpoint of a finite sum of $N$ positive parameters
+(including ones), the arithmetic-geometric mean inequality and
+$\lambda\le Nd$ by Cauchy--Schwarz give
+\[
+ \frac{P_N}{\pi_\lambda(N)}\le e^{Nd}N!/N^N.
+\]
+Equality requires $\Bin(N,d)$. If $N>1$, move from $p=d$ to $p>d$
+in \eqref{eq:mixed} with $h=N$. At count $N$, \eqref{eq:score} gives
+\[
+ \left.\partial_p\log T_N(p,d)\right|_{p=d}
+        =N(N-1)(1-d)/d>0.
+\]
+Thus only the single Bernoulli survives at an endpoint. By
+\eqref{eq:finite} this also excludes all purely Bernoulli laws with
+deterministic successes.
+
+\subsection{Deterministic successes with a positive Poisson component}
+The remaining shifted forms are $t+\Bern(p)+\Poi(a)$ with $t\ge1$,
+where $p=0$ denotes a shifted Poisson law. If $p>0$ use
+\eqref{eq:shift}. For $p=0$ the ratio at $t+s$ divided by the ratio
+at $t+s-1$ is $\delta(t+s)/s$ for $s\ge1$, so $s=\lfloor a\rfloor$
+can be chosen. The left endpoint has already been excluded.
+In both cases write
+\[
+ n=t+s,\quad s\ge1,\quad r=a-s\ge0,\quad u=p+r<1,\quad
+ \lambda=n+u,\quad v=a+p(1-p).
+\]
+The target mass is $\pi_a(s)(1-pr/a)$. Formula~\eqref{eq:st} yields
+\[
+ \log Z_n=U_s(r)-U_n(u)-R_s^{\rm St}+R_n^{\rm St}
+   +\tfrac12\log(1+p(1-p)/a)+\log(1-pr/a).
+\]
+The last two terms sum to at most $p(1-p-2r)/(2a)$. By integration,
+\begin{align*}
+ U_s(r)+\frac{p(1-p-2r)}{2a}-U_s(u)
+ &=\int_r^u\frac{(1/2-y)(y-r)}{(s+r)(s+y)}\,\dd y\\
+ &\le\frac1{s^2}\int_0^{1/2}(1/2-y)y\,\dd y
+ =\frac1{48s^2}.
+\end{align*}
+The difference $U_s(u)-U_n(u)$ is largest at $u=1/2$, where integration
+bounds it by $(1/s-1/n)/8$. Subtracting the factorial difference gives
+\[
+ \log Z_n\le\frac3{64}(1/s-1/n)+\frac1{48s^2}
+       \le\frac{13}{192s}.
+\]
+This is below $1/10$. For $d\le1/4$ we also have
+$s=\lambda-t-u>t(1-d)/d-1\ge1/(2d)$, so the bound is below $d/3$.
+Lemma~\ref{lem:witness} excludes both forms.
+
+\subsection{A binomial estimate away from the right endpoint}
+For $\Bin(n,p)$ with $1\le j<n$, put $k=n-j$ and $z=j-np\in(0,1)$.
+Cancelling the factorials gives
+\begin{equation}\label{eq:binomial}
+ \log Z_j=U_k(z)-R_k^{\rm St}+R_n^{\rm St}
+   <\frac3{64k}+\frac5{64n}\le\frac{11}{128}<\frac1{10},
+\end{equation}
+using $U_k(z)\le U_k(1/2)<1/(8k)$. For a maximizing binomial of
+this form, \eqref{eq:finite} gives the required displacement and
+$p=d$. Thus $d\ge1/4$ is impossible. At $j=1$ the unnormalized score
+is $e^{nd}(1-d)^{n-1}<e^d$. For $d\le1/4$ and $j\ge2$, we have
+$n>1/d$ and $k=n(1-d)-z>1/(2d)$. The first bound on the right in
+\eqref{eq:binomial} is below $11d/64<d/3$, again a contradiction.
+
+\subsection{One smaller probability}
+It remains to exclude one $x$ and $h=n-1$ copies of $y$ with
+$0<x<y<1$ and $1\le j\le h$. Here $0<z=j-\lambda<1$ by
+\eqref{eq:finite}. We derive restrictions at fixed deficit before
+using an auxiliary comparison with a binomial of the same mean.
+Write
+\[
+ \xi=y-x,\quad q=1-y,\quad H=hyq,\quad b=x+z=j-hy,\quad
+ \theta=j-ny=z-\xi,\quad P=P_j .
+\]
+The constraint is $\sum_i(p_i^2-dp_i)=0$ and $x<d<y$, so $2y-d>0$.
+For $D_i=\partial_{p_i}\log P$ the Lagrange multiplier condition for
+the log ratio gives
+\begin{equation}\label{eq:mult}
+ D_i=A+Bp_i,\qquad A=z/\lambda-dB/2,\qquad D_0=P_{j-1}/P-1\le A.
+\end{equation}
+The last inequality follows by adding a trial at zero and increasing
+it while adjusting one $y$ to stay on the constraint. Its right
+derivative in the log ratio after that adjustment is $D_0-A$.
+This uses the stationarity and deletion method in \cite{yang} with
+the multiplier for the prescribed deficit.
+
+Deleting trial $i$, the mass at $j-1$ divided by $P$ is
+$1+(1-p_i)D_i$. Count successes at $j$ and failures at $j-1$ to obtain
+\begin{align*}
+ z&=vA+\tau R B,\qquad R=\sum_i p_i^2(1-p_i)/\tau,\\
+ (n-j+1)(1+D_0)&=n-\lambda+(n-\lambda-v)A+(v-\tau R)B .
+\end{align*}
+Eliminating $\tau RB$ and using \eqref{eq:mult} gives
+\begin{equation}\label{eq:count}
+ 1\ge vB+(z-1)A,\qquad z/\lambda=B(R-\delta/2),\qquad
+ A=B(R-1/2).
+\end{equation}
+Since $y-d=x\xi/\lambda<x/h<q$ by $\lambda<j\le h$, we have
+\[
+ R=1-x-y+xy/d=\delta-(d-x)(y-d)/d>\delta/2 .
+\]
+Thus $B>0$. Set
+\[
+ \omega=x^2/\tau<1/n,\qquad
+ w=\tfrac12-(1-\omega)\xi=R-\tfrac12+x,\qquad
+ u=w+\xi=\tfrac12+\omega\xi .
+\]
+Conditioning on the single smaller trial and using the binomial
+adjacent ratio gives
+\[
+ D_x=\frac{\theta}{nyq-\xi\theta}=Bw,\qquad
+ z/B=vw+H\xi .
+\]
+The denominator is $jx(1-y)+(n-j)y(1-x)>0$ and equals
+$v+\xi(1-2x-z)$. Subtracting $\theta/B$ from $z/B$ and then using
+\eqref{eq:count} gives, with $I=1/B$,
+\begin{align}
+ I&=H+w(2x+z-1),\qquad H(z-u)=wb(1-b),\label{eq:nonpure}\\
+ 0&\le I-v-(z-1)(w-x)=x(b-2+2w). \label{eq:oneside}
+\end{align}
+For the second identity in \eqref{eq:nonpure}, substitute the first
+into $zI=vw+H\xi$ and use $v=H+x(1-x)$.
+
+Since $b<2$, \eqref{eq:oneside} forces $w>0$. With $r=b-1$ this gives
+\[
+ r\ge1-2w=2(1-\omega)\xi>\xi,\qquad
+ z<u,\qquad x=b-z>\tfrac12+r-\omega\xi>\tfrac12 .
+\]
+In particular $d>1/2$. We now compare normalized masses at fixed
+$\lambda,j$ along $y_t=(\lambda+t)/n$, $x_t=y_t-t$, $0\le t\le\xi$.
+For this calculation abbreviate $y_t$ by $y$ and set
+\[
+ q=1-y,\quad c=2y-1,\quad \theta=z-t,\quad
+ r_t=\theta-q=j-hy-1,\quad W=nyq,\quad V=W+ct-t^2 .
+\]
+Then $V$ is the variance, $x_t\ge x>1/2$, $c>2t$ and
+$r_t\ge r>\xi\ge t$. In particular $\theta=q+r_t>0$.
+The probability at $j$ and the quantity to compare are
+\[
+ P(t)=\binom nj y^j q^{n-j}(1-t\theta/W)>0,\qquad
+ \psi(t)=\log(\sqrt V P(t)).
+\]
+Using $W'=-c$ and $V'=-2(1-1/n)t$, for $t>0$ we find
+\begin{align*}
+ \frac{\psi'(t)}{t}
+ &=-\frac{1-1/n}{V}+\frac{W-c\theta-\theta^2}{W(W-t\theta)},\\
+ VW(W-t\theta)\frac{\psi'(t)}{t}
+ &=W[-r_t(1+r_t)+t\{c-t+(1-1/n)\theta\}]\\
+ &\hspace{2em}{}-t(c-t)\theta(c+\theta)<0 .
+\end{align*}
+Indeed $t(c-t+(1-1/n)\theta)<r_t(c+\theta)
+=r_t(y+r_t)<r_t(1+r_t)$. Thus at $t=0$ the equal-parameter binomial
+has a larger normalized score, since $\sqrt\lambda\,\pi_\lambda(j)$
+is constant along the comparison. The auxiliary binomial may have a
+different deficit. The upper bound for its log score \eqref{eq:binomial}
+still applies, as $z$ is unchanged. This contradicts
+Lemma~\ref{lem:witness} at the original deficit.
+The only remaining case with $a>0$ has $t=0$ and a single interior
+value. The deficit equation gives \eqref{eq:mixed}, proving
+Proposition~\ref{prop:mixed}.
+
+\section{Stationarity after deleting one trial}\label{sec:mixed}
+For \eqref{eq:mixed} put $q=1-p$, $\lambda=hp^2/d$ and abbreviate
+$R_i(h,p,d)$ to $R_i$ (also for $h=1$). Thus
+$P_i=qR_i+pR_{i-1}$. We differentiate at fixed $d$ and fixed count.
+
+\begin{lemma}\label{lem:delete}
+The derivative of the log ratio obeys
+\begin{equation}\label{eq:delete}
+ P_j\frac{\dd}{\dd p}\log(P_j/\pi_\lambda(j))=hp(R_{j-2}-R_j).
+\end{equation}
+There is no interior stationary point for $j=0,1$. For any $j\ge2$
+there is at most one, and if present it is a strict maximum with
+negative second log derivative. For $j=h\ge2$ it always exists.
+Every maximizing mixed law has a unique maximizing count.
+\end{lemma}
+\begin{proof}
+Counting successes, and then differentiating the convolution, gives
+\begin{align*}
+ (j-\lambda)P_j&=a(P_{j-1}-P_j)+hpq(R_{j-1}-R_j),\\
+ P_j'&=h(R_{j-1}-R_j)+a'(P_{j-1}-P_j).
+\end{align*}
+Use $\lambda'/\lambda=2/p$ and $a'-2a/p=h$ to get
+\eqref{eq:delete}. The right side is negative for $j=0,1$.
+
+The deleted masses are positive and strictly log concave by
+\eqref{eq:newton}. Increasing $a$ alone gives
+\[
+ \partial_a\log(R_j/R_{j-2})=R_{j-1}/R_j-R_{j-3}/R_{j-2}>0 .
+\]
+Increasing one remaining probability $u$ also increases this ratio.
+Indeed, deleting that trial as well gives masses $T_i$ with
+$s_i=T_{i-1}/T_i$ strictly increasing, and
+$\partial_u\log R_i=(s_i-1)/(1-u+us_i)$ is increasing in $s_i$.
+Since $a'>0$, the ratio $R_j/R_{j-2}$ has positive derivative in $p$,
+giving the strict maximum and the second derivative assertion.
+At $j=h\ge2$ the limits of $R_{h-2}-R_h$ at $p=d$ and $p=1$ are
+respectively strictly positive and strictly negative. This proves
+existence and the analytic implicit function theorem gives the claimed
+analyticity in $d$.
+
+For fixed $p$ the ratio $R_j/R_{j-2}$ strictly decreases as $j\ge2$
+increases, again by strict log concavity. Every maximizing count for
+the same globally maximizing law must satisfy \eqref{eq:delete} with
+zero derivative, so there is at most one. In particular, every such
+count is central.
+\end{proof}
+
+\subsection{The displacement of a stationary count}
+At a stationary point with $j\ge2$, let $K$ be the Poisson count
+conditional on the deleted sum being $j$. Its probabilities $u_k$
+are proportional to
+\[
+ \binom{h-1}{j-k}p^{j-k}q^{h-1-j+k}\frac{a^k}{k!},
+ \qquad k_0=\max(0,j-h+1)\le k\le j .
+\]
+Writing $m=\EE K$, factorial moments and consecutive weight ratios give
+\begin{equation}\label{eq:momK}
+ \EE[K(K-1)]=a^2R_{j-2}/R_j=a^2,\qquad
+ \EE[K(K+h-1-j)]=\frac{aq}{p}(j-m).
+\end{equation}
+For the second identity sum
+$k(k+h-1-j)u_k=(aq/p)(j-k+1)u_{k-1}$. The first summand on the left
+vanishes also when $k_0>0$.
+
+We have $\Var K<m$. To see this, let
+\[
+ s_k=(k+1)u_{k+1}/u_k=\frac{aq}{p}\frac{j-k}{k+h-j}
+ \quad(k_0\le k\le j),\qquad u_{j+1}=0.
+\]
+This is decreasing. Its covariance with $K$ is nonpositive, and is
+\[
+ \EE[(K-m)s_K]=\Var K-m-k_0(k_0-1-m)u_{k_0}.
+\]
+For $k_0>0$ the last correction is strictly positive. For $k_0=0$
+the covariance is strictly negative because the support has at least
+two points. This proves the strict bound, including the case $h=1$.
+Consequently $m^2-m\le a^2<m^2$. Substituting $m=a+w$ in
+\eqref{eq:momK} gives
+\begin{equation}\label{eq:z}
+ 0<w<1,\qquad z:=j-\lambda=w\left(q-\frac{p(j-h)}a\right).
+\end{equation}
+We record three consequences.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $j<h$, then $z>0$ and $hq>\sqrt2$. For the latter, at fixed
+$p$ decreasing $a$ to zero makes $R_j/R_{j-2}$ strictly smaller than
+one. With $k=h-j\ge1$ the binomial ratio gives
+$p/q<\sqrt{j(j-1)/(k(k+1))}$. Hence
+$\sqrt2(1+p/q)<\sqrt2+j-1/2<h$.
+\item If $j>h$, then $K\ge j-h+1$, so
+$a^2\ge(j-h)(j-h+1)\ge2$. We have $z<q$, and $z>0$ requires
+$a>p(j-h)/q$.
+\item If $j=h=n\ge2$, then
+\begin{equation}\label{eq:diaglocation}
+ 0<z=wq<q,\qquad n-q<\lambda_n<n,\qquad
+ n(n-1)<(np_n)^2/d<n^2 .
+\end{equation}
+The means and the Bernoulli parameter sums of different diagonal
+branches are therefore strictly ordered.
+\end{enumerate}
+
+\section{Excluding other counts and large sizes}\label{sec:diagonal}
+\begin{proposition}\label{prop:diagonal}
+For $0<d\le3/5$ the only maximizing pair is $(\Bern(d),1)$.
+For $d\ge3/5$, apart from this pair, only $(X_n(d),n)$ with
+$n\ge2$ and $n\delta\le21/10$ need be considered. In fact for
+$n\ge6$ a maximizing mixed branch must have $n\delta<5/3$.
+\end{proposition}
+We use the Poisson--Charlier expansion and the exchange of index and
+binomial size in \cite{yang}. We give the inequalities needed at fixed
+deficit, including the finite checks. Throughout, $h\ge1$ and a
+putative mixed maximizer has $j\ge2$, $|z|=|j-\lambda|<1$ by
+Lemma~\ref{lem:delete}.
+
+\subsection{Small deficits, including diagonal counts}
+Suppose $0<d\le1/4$. Define
+\[
+ (1+s/\sqrt\mu)^n e^{-\sqrt\mu\,s}
+ =\sum_{k\ge0}P_k^{\rm Ch}(n,\mu)s^k/k!,\quad
+ A_k=P_k^{\rm Ch}(h,h),\quad B_k=P_k^{\rm Ch}(j,\lambda).
+\]
+The generating function of $X$ divided by $e^{\lambda(u-1)}$ is
+the generating function above at $(n,\mu)=(h,h)$ and
+$s=\sqrt{\lambda d}(u-1)$. Also
+\[
+ \frac{[u^j]\exp((\lambda+\sqrt\lambda s)(u-1))}
+      {\pi_\lambda(j)}
+ =(1+s/\sqrt\lambda)^j e^{-\sqrt\lambda s}.
+\]
+Extracting coefficients therefore gives
+\begin{equation}\label{eq:char}
+ P_j/\pi_\lambda(j)=\sum_{k\ge0} A_k B_k\,d^{k/2}/k!.
+\end{equation}
+The entire series may be integrated termwise on a fixed coefficient
+circle. Here $A_0=B_0=1$, $A_1=0$, $A_2=-1$, $A_3=2/\sqrt h$ and
+$A_4=3-6/h$. The polynomial checks in Appendix~\ref{app:bounds} prove
+\begin{equation}\label{eq:charbounds}
+ \begin{gathered}
+ -B_2/2+|B_3|/6+|B_4|/32<5/6,\\
+ \begin{array}{c|rrrrrr}
+ k&5&6&7&8&9&10\\ \hline
+ |A_k|<&8&22&56&140&450&1500\\
+ |B_k|<&12&25&65&220&1050&4600
+ \end{array}
+ \end{gathered}
+\end{equation}
+Subtract one from \eqref{eq:char} and divide by $d$. The terms of
+degrees two to four contribute less than $5/6$. For $5\le k\le8$
+we have $|A_kB_k|/k!\le4/5$, and for $k=9,10$ the bound is $2$.
+
+For the tail put $x=|1+s/\sqrt\mu|^2$. The squared modulus of the
+generating function is $e^{|s|^2}x^n e^{\mu(1-x)}$. The last two
+factors have maximum $\exp(\mu-n+n\log(n/\mu))$. This equals one for
+$(h,h)$ and is at most $e^{1/2}$ for $(j,\lambda)$, by integrating
+$\log(t/\lambda)$ from $\lambda$ to $j$ and using $\min(j,\lambda)>1$.
+Cauchy's inequality on $|s|=\sqrt k$ and \eqref{eq:st} now give
+\[
+ |A_kB_k|/k!\le e^{1/4}k!(e/k)^k<4\sqrt k.
+\]
+For $k\ge11$ the ratio of successive $\sqrt k/2^{k-2}$ is below
+$21/40$. With $u=2\sqrt d\le1$, the normalized contribution from
+$k\ge5$ in absolute value is bounded by
+\[
+ u^3\left\{\frac45\sum_{k=5}^8 2^{2-k}
+       +2(2^{-7}+2^{-8})+\frac{4(10/3)2^{-9}}{1-21/40}\right\}
+  =\frac{1939}{7296}u^3<\frac9{32}u^3 .
+\]
+As $u^3\le u^2\le1$, $5/6+9u^3/32<1+u^2/8=1+d/2$.
+Thus the ratio is below $1+d+d^2/2<e^d$.
+
+\subsection{Small integer sizes}
+Assume $d\ge1/4$ and $1\le h\le5$, $2\le j\le5$. Let $c=d/p$ and
+$U=p(h-c)$. Both $p$ and $c$ are in $[1/4,1]$. Convolution gives
+\begin{equation}\label{eq:small}
+ \frac{P_j}{e^d\pi_\lambda(j)}
+ =e^U B_{h,j}(p,c),\qquad
+ B_{h,j}=\sum_{i=0}^{\min(h,j)}\binom hi\frac{j!}{(j-i)!}
+ \left(\frac c h\right)^i(1-p)^{h-i}(1-c)^{j-i}.
+\end{equation}
+On the whole square for $h\ne j$, and on the part $pc\le3/5$ for
+$h=j$, Appendix~\ref{app:bounds} verifies
+\begin{equation}\label{eq:poly}
+ h^h\,23!\left(\sum_{k=0}^{23}\frac{(-U)^k}{k!}-B_{h,j}\right)>0.
+\end{equation}
+The displayed Taylor polynomial is a lower bound for $e^{-U}$ since
+$U\ge0$. Every such pair therefore scores strictly below $e^d$.
+
+\subsection{Bounds for large sizes}
+The series gives $I_0''+I_0'/v=I_0$, hence $F''+2F'=-F/(4v^2)$ for $F$ in
+\eqref{eq:fourier}, so $e^{2v}F'(v)$ decreases strictly.
+Appendix~\ref{app:bounds} verifies $F'(5/3)<0$ and $F(5/3)<1.116$.
+Thus $F$ decreases on $[5/3,\infty)$.
+
+Let $Y$ be a sum of independent Bernoulli variables of finite total
+mean and an independent $\Poi(A)$ with $A\ge\sqrt2$. Its deficit may
+differ from $d$. By convolution each mass is at most $\sqrt2 e^{-\sqrt2}$,
+the modal mass of $\Poi(\sqrt2)$. For $V=\Var Y\le5/3$ use this bound
+and for $V\ge5/3$ use the Fourier estimate. The scalar comparisons
+in Appendix~\ref{app:bounds} give
+\begin{align}
+ &\sqrt{2\pi V}\,\PP(Y=i)<1.116
+    &&\text{if }A\ge\sqrt2,\label{eq:cap}\\
+ &1.116\,e^{1/72}<1.133,\qquad F(3)e^{1/72+2/45}<1.133,
+    && F(7/2)e^{1/72+2/45}<1.11 .\label{eq:margin}
+\end{align}
+We now treat $d\ge1/4$, $\max(h,j)\ge6$.
+
+\labelpart{The case $j\le h$}
+Let $c=d/p=hp/\lambda$. Take independent Poisson variables $A,B,D$
+with means $hp,hq,a$. Condition the event
+$\{A+B=h,\ A+D=j\}$ successively on the two sums. This is Yang's
+exchange identity \cite[section on the binomial and Poisson family]{yang}.
+\begin{equation}\label{eq:exchange}
+ \frac{P_j}{\pi_\lambda(j)}=\frac{\PP(Y=h)}{\pi_h(h)},\qquad
+ Y=\Bin(j,c)+\Poi(hq).
+\end{equation}
+It holds also when $j=h$. Here $z>0$ by \eqref{eq:z} and
+\[
+ V=\Var Y=h\delta+zc(1-c)>h\delta,\qquad
+ Z_j=\sqrt{h\delta/V}\ e^{R_h^{\rm St}}\sqrt{2\pi V}\,\PP(Y=h).
+\]
+We use the exchanged law only to estimate the score.
+If $d\le7/20$, then $V>6(13/20)>7/2$ and \eqref{eq:margin}
+bounds $Z_j$ by less than $1.11$. If $d\ge7/20$ and $j<h$, then
+$hq>\sqrt2$ by Section~\ref{sec:mixed}, so \eqref{eq:cap} and
+\eqref{eq:margin} give $Z_j<1.133$. For $j=h$ at $d\ge7/20$ the
+same conclusion follows when $h\delta\ge5/3$ directly from
+$F(V)\le F(5/3)<1.116$. This last argument needs no lower bound on
+$hq$. Lemma~\ref{lem:witness} excludes all these cases.
+
+\labelpart{The case $j>h$ and $z\le0$}
+We have $a\ge\sqrt2$, $v=\delta\lambda\ge\delta j$, and
+\begin{equation}\label{eq:direct}
+ Z_j=e^{R_j^{\rm St}-U_j(-z)}\sqrt{2\pi v}\,P_j .
+\end{equation}
+Here $U_j(-z)\ge0$ since $0\le-z<1$, $U_j$ increases up to $u=1/2$
+and then decreases on this interval, and $U_j(0)=0<U_j(1)$.
+As before, use $F(7/2)$ if $d\le7/20$ and \eqref{eq:cap} otherwise.
+
+\labelpart{The case $j>h$ and $z>0$}
+Now $\lambda>j-1\ge h$, hence $p>\sqrt d\ge1/2$.
+By \eqref{eq:z}, $a>p(j-h)/q\ge p/q$ and
+\[
+ 0<z<q-\frac{p(j-h)}a
+ <q-\frac{p(j-h)}{j-hp}
+ \le q-\frac p{j-(j-1)p}
+ <\frac12-\frac1{j+1}.
+\]
+For the weak inequality use that $r/(jq+pr)$ increases for $r\ge1$.
+Integration of $U'_j$ now gives
+\[
+ -U_j(-z)\le\frac{z(1+z)}{2(j-z)}
+  <\frac{(j-1)(3j+1)}{4(j+1)(2j^2+j+1)}<\frac2{45}.
+\]
+The last inequality is $16j^3-111j^2+106j+53>0$, true at six and
+increasing thereafter. For $d\le7/20$ we have
+$v>(13/20)(6-1/2)>7/2$. In the other range use $q>1/(1+a)$ to get
+\[
+ v=a+(\lambda-a)q>\frac{a^2+\lambda}{1+a}
+       \ge2(\sqrt{\lambda+1}-1)>3 ,
+\]
+because $\lambda>11/2$. Equations \eqref{eq:direct} and
+\eqref{eq:margin} give the required strict exclusions.
+
+This leaves only the diagonal. For $d\le3/5$, every $h\ge6$ has
+$h\delta\ge12/5$ and the smaller sizes have been excluded. For
+$d\ge3/5$ the sizes $2\le h\le5$ have $h\delta\le2$, and all larger
+maximizers satisfy $h\delta<5/3$. This proves
+Proposition~\ref{prop:diagonal}. We retain the slightly wider cutoff
+$21/10$ for the interpolation.
+
+\section{Interpolating the diagonal scores}\label{sec:interpolate}
+We now compare all the remaining mixed branches. The argument replaces
+the integer size by a real variable, optimizes one auxiliary parameter
+and certifies the signs of two derivatives of the resulting slope.
+The two signs have different roles. One prevents separated maximizing
+sizes at a fixed deficit, while the other gives a unique crossing in
+each candidate interval.
+
+\subsection{A return series and a factorial remainder}
+Allow real $n\ge2$ and write
+\begin{equation}\label{eq:coords}
+ t=1/n,\quad x=n\delta,\quad D=xt,\quad d=1-D,\quad
+ p=1-bD,\quad y=x^2b(1-b)/d .
+\end{equation}
+The inequalities will be certified on the closed region
+\begin{equation}\label{eq:domain}
+ 0\le t\le1/2,\quad 0\le x\le21/10,\quad xt\le2/5,\quad
+ 1/2\le b\le7/10 .
+\end{equation}
+The actual scores have $t,x>0$. We use
+\begin{align}
+ P(t,y)&=\sum_{i\ge0}\frac{y^i}{(i!)^2}
+              \prod_{k=1}^{i-1}(1-kt),\label{eq:P}\\
+ E&=-bx+\frac{\log d-\log p}{t}
+   =-x\left(1+\sum_{k=2}^\infty \frac{1-b^k}{k}D^{k-1}\right).
+       \label{eq:E}
+\end{align}
+Empty products are one. At $t=0$ we use the series for $E$.
+With $a=np(p-d)/d$ we have
+$y=an(1-p)/p$. In the notation of Schubr \cite[Eq.~(11.3)]{schubr},
+\eqref{eq:P} is precisely $\Psi(0,1/n,a,n(1-p))$, the specialization
+with a Poisson component of his series for two real multiplicities.
+His hybrid objective \cite[Eq.~(12.1)]{schubr} is
+$H_n(a,1-p)=\sqrt v\,\PP(X=n)$ at integer $n$. Here we impose the
+deficit relation and divide that objective by
+$\sqrt\lambda\,\pi_\lambda(n)$. Both the denominator and the
+constraint enter the derivatives below. The certified curvature of a
+stationary value in \cite[Lemma 11.1 and the calculation leading to
+(11.12)]{schubr} is also a precedent for the method.
+
+At integer $n$, the terms $i>n$ of \eqref{eq:P} vanish and the
+remaining sum equals the sum in \eqref{eq:score}. Between integers
+the tail may change sign. Even at $t=1/n$ its derivatives in $t$
+need not vanish. Appendix~\ref{app:continuous} bounds the full series
+and derivatives including their tails.
+
+For real $n\ge2$ define
+\[
+ r_0(s)=\sum_{\ell\ge1}\frac{(2s+1)^{-2\ell}}{2\ell+1},
+ \qquad R(n)=\sum_{k\ge0}r_0(n+k).
+\]
+At integer $n$ telescoping \eqref{eq:st} gives $R(n)=R_n^{\rm St}$.
+The series and their first two derivatives converge absolutely and
+locally uniformly. Comparing coefficients in powers of $(2s+1)^{-2}$
+gives the lower and upper bounds
+\[
+ \frac1{12(s+1/2)^2}\ \le\ r_0(s)\
+ \le\ \frac13\sum_{\ell\ge1}(2s+1)^{-2\ell}=\frac1{12s(s+1)} .
+\]
+The comparisons persist for the negative first derivative and the
+second derivative since each power contributes positively to both.
+Use an integral lower bound on the sum of the negative first derivatives
+of the lower function and telescope the upper function to get
+\begin{equation}\label{eq:realR}
+ \frac{t}{12(1+t/2)^2}\le -nR'(n)\le t/12,\qquad
+ 0<R''(n)\le 1/(6n^3).
+\end{equation}
+
+\subsection{The stationary value}
+Set
+\[
+ \Phi(t,x,b)=\tfrac12\log(2\pi x)+R(n)+E+\log P(t,y).
+\]
+For integer $n$ this is the logarithm of $\sqrt\delta\,T_n(p,d)$
+at the indicated free $p$, before imposing stationarity. Write
+\[
+ r=P_y/P,\qquad J=2b-1,\qquad S=Jpr-btd .
+\]
+Direct differentiation gives $\Phi_b=-x^2 S/(pd)$. The first two
+checks of Appendix~\ref{app:continuous} give
+\begin{equation}\label{eq:rootdomain}
+ P>0,\quad S_b>0\ \text{on \eqref{eq:domain}},\qquad
+ S(t,x,7/10)>0 .
+\end{equation}
+At $b=1/2$, $S=-td/2<0$ for $t>0$. Thus there is a unique root
+$b_*(t,x)\in(1/2,7/10)$ for these $t$. It is smooth on the physical
+region, with continuous extension to the boundary, including
+$b_*(0,x)=1/2$. For integers it corresponds by
+Lemma~\ref{lem:delete} to $p_n$. Define
+\begin{equation}\label{eq:realvalue}
+ f(n,d)=\Phi(1/n,n(1-d),b_*(1/n,n(1-d))).
+\end{equation}
+For $d\ge3/5$ and integers $2\le n\le21/(10\delta)$ this is exactly
+$\log(\sqrt\delta\, C_n(d))$. No probability interpretation at
+noninteger $n$ is required.
+
+\subsection{Two derivatives of the slope}
+Use the commuting operators
+\[
+ \LX=x\partial_x,\qquad \LL=x\partial_x-t\partial_t .
+\]
+The first varies $x$ at fixed $n$. The second differentiates in
+$\log n$ at fixed $d$. On expressions before substitution of $b_*$,
+both keep $b$ fixed. Since $\LL y=2y$ and $\LL E=E$, stationarity
+gives
+\begin{equation}\label{eq:U}
+ M=2yr-tP_t/P,\quad U_0=\tfrac12+E+M,\qquad
+ U=\frac{\partial f(n,d)}{\partial\log n}=U_0(t,x,b_*)+nR'(n).
+\end{equation}
+Here and below $U$ is viewed also as a function of $(t,x)$ through
+\eqref{eq:coords}. To make the second derivatives explicit, put
+$r_y=P_{yy}/P-r^2$, $r_t=P_{yt}/P-rP_t/P$. Then
+\begin{equation}\label{eq:identities}
+\begin{aligned}
+ S_b&=(2p-JD)r-J^2p x^2r_y/d-td,\\
+ \LX S&=J[p(1+1/d)y r_y+Dr(1-b)/d],\\
+ \LL S&=Jp(r+2yr_y-tr_t),\\
+ \LX E&=x(b^2D/p-1/d),\\
+ \LX M&=(1+1/d)y(2r+2yr_y-tr_t),\\
+ \LL M&=\big[4y(P_y+yP_{yy})-4tyP_{yt}+t^2P_{tt}+tP_t\big]/P-M^2 .
+\end{aligned}
+\end{equation}
+The second and third lines use $btd=Jpr$ on $S=0$. For example,
+$\LX y=(1+1/d)y$, $\LX p=-bD$, and
+$\LX d=-D$, yielding the second line after the substitution.
+The last line follows from $\LL M=\LL^2\log P$.
+
+The root changes with the parameters. On it,
+$(U_0)_b=\LL\Phi_b=-x^2\LL S/(pd)$, and implicit differentiation gives
+$\LX b_*=-\LX S/S_b$, $\LL b_*=-\LL S/S_b$. Hence, writing
+$H_*=x^2\LL S/(pd S_b)$, we have
+\begin{equation}\label{eq:derivs}
+ \begin{aligned}
+ \LX U&=\LX E+\LX M+H_*\LX S,\\
+ \LL U&=E+\LL M+H_*\LL S+nR'(n)+n^2 R''(n).
+ \end{aligned}
+\end{equation}
+In particular the terms involving $H_*$ are needed even though the
+root's first variation drops out of \eqref{eq:U}.
+
+\begin{lemma}\label{lem:signs}
+For $t,x>0$ in \eqref{eq:domain}, evaluated at the stationary root,
+the following strict signs hold, including the indicated boundaries.
+\begin{equation}\label{eq:signs}
+ \begin{array}{ll}
+ x\le11/20 & U>0,\\
+ x\ge33/40 & U<0,\\
+ t\ge33/100,\ \ 3/4\le x\le33/40 & U<0,\\
+ 11/20\le x\le33/40 & \LL U<0,\\
+ 7/20\le x\le9/8 & \LX U<0.
+ \end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:realR}, \eqref{eq:U} and \eqref{eq:derivs}. In order
+from top to bottom, the sufficient tests are $U_0-t/12>0$, $U_0<0$,
+$U_0-t/[12(1+t/2)^2]<0$,
+$E+\LL M+H_*\LL S+t/6<0$ and $\LX E+\LX M+H_*\LX S<0$.
+Appendix~\ref{app:continuous} proves all five tests by interval
+subdivision.
+\end{proof}
+
+For fixed $d\ge3/5$ the real function $f(n,d)$ on
+$2\le n\le21/(10\delta)$ therefore increases strictly and then
+decreases strictly, allowing an empty increasing part. Indeed $x$
+increases with $n$. The slope $U$ can vanish only in
+$11/20<x<33/40$ and decreases strictly there along $\log n$.
+If two consecutive integers have equal scores, the unique continuous
+maximum lies between them. All other integer scores in this range are
+strictly lower. The exclusions outside this range come from
+Proposition~\ref{prop:diagonal}.
+
+\section{The order of the transitions}\label{sec:finish}
+\subsection{Consecutive mixed branches}
+For $h\ge2$, consider the difference, when both sizes are in the
+interpolation range,
+\begin{equation}\label{eq:diff}
+ \Delta_h(d)=\log C_{h+1}(d)-\log C_h(d)
+       =\int_h^{h+1} U(1/n,n\delta)\,\frac{\dd n}n .
+\end{equation}
+If $(h+1)\delta\le11/20$ this is positive. If $h\delta\ge33/40$
+it is negative. For $h=2$ the latter conclusion already holds for
+$2\delta\ge3/4$, because $1/n\ge1/3>33/100$ on $[2,3]$.
+
+Between these sign ranges we obtain precisely the windows
+\eqref{eq:windows} for $h\ge2$. For $h\ge3$, throughout the closed
+window and the interval of integration,
+\[
+ \frac{33}{80}\le\frac{11h}{20(h+1)}\le x\le
+ \frac{33(h+1)}{40h}\le\frac{11}{10}.
+\]
+For $h=2$ we have $11/30\le x\le9/8$. Thus both sizes are within
+the interpolation range and $7/20\le x\le9/8$ throughout. By the last
+sign of Lemma~\ref{lem:signs},
+\begin{equation}\label{eq:cross}
+ \Delta_h'(d)=-\frac1\delta\int_h^{h+1}\LX U(1/n,n\delta)
+                                  \,\frac{\dd n}n>0 .
+\end{equation}
+The opposite endpoint signs give a unique root $d_h$ and a transverse
+crossing. Whenever the two sizes are in range, $\Delta_h$ is negative
+to the left of $d_h$ and positive to the right.
+
+At $d=d_h$, $h\ge3$, the continuous peak lies between $h$ and $h+1$.
+In particular $\Delta_{h-1}>0$, so $d_{h-1}<d_h$. The bounds in
+\eqref{eq:windows} give $d_h\uparrow1$. For
+$d_{h-1}<d<d_h$ with $h\ge3$, the size $h$ itself is in range since
+$h\delta<(33/40)h/(h-1)\le99/80$. The signs of all consecutive
+differences in range now select $h$ uniquely. For $3/5\le d<d_2$
+they select size two among the mixed candidates. At each $d_h$
+only $h$ and $h+1$ tie at the top of those candidates.
+
+\subsection{The first crossing}
+We still have to compare with $e^d$. Yang's first crossing and the
+strict inequality for all larger deficits \cite{yang} can also be
+seen from the deleted masses. In branch two abbreviate
+$p=p_2(d)$, $q=1-p$, $a=a_2$, $\lambda=\lambda_2$.
+From $R_2=R_0$ we get $qa^2/2+pa=q$, so $a<q/p$.
+By \eqref{eq:diaglocation}, $\lambda>1+p$, and for $d\ge3/5$ this
+implies $p^2>3(1+p)/10$, whence $p>7/10$.
+
+Write $D_*=(R_1-R_2)/P_2$, $D_0=P_1/P_2-1$, and $z=2-\lambda$.
+Then $D_0=(1-2p)D_*$ and counting successes gives
+$z=aD_0+2pqD_*$. At stationarity we differentiate with $p$ fixed,
+so $\partial_d a=\partial_d\lambda=-\lambda/d$. With $w$ from
+\eqref{eq:z}, $R_1/R_2=\EE K/a=1+w/a$. Therefore
+\[
+ (\log C_2)'=(z-\lambda D_0)/d
+       =\lambda D_*=\frac{\lambda w}{a+pw}.
+\]
+Here $K\in\{1,2\}$ with $\PP(K=2)=a^2/2$, so
+$w=1+a^2/2-a=2-a/q$. Thus the derivative exceeds one exactly when
+$2pq+(q-p)a-a^2>0$. The latter expression is strictly larger than
+its value at $a=q/p$, namely
+\[
+ \frac q{p^2}(2p^3-2p^2+2p-1)>0 .
+\]
+The cubic increases and is positive at $7/10$.
+Thus $\log C_2-d$ is strictly increasing on $[3/5,1)$ with positive
+derivative. It is negative at $3/5$ by Proposition~\ref{prop:diagonal}.
+At $5/8$ already $p=3/4$ gives $T_2(p,5/8)>e^{5/8}$ by the scalar
+check in Appendix~\ref{app:bounds}. As $p_2$ maximizes $T_2$, this
+proves the unique first crossing in $(3/5,5/8)$ and its transversality.
+Since $d_2>5/8$, it also finishes the ranking in the extended class.
+
+\subsection{Transcendence, exact evaluation and finite attainment}
+If $d$ is real algebraic, cancel the common exponential in
+\eqref{eq:root}. The remaining equation is polynomial in $p$ with
+algebraic coefficients, and it is nontrivial by the endpoint signs.
+Thus every $p_n$ is algebraic. Each branch has the form $e^{A_n}B_n$
+with $A_n,B_n$ positive algebraic and $A_1=d$, $A_n=np_n$ for $n\ge2$.
+These exponents are distinct by \eqref{eq:diaglocation} and $p_n>d$.
+An equality of two branches would make the exponential of a nonzero
+algebraic number algebraic, contrary to the Hermite--Lindemann
+theorem \cite{lindemann}. In particular, every $d_n$ is transcendental.
+
+For arbitrary real $d$ the result is an exact finite formula. Use the
+first branch alone up to $3/5$. Above $3/5$ take the maximum of it
+and the branches with
+\begin{equation}\label{eq:cutoff}
+ 2\le n\le\max\{5,\lceil5/(3\delta)\rceil-1\}.
+\end{equation}
+The strict cutoff in Proposition~\ref{prop:diagonal} accounts for the
+minus one. Given an effectively specified real algebraic input, one
+can isolate the algebraic roots and refine rational bounds on the scores
+until the ordering is decided. The sharp factor itself is transcendental
+in this case and can be returned as $e^{A_n}B_n$. We make no claim
+of a finite equality test for arbitrary reals specified only through
+approximations.
+
+To recover the original class, consider any optimizing mixed branch.
+Replace one $\Bern(p)$ and $\Poi(a)$ by one $\Bern(y_K)$ and $K$
+copies of $\Bern(x_K)$, where
+\[
+ y_K=\frac{p+a+\sqrt{K((K+1)p^2-(p+a)^2)}}{K+1},
+ \qquad x_K=(p+a-y_K)/K .
+\]
+For large $K$, $y_K\to p$, $Kx_K\to a$ and
+$y_K^2+Kx_K^2=p^2$, so both parameters lie in $(0,1)$.
+Both moments, hence $d$, are exactly preserved at each step.
+The bound on Poisson replacement gives convergence in total variation.
+This is the two-moment approximation from the setting of
+\cite[Sections 74 and 80]{yangproof}. The single Bernoulli requires
+no approximation. Thus \eqref{eq:C} has the stated value.
+Proposition~\ref{prop:mixed} applies to every maximizing representation,
+and infinitely many positive parameters were already excluded. The
+only possible equality without a Poisson term is the single Bernoulli,
+which maximizes through $d_1$ inclusive. At $d_1$ the second law in
+the extended class has $a_2>0$. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\subsection{Consistency at the endpoint}
+The interpolation also recovers the leading limits in
+\cite{he,yang}. Let $\zeta$ be the unique maximizer of $F$ in
+\eqref{eq:fourier}. Indeed $e^{2x}F'(x)$ decreases strictly, and $F'$
+is positive near zero and negative at $5/3$. At $t=0$ we have
+$b_*=1/2$, $P(0,x^2/4)=I_0(x)$ and $E=-x$. Thus, uniformly on compact
+positive $x$-intervals in the interpolation region,
+\[
+ f(n,d)\longrightarrow \log F(x),\qquad
+ U\longrightarrow xF'(x)/F(x)\qquad(t\to0).
+\]
+At a tie $d_h$ there is a real $n\in(h,h+1)$ with $U=0$ and
+$11/20<n(1-d_h)<33/40$. Compactness and uniqueness of the limiting
+zero give $h(1-d_h)\to\zeta$. Squeezing between consecutive ties now
+gives $n(1-d)\to\zeta$ for any optimizing size as $d\uparrow1$, and
+$\sqrt{1-d}\,C(d)\to F(\zeta)$. The sharper corrections of \cite{yang}
+are unnecessary for the classification.
+
+\appendix
+\section{Scalar and polynomial certificates}\label{app:bounds}
+The calculations in both appendices are parts of the proof. Run
+\texttt{python -B verify.py} in the directory containing both Python
+files. Only the standard library is used. The program recomputes
+all inequalities without reading any precomputed bounds or subdivisions
+from data files. Its output is given in \texttt{expected.txt}.
+All terminating decimals in the paper represent exact rationals.
+An inconclusive test at the allowed depth raises an error.
+
+\subsection{Scalar bounds}
+The function \texttt{scalars} uses, for $0\le u<N+2$,
+\[
+ E_N(u)=\sum_{i=0}^N u^i/i!\le e^u\le
+ E_N(u)+\frac{u^{N+1}}{(N+1)!\,(1-u/(N+2))}.
+\]
+Here $N=28$ unless stated otherwise. Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with the first eight and nine
+alternating terms gives $3.14<\pi<22/7$. The two Bessel series,
+with the derivative reindexed, are
+\[
+ I_\nu(v)=\sum_{k\ge0}\frac{(v/2)^{2k+\nu}}{k!(k+\nu)!},
+ \qquad \nu=0,1,\qquad I_0'=I_1 .
+\]
+In each series use $k=0,\ldots,16$ and bound the tail by the
+$k=17$ term divided by $1-(v/36)^2$. The ratio from term $17$ to
+term $18$ is at most $(v/36)^2$ in this indexing, and later ratios
+decrease. All arguments are positive and at most $7/2$.
+
+The tests square positive quantities where necessary. Put $v_0=5/3$
+and $r=1.4142$. In addition to \eqref{eq:margin}, the program verifies
+\begin{align*}
+ &2\pi e^{2/3}<16,\qquad e^{1/10}<1.11,\\
+ &(1-d)e^{2d}>c^2
+ \quad\text{for }(d,c)=(1/4,1.11),(7/20,1.133),(16/25,1.133),\\
+ &G(4/15,4/5),\ G(2/5,4/5)>1.133,\\
+ &I_1(v_0)<(1-1/(2v_0))I_0(v_0),\\
+ &F(v_0)<1.116,\qquad r^2<2,\qquad
+ 2\pi v_0 r^2 e^{-2r}<1.116^2 .
+\end{align*}
+The first bound controls the Cauchy constant. The program also checks
+the rational derivative bounds in Lemma~\ref{lem:witness}.
+For the Poisson mode use that $x e^{-x}$ decreases for $x>1$.
+For the special two-trial comparison let $p=3/4$, $d=5/8$ and
+$c=d/p$. Equation~\eqref{eq:small} gives the test
+\[
+ e^{2p-d}\big((1-p)^2(1-c)^2+2c(1-p)(1-c)+c^2/2\big)>1 .
+\]
+
+\subsection{Polynomials for the Charlier coefficients}
+Put $t=1/j$, $z=j-\lambda$ and $L=1-tz$. The recurrence from
+differentiating the generating function is
+$B_{k+1}=(z-k)B_k/\sqrt\lambda-kB_{k-1}$. Form integer polynomials
+\[
+ S_0=1,\quad S_1=z,\qquad
+ S_{k+1}=t^{k\bmod 2}(z-k)S_k-kL S_{k-1}.
+\]
+Then $S_k=t^{\lfloor k/2\rfloor}\lambda^{k/2}B_k$ and
+$B_k^2=t^{k\bmod 2}S_k^2/L^k$. On
+$[0,1/2]\times[-1,1]$ the function \texttt{charlier} verifies
+\[
+ D_\sigma=80L^2+48S_2L-3\sigma S_4>0,\qquad
+ D_\sigma^2-256tLS_3^2>0\qquad(\sigma=\pm1).
+\]
+Together these give the first bound of \eqref{eq:charbounds} after
+multiplication by $96L^2$. For each displayed upper bound $b_k$ for
+$|B_k|$ it verifies $b_k^2 L^k-t^{k\bmod 2}S_k^2>0$. For the bounds on
+$|A_k|$ it uses $z=0$ and $0\le t\le1/2$ with $t=1/h$, and evaluates
+the additional point $t=1$ directly. The edge $t=0$ only closes the
+domain of an inequality.
+
+\subsection{A positivity test on rectangles}
+The functions \texttt{charlier} and \texttt{small\_sizes} use the
+same test for bivariate integer polynomials. In one variable of degree
+at most $n$ on $[l/D,r/D]$, substitute $x=(l+ru)/(D(1+u))$ and
+multiply by $D^n(1+u)^n$. The monomial $x^k$ contributes to the
+coefficient of $u^i$ the integer
+\[
+ D^{n-k}\sum_{s=\max(0,i+k-n)}^{\min(i,k)}
+  \binom{k}{s}l^{k-s}r^s\binom{n-k}{i-s}.
+\]
+Apply this transform to each variable. If every coefficient is
+strictly positive, the polynomial is positive on the closed rectangle.
+Indeed these are positive multiples of the Bernstein coefficients,
+as seen by putting $u=\theta/(1-\theta)$ with $0\le\theta\le1$.
+This also proves positivity at right endpoints and on degenerate edges.
+
+If the test fails, bisect the first and second coordinates alternately
+and test both closed children, starting with the first coordinate.
+For the four diagonal instances of \eqref{eq:poly}, discard a box only
+if the product of its lower endpoints exceeds $3/5$ strictly.
+The initial square for all instances of \eqref{eq:poly} is $[1/4,1]^2$.
+The counts below include every polynomial in the indicated group.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Polynomials & Positive leaves & Outside & Max.\ depth\\
+\midrule
+Charlier bounds \eqref{eq:charbounds} &16&29&0&3\\
+Small sizes $h\ne j$ &16&19&0&2\\
+Small sizes $h=j$ &4&43&31&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Certified interpolation and transition intervals}\label{app:continuous}
+\subsection{Uniform series errors}
+On \eqref{eq:domain} we have $0\le y\le(21/10)^2/(4\cdot3/5)<2$.
+For $i\ge16$,
+\[
+ \prod_{k=1}^{i-1}\max(1,k/2)=(i-1)!/2^{i-2}.
+\]
+This bounds the absolute product in \eqref{eq:P}. Each $t$-derivative
+costs at most $i^2$, allowing $i$ choices of factor and a slope of
+magnitude at most $i$.
+Each $y$-derivative costs at most $i$ relative to the bound $2^i$.
+Thus any partial derivative of total order at most two, including
+order zero, of summand $i$ is bounded by $4i^3/i!$. Consecutive bounds
+have ratio $(i+1)^2/i^3<1/10$, so the sum from $i=16$ onwards is less
+than $10^{-8}$. This justifies termwise differentiation and allows
+both signs in every remainder. Smoothness locally also follows from
+normal convergence of \eqref{eq:P} on compact sets, by
+$|1-kt|\le k(1+|t|)$ for $k\ge1$.
+
+The function \texttt{series} starts with $Q_{15}=1$ and iterates
+\[
+ Q_i=1+y\frac{1-it}{(i+1)^2}Q_{i+1}\qquad(i=14,13,\ldots,0)
+\]
+while differentiating this same recurrence. To the resulting
+enclosures of $P,P_y,P_{yy},P_t,P_{yt},P_{tt}$ it adds
+$[-10^{-8},10^{-8}]$ separately. The function \texttt{log\_term}
+keeps $k\le16$ in \eqref{eq:E}. The remainder inside the parentheses
+lies between zero and $D^{16}/(17(1-D))$. This avoids division by
+small $t$.
+
+\subsection{The interval cover}
+All endpoints in \texttt{interpolation.py} are integers in units of
+$10^{-13}$. Each multiplication or division rounds outward using
+integer floor and ceiling. Interval division requires a positive
+denominator. The seven starting boxes have the ranges of
+\eqref{eq:domain} with the additional restrictions below.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Test & Additional limits & Proved & Outside & No root & Depth\\
+\midrule
+\texttt{slope} & none & 8&0&0&5\\
+\texttt{right} & $b=7/10$ & 30&7&0&8\\
+\texttt{small} & $x\le11/20$ & 51&0&28&13\\
+\texttt{large} & $x\ge33/40$ & 7204&197&4490&22\\
+\texttt{early} & $t\ge33/100,\ 3/4\le x\le33/40$ & 251&0&144&12\\
+\texttt{L} & $11/20\le x\le33/40$ &321&2&188&15\\
+\texttt{X} & $7/20\le x\le9/8$ &2368&71&1526&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+A box is outside only if its lower bound for $xt$ exceeds $2/5$.
+Otherwise intersect the computed $D=xt$ interval with $[0,2/5]$.
+For a positive lower bound on $P$, the code computes $S$ with
+$y=x^2(1-J^2)/(4d)$. If positivity of $P$ is undecided, it subdivides.
+The first two tests prove $S_b>0$ on the whole domain and $S>0$ on
+the right face, respectively, without any exclusion based on $S$.
+The last five tests are those in the proof of Lemma~\ref{lem:signs},
+in the same order. They may also accept a box as containing no root
+if its enclosure of $S$ excludes zero. Before division by $S_b$ its
+lower bound must be strictly positive on the current box.
+
+For every unproved box the code selects the largest of the widths in
+$t,x,b$ weighted by $2,1,1$ respectively, breaking ties in that order.
+It bisects at the lower grid rounding of the midpoint, keeping the
+common endpoint on both sides. Reaching depth 27 without a decision
+raises an error. The cover has $16\,886$ terminal boxes, including
+exclusions. It proves \eqref{eq:rootdomain} and \eqref{eq:signs} for
+the entire regions, without sampling an optimizing parameter.
+
+\subsection{The first six transitions}\label{app:intervals}
+We explain the separate verification of the intervals in
+Section~\ref{sec:statement}. For each rational endpoint $d$ and
+$n\ge2$, let
+\[
+ L_n(Y)=\sum_{i=0}^n\binom niY^i/i!,\qquad Y=n(1-p)(p-d)/d .
+\]
+From \eqref{eq:score} the sign of $\partial_p T_n$ is the sign of
+\[
+ (p-1)L_n(Y)+p(1+d-2p)L_n'(Y)/d .
+\]
+Lemma~\ref{lem:delete} therefore allows exact bisection from $[d,1]$.
+After $128$ steps write $l\le p_n\le r$. For
+$C_n=\exp(A_n)B_n$ we have $nl\le A_n\le nr$ and
+\[
+ n!\left(\frac{d}{nr}\right)^n L_n\!\left(\frac{n(1-r)(l-d)}d\right)
+ \le B_n\le
+ n!\left(\frac{d}{nl}\right)^n L_n\!\left(\frac{n(1-l)(r-d)}d\right).
+\]
+For $n=1$ use $A_1=d$ and $B_1=1$. The function \texttt{compare}
+bounds $\exp(A_{n+1}-A_n)$ by the degree-$48$ bounds of
+Appendix~\ref{app:bounds} at the corresponding endpoints, after checking
+positivity of the lower exponent difference. It compares
+$\exp(A_{n+1}-A_n)B_{n+1}$ with $B_n$. For each row it verifies strict
+opposite signs and containment in \eqref{eq:windows}. These twelve
+comparisons give the examples independently of the proof for general $n$.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.4em}
+\bibitem{anon}
+Anonymous.
+\emph{A variance bound for Poisson-binomial density ratios}.
+Evidence Press, version 0.1.0-candidate, 2026.
+\href{https://doi.org/10.5281/zenodo.23913938}{doi:10.5281/zenodo.23913938}.
+
+\bibitem{release}
+Evidence Press.
+\emph{A variance bound for Poisson-binomial density ratios}.
+\href{https://evidencepress.org/releases/poisson-binomial-density-ratio/}{Release and proposed projects},
+3 November 2026.
+
+\bibitem{he}
+Z.~He.
+\emph{Poisson-binomial density ratios: modes, square-root bounds and the
+sharp edge constant}.
+World Research State,
+\href{https://worldresearchstate.com/research/papers/WRS-P009124/v/1/}{WRS-P009124-v1}, 2026.
+
+\bibitem{yang}
+Y.-G.~Yang.
+\emph{The sharp square-root constant for Poisson-binomial density ratios}.
+Inequality Problems, Volume I,
+\yang{article.md}{PC-IP-01-017, main article}, 2026.
+See in particular
+\yang{article.md\#L458-L577}{the lattice corrections},
+\yang{article.md\#L983-L1106}{the two-trial and first unrestricted transitions}
+and \yang{article.md\#L1347-L1372}{the classification through 71 percent}.
+
+\bibitem{yangproof}
+Y.-G.~Yang.
+\emph{The sharp square-root constant for Poisson-binomial density ratios}.
+\yang{proof.md}{Supporting arguments}, PC-IP-01-017, 2026.
+See \yang{proof.md\#s072}{Section 72},
+\yang{proof.md\#s074}{Section 74} and
+\yang{proof.md\#s080}{Section 80}.
+
+\bibitem{dsw}
+L.~D\"umbgen, R.~J.~Samworth and J.~A.~Wellner.
+\emph{Bounding distributional errors via density ratios}.
+Bernoulli \textbf{27} (2021), 818--852.
+\href{https://arxiv.org/abs/1905.03009}{arXiv:1905.03009}.
+
+\bibitem{bcv}
+J.-B.~Baillon, R.~Cominetti and J.~Vaisman.
+\emph{A sharp uniform bound for the distribution of sums of Bernoulli trials}.
+\href{https://arxiv.org/abs/0806.2350v4}{arXiv:0806.2350v4}, 2013.
+
+\bibitem{kkr}
+A.~Kova\v{c}ec, S.~Kuhlmann and C.~Riener.
+\emph{A note on extrema of linear combinations of elementary symmetric functions}.
+\href{https://arxiv.org/abs/1103.0430v2}{arXiv:1103.0430v2}, 2013.
+
+\bibitem{schubr}
+S.~Schubr.
+\emph{Maximizers and strict concavity of optimal standardized Bernoulli
+point probabilities}. Edition 3, 2026.
+\href{https://doi.org/10.5281/zenodo.25644973}{doi:10.5281/zenodo.25644973}.
+
+\bibitem{lindemann}
+\emph{Lindemann theorem}.
+\href{https://encyclopediaofmath.org/wiki/Lindemann_theorem}{Encyclopedia of Mathematics}.
+\end{thebibliography}
+\end{document}

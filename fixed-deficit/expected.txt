@@ -1,0 +1,20 @@
+Scalar bounds, including the witness at 5/8, passed.
+Charlier: 16 polynomials, 29 positive leaves, 0 outside, depth 3.
+Small off-diagonal: 16 polynomials, 19 positive leaves, 0 outside, depth 2.
+Small diagonal: 4 polynomials, 43 positive leaves, 31 outside, depth 12.
+Region    proved  outside  no root  depth
+slope          8        0        0      5
+right         30        7        0      8
+small         51        0       28     13
+large       7204      197     4490     22
+early        251        0      144     12
+L            321        2      188     15
+X           2368       71     1526     23
+Interpolation: 7 regions, 16886 leaves.
+0.618076558848248186647753 < d_1 < 0.618076558848248186647754
+0.736566450506701855541565 < d_2 < 0.736566450506701855541566
+0.801975720215016848455664 < d_3 < 0.801975720215016848455665
+0.841550305710096599662586 < d_4 < 0.841550305710096599662587
+0.867980441225874914463193 < d_5 < 0.867980441225874914463194
+0.886865783730354207025364 < d_6 < 0.886865783730354207025365
+All exact checks passed.
