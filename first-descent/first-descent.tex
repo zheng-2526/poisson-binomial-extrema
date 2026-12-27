@@ -1,0 +1,1254 @@
+% Compile twice with pdflatex. All references are included below.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=26mm,
+  headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\definecolor{link}{RGB}{22,69,103}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Sharp local log-concavity at the first descent of a Bernoulli sum},
+  pdfsubject={A variance bound, stability and finite-size minimizers},
+  pdfauthor={},pdfcreator={}}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape First descent of a Bernoulli sum}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.45em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\jot}{5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi~#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Sharp local log-concavity at the first descent\\[3pt]
+   of a Bernoulli sum\par}
+\end{center}
+
+\begin{abstract}
+Let $W$ be a finite sum of independent Bernoulli variables,
+$V=\Var W\ge1$, and $D$ the first strict descent in its support.
+We prove that $V$ times the normalized Tur\'an deficit at $D$
+has infimum $1/3$, answering a question of Reynolds. No finite sum
+attains it. We characterize all sequences approaching it in terms
+of the parameters and the order of two masses. After translation
+the sums converge to $\Pois(1)$, with the mass at $1$ eventually
+at least that at $0$.
+For every sufficiently large $n$ we determine the unique minimizing
+multiset of $n$ probabilities and the first two corrections to the
+infimum. The minimum occurs at variance one with tied modes $1,2$.
+We also give a sharp distance correction at a mode.
+\end{abstract}
+
+\section{The first-descent problem}\label{sec:intro}
+
+Let $W=\sum_{i=1}^n B_i$ be a sum of independent Bernoulli variables
+with success probabilities $p_i\in[0,1]$. Write
+\[
+ f_j=\Prb(W=j),\qquad \mu=\E W,\qquad V=\Var W=\sum_i p_i(1-p_i).
+\]
+Extend $f$ by zero. Write $\delta_j$ for the normalized Tur\'an deficit
+at a positive mass and $D$ for the first strict descent, if it exists.
+\[
+ \delta_j(f)=1-\frac{f_{j-1}f_{j+1}}{f_j^2},
+ \qquad D=\min\{j\in\mathbb Z:f_{j-1}>f_j>0\}.
+\]
+We often suppress $f$. For $V\ge1$ there is always such a descent,
+as verified in Section~\ref{sec:sharp}. It follows the rightmost
+mode, so a tie at the maximum affects which three masses enter
+$\delta_D$.
+
+Reynolds \cite[Theorem 1.1, Proposition 1.2 and (1.4)]{Reynolds}
+placed the infimum $\kappa_\star$ of $V\delta_D$ over all such sums
+with $V\ge1$ in $[1/4,1/3]$. He asked for its value just after
+Proposition 1.2. A research note of 10 July 2026 \cite{ReynoldsNote}
+had already suggested $1/3$ from sparse Poisson limits.
+Reynolds's \href{https://brettreynolds.ca/first-descent.html}{\emph{The
+First Descent}} illustrates the problem.
+
+\begin{theorem}\label{thm:sharp}
+Let $N$ count the nondeterministic trials.
+If $f_{c-1}\le f_c>f_{c+1}>0$, then
+\begin{equation}\label{eq:sharp}
+ \delta_{c+1}>\frac{1}{V+2-1/N}.
+\end{equation}
+In particular, whenever $V\ge1$,
+\[
+ V\delta_D>\frac{V}{V+2-1/N}>\frac{V}{V+2}\ge\frac13.
+\]
+Thus $\kappa_\star=1/3$, with no finite case of equality.
+\end{theorem}
+
+The $1/N$ in \eqref{eq:sharp} comes from tracking the loss in each
+coordinate, which also yields stability in Section~\ref{sec:stability}. Schubr's convexity
+result \cite[Proposition 3.2]{SchubrShift} and our modal estimate
+\eqref{eq:mode} yield the sharper bound derived below \eqref{eq:affine}.
+For all sufficiently large $n$, the minimum is
+\[
+ \frac13+\frac{16}{27n}+\frac{283}{243n^2}+O(n^{-3}).
+\]
+It occurs with $n-1$ equal small parameters and a single parameter near $1$.
+Section~\ref{sec:finite} determines them by two equations.
+
+\clearpage
+\section{Conditional variances at the descent}\label{sec:sharp}
+
+Deleting deterministic trials shifts the support left by the number
+of certain successes and preserves $V$ and all corresponding deficits.
+For this section take $0<p_i<1$ for $1\le i\le N$. The support is
+$\{0,\ldots,N\}$. Set $q_i=1-p_i$ and $w_i=p_iq_i$.
+
+\subsection{Two conditional samples}
+
+Let $S_j$ be the set of successes given $W=j$, let $T_j$ be an
+independent copy, and put
+\[
+ m_i(j)=\Prb(i\in S_j),\qquad J_j=|S_j\setminus T_j|,\qquad
+ H_j=\sum_i m_i(j)(1-m_i(j))=\E J_j.
+\]
+Thus $H_j$ sums the individual conditional variances. We use the identity
+\begin{equation}\label{eq:count}
+ \delta_j=\E\frac{1}{1+J_j}\ \ge\ \frac{1}{1+H_j}.
+\end{equation}
+The pair comparison of Kahn and Neiman
+\cite[proof of Theorem 9, (9)--(10)]{KN} holds with equality for
+product measures and gives the identity after division by $f_j^2$.
+Equivalent forms for the elementary symmetric functions of the odds
+$p_i/q_i$ appear in Cardon and Rich \cite[Theorem 2.1, (2.3) and Lemma 5.2]{CR}
+and Br\"and\'en \cite[(3)--(6)]{Branden}. Related groupings appear in
+Ruetz and Schnass \cite[Lemma 2 and the partition after (22)]{RS}
+for rejective sampling and in D\"umbgen and Wellner
+\cite[Proposition 2, (8)--(9)]{DW} for adjacent sample sizes.
+
+For a direct proof, take two independent unconditioned sets and fix
+their intersection $I$ and symmetric difference $U$, with
+$|I|=j-a$ and $|U|=2a$. All allocations of $U$ have the same weight,
+since the number of appearances of each coordinate is fixed.
+Ordered pairs of sizes $(j,j)$ and $(j-1,j+1)$ have respectively
+$\binom{2a}{a}$ and $\binom{2a}{a-1}$ allocations, the latter zero
+at $a=0$. Every pair of the second kind belongs to a group admitting
+the first kind. Averaging their count ratio $a/(1+a)$ with the
+$(j,j)$ weights gives $f_{j-1}f_{j+1}/f_j^2$.
+Subtracting from one and applying Jensen's inequality gives
+\eqref{eq:count}. In particular every deficit is positive,
+including those of a sum with any coordinates deleted.
+
+Write $g=f^{(-i)}$ for the mass function after deleting trial $i$.
+Since $f_j=q_i g_j+p_i g_{j-1}$ and $m_i(j)=p_i g_{j-1}/f_j$,
+\begin{equation}\label{eq:inc}
+ m_i(j+1)-m_i(j)=\frac{w_i g_j^2\delta_j(g)}{f_j f_{j+1}}>0
+ \qquad(0\le j<N).
+\end{equation}
+We need the adjacent comparison
+\begin{equation}\label{eq:half}
+ \delta_{j+1}\ge\delta_j/2\qquad(0\le j<N).
+\end{equation}
+It also follows from the stronger cubic inequalities of Hillion
+and Johnson \cite[Appendix A]{HJ1}, used by Reynolds
+\cite[(2.2)--(2.5)]{Reynolds}. We give a coupling proof for later use.
+
+The nesting $S_j\subset S_{j+1}$ is a special case of the stochastic
+order in Borcea, Br\"and\'en and Liggett \cite[Theorem 4.19]{BBL}
+and the covering relation in Pemantle and Peres
+\cite[Proposition 2.3]{PP}. Here is an elementary construction.
+Induct on $N$, starting with one trial. Use a common uniform variable
+to decide membership of the last coordinate in both sets according
+to \eqref{eq:inc}. If the decisions differ, draw the same conditional
+set on the remaining coordinates. If they agree, the remaining sizes
+are adjacent, so use the induction hypothesis. Only positive-probability
+branches are needed. Each branch has the correct conditional marginals.
+Copy the entire coupling independently for the $T$'s. Adding one
+point to each set changes the size of the set difference by at most
+one. In particular $J_{j+1}\le J_j+1$, so \eqref{eq:count} and
+$1/(2+a)\ge1/[2(1+a)]$ prove \eqref{eq:half}.
+
+\subsection{A coordinate estimate}
+
+\begin{lemma}\label{lem:loss}
+Suppose $1\le c<N$ and $f_{c-1}\le f_c>f_{c+1}$. Define
+\[
+ b_i=m_i(c),\qquad z_i=m_i(c+1),\qquad Y_i=z_i-b_i,\qquad
+ E_i=Y_i-z_i(1-z_i)+w_i.
+\]
+Then $E_i>Y_i^2$ for all $i$, and $E_i\ge Y_i$ if $p_i\ge1/2$.
+Consequently
+\begin{equation}\label{eq:loss}
+ E:=\sum_i E_i=V+1-H_{c+1}>\sum_i Y_i^2\ge1/N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and write $p,b,z,Y$ for the quantities with this subscript.
+Set $a=m_i(c-1)$, $X=b-a$, and $g=f^{(-i)}$.
+We have $0<b<z\le1$, so $0<Y<1$, and $X>0$ by \eqref{eq:inc}.
+Since $f_c\ge f_{c-1}$,
+$(1-p)b=p(1-a)f_{c-1}/f_c\le p(1-a)$, whence
+\begin{equation}\label{eq:bp}
+ b-p\le pX,\qquad
+ p\ge\frac b{1+X}\ge\frac b{1+b}\ge b(1-b).
+\end{equation}
+Also $g_c>g_{c+1}$. Otherwise log-concavity gives
+$g_{c-1}\le g_c\le g_{c+1}$ and hence $f_c\le f_{c+1}$.
+Thus $g_c>f_{c+1}$ and $z=p g_c/f_{c+1}>p$.
+
+Divide the two increments in \eqref{eq:inc}, use
+$1-m_i(j)=(1-p)g_j/f_j$, and apply \eqref{eq:half} to $g$. This yields
+\begin{equation}\label{eq:YX}
+ \frac YX=\left(\frac{1-b}{1-a}\right)^2
+ \frac{f_c^2}{f_{c-1}f_{c+1}}
+ \frac{\delta_c(g)}{\delta_{c-1}(g)}\ \ge\ \frac{(1-b)^2}{2}.
+\end{equation}
+Both deletion masses $g_{c-1}$ and $g_c$ are positive even at
+$c=1$ or $c=N-1$.
+
+If $z+p\ge1$, then $E_i=Y-(z-p)(1-z-p)\ge Y>Y^2$.
+This covers $p\ge1/2$. For $z+p<1$, rewrite the error as
+\[
+ E_i=(z+p)Y-(b-p)(1-z-p).
+\]
+For $b\le p$ this is at least $(z+p)Y>Y^2$. For $b>p$,
+\eqref{eq:bp} and \eqref{eq:YX} give
+\[
+ (b-p)(1-z-p)\le pX(1-b-p)\le pX(1-b)^2\le 2pY.
+\]
+Since $z-p>z-b=Y$, we get $E_i\ge(z-p)Y>Y^2$ in this case too.
+Finally
+$\sum_i Y_i=1$ because $\sum_i m_i(j)=j$.
+Summing and using Cauchy--Schwarz proves \eqref{eq:loss}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For $c\ge1$, combine \eqref{eq:loss} and \eqref{eq:count}.
+For $c=0$, use $H_1=1-\sum_i m_i(1)^2\le1-1/N<V+1-1/N$.
+If $V\ge1$, both
+\[
+ \frac{f_1}{f_0}=\sum_i\frac{p_i}{q_i}>V,\qquad
+ \frac{f_{N-1}}{f_N}=\sum_i\frac{q_i}{p_i}>V
+\]
+hold since each summand exceeds $w_i$. Hence $2\le D\le N$, and $c=D-1$ satisfies the
+local hypotheses. Translating back restores the original indexing.
+
+For the opposite bound take Reynolds's example
+\cite[Proposition 1.2]{Reynolds}. For $n\ge5$ set
+$p=(1-\sqrt{1-4/n})/2$ and $W\sim\mathrm{Bin}(n,p)$.
+Then $V=1$ and $1/n<p<2/(n+1)$, the latter inequality following
+from $2(n-1)/(n+1)^2>1/n$. The adjacent ratios
+$(n+1-j)p/[j(1-p)]$ give $D=2$ and
+\[
+ V\delta_D=\frac{n+1}{3(n-1)}\longrightarrow\frac13.
+ \qedhere
+\]
+\end{proof}
+
+\section{Stability and the order of the peaks}\label{sec:stability}
+
+Through Section~\ref{sec:finite}, a row is a finite parameter vector
+with $V\ge1$. Write $x_i=p_i$ for $p_i\le1/2$ and $y_i=1-p_i$
+for $p_i>1/2$, summing each over its own group. Define
+\begin{equation}\label{eq:notation}
+\begin{aligned}
+ r&=\#\{i:p_i>1/2\}, & \lambda&=\sum x_i, &
+ A&=\sum x_i^2, & B&=\sum y_i, & C&=\sum y_i^2,\\
+ s&=V\delta_D-\tfrac13, & h&=V-1, &
+ u&=h+A+B, & G&=\ee(f_{r+1}-f_r).
+\end{aligned}
+\end{equation}
+The variance identity reads $\lambda=1+h+A-B+C$, so
+$|\lambda-1|\le u$. Deterministic trials do not change $s,u,G$,
+since a deterministic success shifts both $D$ and $r$ by one.
+
+\begin{theorem}\label{thm:stable}
+For any sequence of rows whose lengths may vary,
+\begin{equation}\label{eq:stable}
+ s\longrightarrow0\quad\Longleftrightarrow\quad
+ u\longrightarrow0\quad\text{and}\quad f_{r+1}\ge f_r
+ \ \text{eventually}.
+\end{equation}
+If $u\to0$, the law of $W-r$ is within $O(u)$ in total variation
+of $\Pois(1)$, and
+\begin{equation}\label{eq:G}
+ G=h+2A-\tfrac32 B+O(u^{3/2}).
+\end{equation}
+For every row with sufficiently small $u$ there are two cases.
+If $G<0$, then $D=r+1$ and $V\delta_D=1/2+O(u)$.
+If $G\ge0$, then $D=r+2$ and
+\begin{equation}\label{eq:s}
+ s=\frac{h+2A}{3}-\frac B{18}+O(u^{3/2})
+  =\frac8{27}(h+2A)+\frac G{27}+O(u^{3/2}).
+\end{equation}
+All error constants are independent of the number of trials.
+\end{theorem}
+
+For $\Pois(1)$ the masses at $0,1$ tie, but $\delta_1=1/2$ and $\delta_2=1/3$.
+On 3 July 2026 \texttt{BrettRey} reported $V\delta_D\approx0.336426$ numerically
+and derived the minimum $1/3$ over Poisson means at least one \cite{PoissonTest}.
+On 4 July a difference of two binomials with unequal parameters gave
+$V\delta_D\approx0.3338773222$ \cite{SignedTest}. Reflecting the
+subtracted trials gives a translated Bernoulli sum.
+
+The split at $1/2$ also appears in studies of a square-root weighted
+Poisson density ratio. See \cite[Part III, Theorem~B]{EDGE} and
+Yang \cite{Yang}. In our notation, near the large-mean optimum there,
+$\lambda$ and $B$ tend to the same positive limit. Here $s\to0$
+gives $(\lambda,B)\to(1,0)$.
+
+\subsection{A small gap forces the parameters to concentrate}
+
+We first show
+\begin{equation}\label{eq:localize}
+ s\le1/24\quad\Longrightarrow\quad u\le40000s.
+\end{equation}
+Delete deterministic trials and use Lemma~\ref{lem:loss} at $c=D-1$.
+Put $\delta=\delta_D$, $Q_D=f_D/f_c$. By \eqref{eq:half} at $j=c$,
+$\delta_c\le2\delta$. Since $f_c\ge f_{c-1}>0$,
+\begin{equation}\label{eq:ratio}
+ Q_D=(1-\delta_c)\frac{f_c}{f_{c-1}}\ge1-2\delta.
+\end{equation}
+
+For each $i$, couple a size-$c$ conditional set for $g=f^{(-i)}$
+inside a size-$D$ conditional set for $f$. With probability $m_i(D)$
+draw the smaller set and adjoin $i$. Otherwise use the adjacent
+coupling at sizes $c,c+1$ for $g$. The latter branch has probability
+zero if $c=N-1$. Both branches have the same smaller marginal,
+and the larger one has the required mixture. Taking an independent
+copy gives $J_c(g)\le J_D(f)+1$, hence $\delta_c(g)\ge\delta/2$
+by \eqref{eq:count}. Since $g_c>f_D$ as shown in the lemma,
+\begin{equation}\label{eq:Ylower}
+ Y_i=\frac{w_i g_c^2\delta_c(g)}{f_cf_D}\ge
+ \tfrac12 Q_D\delta\,w_i.
+\end{equation}
+
+By Theorem~\ref{thm:sharp} and \eqref{eq:count}, for $s<2/3$ we have
+\[
+ h\le\frac{3s}{2/3-s},\qquad
+ 0<E\le V+2-\frac1\delta=\frac{(V+2)s-2h/3}{1/3+s}.
+\]
+For $s\le1/24$ these bounds give $V\le6/5$ and $E\le(48/5)s$.
+By \eqref{eq:sharp}, $\delta>1/(V+2)\ge5/16$. Also
+$\delta\le3/8$ and \eqref{eq:ratio} gives $Q_D\ge1/4$,
+so \eqref{eq:Ylower} gives $Y_i\ge w_i/32$.
+For the lower group this gives $Y_i\ge x_i/64$, and for the upper
+group $Y_i\ge y_i/64$. Lemma~\ref{lem:loss} yields
+$A\le4096 E$ and $B\le64 E$ respectively.
+Adding $h\le(24/5)s$ proves \eqref{eq:localize}.
+
+\subsection{An expansion on the whole lattice}
+
+Write $U=z-1$, $T=z^{-1}-1$. The generating function of the translated
+sum is
+\[
+ F(z)=\E z^{W-r}=\prod_i(1+x_iU)\prod_i(1+y_iT).
+\]
+For an absolutely summable Laurent series $a=\sum_{j\in\mathbb Z}a_jz^j$,
+put $\norm{a}=\sum_j|a_j|$ and use $O_1(v)$ for a series of norm $O(v)$.
+This norm is submultiplicative, $\norm{U}=\norm{T}=2$ and
+$\norm{\ee^U}=1$. Write $\log F=U+J$ for the sum of the log series of
+the individual factors. They converge absolutely for small $u$ since
+$\max x_i\le\sqrt A$ and $\max y_i\le B$ (empty maxima are zero).
+Put
+\[
+ P=(h+A-B)U-\tfrac12 AU^2+BT.
+\]
+The omitted terms in $J-P$ have norm
+$O(C+\sum x_i^3)=O(u^{3/2})$. Indeed $C\le B^2$ accounts for the
+mean correction $CU$ and controls the terms of degree at least two
+in the $y_i$. The remaining tail in each $x_i$ is bounded by a
+constant times $x_i^3$ by a geometric series. Thus
+\begin{equation}\label{eq:single}
+ J=P+O_1(u^{3/2}),\qquad
+ F=\ee^U(1+P)+O_1(u^{3/2}).
+\end{equation}
+Since $\norm{P}\le4u$, half the norm of $F-\ee^U$ is $O(u)$,
+as claimed for total variation.
+
+For $0\le j\le3$ put $b_j=\ee\,j! f_{r+j}$. The coefficient of
+$z^j$ in \eqref{eq:single} gives $b_j=1+c_j+O(u^{3/2})$, where
+\begin{equation}\label{eq:cj}
+ c_j=(j-1)(h+A-B)-\tfrac A2(j^2-3j+1)
+      +B\left(\frac1{j+1}-1\right).
+\end{equation}
+In particular $G=b_1-b_0$ satisfies \eqref{eq:G}. For small $u$,
+$f_{r-1}<f_r$ and $f_{r+1}>f_{r+2}>0$, by convergence of the
+masses. Strict log-concavity on the support excludes any earlier
+descent. Thus $G<0$ gives $D=r+1$ and
+$V\delta_D=(1+h)(1-b_0b_2/(2b_1^2))=1/2+O(u)$.
+
+When $G\ge0$ we have $D=r+2$ and
+\begin{equation}\label{eq:score}
+ s=\mathcal S(h,b_1,b_2,b_3):=
+ (1+h)\left(1-\frac{2b_1b_3}{3b_2^2}\right)-\frac13.
+\end{equation}
+At $o=(0,1,1,1)$ its gradient is $(1/3,-2/3,4/3,-2/3)$.
+Using $c_1+c_3-2c_2=-A+B/12$ yields \eqref{eq:s}.
+By \eqref{eq:localize}, $s\to0$ forces $u\to0$, and the branch
+$G<0$ cannot then occur infinitely often. Equation~\eqref{eq:s}
+gives the converse and completes the proof of Theorem~\ref{thm:stable}.
+
+For later use, if $u$ is small, $G\ge0$ and $\theta=h+2A$, then
+$B\le2\theta/3+O(u^{3/2})$ and $u\le5\theta/3+O(u^{3/2})$.
+Consequently
+\begin{equation}\label{eq:linear}
+ \tfrac8{45}u-O(u^{3/2})\le s\le\tfrac23u+O(u^{3/2}).
+\end{equation}
+
+\paragraph{Why the direction is necessary.}
+Take one probability $1-y$ with $y=2/m$, and $m$ copies of the
+smaller root $x$ of $mx(1-x)=1-y(1-y)$. As $m\to\infty$ we have
+$V=1$, $r=1$, $A=1/m+O(m^{-2})$, $B=2/m$ and $u\to0$.
+Yet \eqref{eq:G} gives $G=-1/m+O(m^{-3/2})<0$ eventually.
+Thus $W-1$ tends to $\Pois(1)$ in total variation while
+$D=2$ eventually and $V\delta_D\to1/2$.
+
+\clearpage
+\section{The minimum for a fixed number of trials}\label{sec:finite}
+
+Since $V\le n/4$, feasible lengths start at $n=4$. For each $n\ge4$
+let $\kappa_n$ be the infimum of $V\delta_D$ over rows of length $n$,
+counting deterministic trials. For $n\ge5$ the binomial in
+\cite[Proposition 1.2]{Reynolds} gives $\kappa_n\le1/3+2/[3(n-1)]$.
+
+\begin{theorem}\label{thm:finite}
+For every sufficiently large $n$, the infimum $\kappa_n$ is attained
+by exactly one multiset of probabilities. With $m=n-1$, it consists
+of $m$ copies of $x$ and one copy of $1-y$, where $0<x,y<1/2$ solve
+\begin{equation}\label{eq:tie}
+ mx(1-x)+y(1-y)=1,\qquad f_1=f_2
+\end{equation}
+on the branch $mx\to1$, $my\to4/3$. This row has $D=3$ and
+\begin{equation}\label{eq:kappa}
+ \kappa_n=\frac13+\frac{16}{27n}+\frac{283}{243n^2}+O(n^{-3}).
+\end{equation}
+The conclusion is unchanged if every probability must be strictly
+between zero and one.
+\end{theorem}
+\noindent The proof below is asymptotic.
+\ifdefined\OmitQuantitativeAppendix\else
+Appendix~\ref{sec:cutoff} verifies that $n\ge10^{12}$ suffices.
+\fi
+
+For the maximum of $\sqrt V f_j$ at fixed $j$, Baillon, Cominetti
+and Vaisman \cite[Conjecture 2]{BCV} proposed multiplicities $n-j,j$.
+Schubr \cite[Theorem 1.1 and (2.4)]{Schubr} gives the classification.
+For $j=1$ the multiplicities agree with ours, but the stationarity
+condition gives $f_2/f_1=1-\mu/(4V)<1$. Our candidate has $f_1=f_2$.
+
+An interior row with one large and $n-1$ equal smaller probabilities,
+such as ours, also maximizes $\E g(W)$ at its own $n,\mu,V$ for
+every $g$ with nonnegative third forward differences. See
+Mani and Mittal \cite[Theorem 2.1 and Corollary 3.2]{ManiMittal}
+and Schubr \cite[Theorem 1.4, (1.9)]{SchubrMoments}.
+
+For positive finite odds in nonincreasing order, multiplication by
+nonconstant positive factors in the same order strictly increases
+each $\delta_j$, $0<j<n$. Schubr \cite[Theorem 1.2 and Corollary 3.4]{SchubrNewton}
+also gives a sharp bound with two groups of equal odds when a ratio
+of adjacent odds is bounded below.
+Scaling all odds alike preserves every $\delta_j$ yet can change both $V$ and $D$.
+
+\subsection{The candidate and its value}
+
+Put $t=1/m$, $Q=x/[t(1-x)]$, so $x=tQ/(1+tQ)$. For $j\ge1$ let
+\[
+ v_0=1,\qquad v_j=\frac{Q^j}{j!}\prod_{\ell=0}^{j-1}(1-\ell t),
+ \qquad a_j=(1-y)v_{j-1}+y v_j.
+\]
+Indeed $v_j=[z^j](1+tQz)^m$, so $a_j=f_j/(1-x)^m$ by convolution.
+Set $K=2Q-1-(1-t)Q^2/2$. Then \eqref{eq:tie} becomes
+\begin{equation}\label{eq:system}
+ \frac{Q}{(1+tQ)^2}+y(1-y)-1=0,\qquad a_2-a_1=Q-1-yK=0.
+\end{equation}
+At $(t,Q,y)=(0,1,0)$ the Jacobian in $(Q,y)$ has rows $(1,1)$
+and $(1,-1/2)$. The implicit function theorem gives a unique local
+analytic branch. Matching the coefficients of $t,t^2$ gives
+\begin{equation}\label{eq:Q}
+ Q=1+\tfrac23t+\tfrac{41}{27}t^2+O(t^3),\qquad
+ y=\tfrac43t-\tfrac{2}{27}t^2+O(t^3).
+\end{equation}
+For small $t>0$ we have $0<x,y<1/2$. For the masses $g_j$ of
+$\mathrm{Bin}(m,x)$ we have $g_1/g_0=Q>1$ and $g_2/g_1=(1-t)Q/2<1$,
+so the mode is $1$. Thus $1-y=(g_1-g_2)/(2g_1-g_0-g_2)$ is Gnedin's
+threshold \cite[Section 7, pp.~27--28]{Gnedin}, the least success
+probability of an added independent trial that moves the rightmost
+mode to $2$. Strict log-concavity gives $f_0<f_1=f_2>f_3$, so $D=3$.
+
+Use stars for this candidate. Expanding the above products gives
+\[
+\begin{aligned}
+ a_1=a_2&=1+\tfrac89t^2+O(t^3),\\
+ a_3&=\tfrac12-\tfrac5{18}t+\tfrac{53}{81}t^2+O(t^3),\\
+ a_4&=\tfrac16-\tfrac13t+\tfrac{13}{36}t^2+O(t^3).
+\end{aligned}
+\]
+Hence
+\begin{equation}\label{eq:star}
+ s_*=\frac23-\frac{a_2a_4}{a_3^2}
+ =\frac{16}{27}t+\frac{139}{243}t^2+O(t^3).
+\end{equation}
+Since $t=1/n+1/n^2+O(n^{-3})$, this yields the candidate
+value in \eqref{eq:kappa}.
+
+\subsection{Localization of competing rows}
+
+Consider any row with $s\le3/(5n)$, a range containing the candidate
+for all sufficiently large $n$. All estimates below are uniform over
+these rows. By \eqref{eq:localize}, $u=O(1/n)$, so
+$\lambda=1+O(1/n)$, $G\ge0$ and $D=r+2$ by
+Theorem~\ref{thm:stable}. If $r=0$ then $B=0$,
+$\lambda=1+h+A\ge1$, and $A\ge\lambda^2/n$. Equation~\eqref{eq:s}
+would give $s\ge2/(3n)-O(n^{-3/2})$, a contradiction.
+Thus $r\ge1$.
+
+Pad the lower group with zeros to length $m=n-1$ and set
+\begin{equation}\label{eq:parameters}
+ \alpha_i=\frac{x_i}{\lambda},\qquad
+ \Delta=\sum_{i=1}^{m}(\alpha_i-t)^2=\sum_i\alpha_i^2-t,\qquad
+ R=B^2-C,\qquad d=B-B_*.
+\end{equation}
+Both $\Delta$ and $R$ are nonnegative. Write
+\[
+ L=h+\Delta+|d|+R,\qquad \eta=n^{-1/2}.
+\]
+At the candidate $L=G=0$. Although $L=O(1/n)$, it may be arbitrarily
+small for a fixed $n$. Estimating the two errors in \eqref{eq:s}
+separately would lose the sign of the comparison.
+
+The exact identities
+\[
+ C-C_*=-R+(B+B_*)d,\qquad
+ A-A_*=\lambda^2\Delta+t(\lambda+\lambda_*)(\lambda-\lambda_*)
+\]
+and the variance equation give
+\[
+ [1-t(\lambda+\lambda_*)](\lambda-\lambda_*)
+   =h+\lambda^2\Delta-d-R+(B+B_*)d.
+\]
+The bracket tends to one. Hence $|\lambda-\lambda_*|=O(L)$ and
+\begin{equation}\label{eq:moments}
+ A-A_*=\Delta+O(L/n),\qquad
+ \lambda-\lambda_*=h+\Delta-d-R+O(L/n).
+\end{equation}
+
+\subsection{Comparing two translated laws}
+
+We compare $F=\E z^{W-r}$ and $F_*=\E z^{W_*-1}$ in the same space
+of Laurent series. Yang \cite[\emph{A strict replacement at fixed mean}]{Yang}
+uses a relative remainder in comparing centered characteristic functions
+for the density-ratio problem. Here both group totals may change, and
+we must also keep the sign of $G$.
+
+\begin{lemma}\label{lem:difference}
+Let
+\[
+ P_\Delta=(h+\Delta-d-R)U-\tfrac12\Delta U^2+dT+\tfrac12 RT^2.
+\]
+Then
+\begin{equation}\label{eq:difference}
+ F-F_*=\ee^U P_\Delta+O_1(\eta L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:moments}, subtracting the terms of degree one and two
+in the individual log series gives $P_\Delta+O_1(L/n)$.
+For $Z=U$ or $T$ denote the remaining tail by
+\[
+ \psi_Z(v)=\log(1+vZ)-vZ+\tfrac12v^2 Z^2.
+\]
+Termwise differentiation near $v=0$ gives
+$\norm{\psi_Z'(v)}=O(v^2)$ and $\norm{\psi_Z''(v)}=O(v)$ for
+small $v\ge0$.
+
+For the lower group, $M=\max(t,\max_i\alpha_i)=O(\eta)$ by
+$\max_i x_i\le\sqrt A$. Expand $\psi_U(\lambda v)$ about $v=t$
+and sum over $v=\alpha_i$. The linear terms cancel since
+$\sum_i\alpha_i=1=mt$. The second derivative has norm $O(M)$, so
+\[
+ \left\|\sum_i\psi_U(\lambda\alpha_i)-m\psi_U(\lambda t)\right\|
+      =O(\eta\Delta).
+\]
+Changing $\lambda$ to $\lambda_*$ in the last term costs
+$O(t^2|\lambda-\lambda_*|)=O(L/n^2)$ by the first derivative bound.
+
+For the upper group, combine $a,b\ge0$ with $a+b\le B$ using
+\[
+ \psi_T(a+b)-\psi_T(a)-\psi_T(b)
+  =\int_0^a\int_0^b\psi_T''(v+w)\,\dif w\,\dif v .
+\]
+Its norm is $O(Bab)$. Merging the $y_i$ one at a time counts
+each pair product once and $\sum_{i<j}y_i y_j=R/2$.
+The resulting cost is $O(BR)$, including when $B=0$.
+Changing $B$ to the single failure probability $B_*$ costs
+$O(|d|/n^2)$.
+
+It follows that $J-J_*=P_\Delta+O_1(\eta L)$, with $J$ as
+in \eqref{eq:single}. Both $J,J_*$ have norm $O(1/n)$.
+For $J_v=J_*+v(J-J_*)$, the identity
+\begin{equation}\label{eq:integral}
+ F-F_*=\ee^U\int_0^1\ee^{J_v}(J-J_*)\,\dif v
+\end{equation}
+introduces only $O_1(L/n)$ beyond $\ee^U(J-J_*)$,
+since $\norm{J-J_*}=O(L)$. This proves \eqref{eq:difference}.
+\end{proof}
+
+\subsection{Using the tie to remove the signed difference}
+
+Applying $\ee\,j![z^j]$ to $\ee^U P_\Delta$ gives the table below.
+Each column is the linear part of $b_j-b_{*,j}$, with error
+$O(\eta L)$. The first three rows follow from \eqref{eq:cj}.
+For the last one, multiplication by $T^2$ contributes
+$1/[(j+1)(j+2)]-2/(j+1)+1$ before the factor $1/2$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & $j=0$ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+$h$      & $-1$   & $0$    & $1$      & $2$\\
+$\Delta$ & $-3/2$ & $1/2$  & $3/2$    & $3/2$\\
+$d$      & $1$    & $-1/2$ & $-5/3$   & $-11/4$\\
+$R$      & $3/4$  & $1/12$ & $-19/24$ & $-69/40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As $G_*=0$, subtraction gives
+\begin{equation}\label{eq:relG}
+ G=h+2\Delta-\tfrac32d-\tfrac23 R+e_G,\qquad e_G=O(\eta L).
+\end{equation}
+For $\mathcal S$ in \eqref{eq:score}, both inputs are within
+$O(1/n)$ of $o$, and their difference is $O(L)$. Integrating
+the gradient along their segment shows that replacing it by
+$\nabla\mathcal S(o)$ costs $O(L/n)$. Thus
+\begin{equation}\label{eq:rels}
+ s-s_*=\tfrac13 h+\tfrac23\Delta-\tfrac1{18}d
+      +\tfrac7{180}R+e_s,\qquad e_s=O(\eta L).
+\end{equation}
+
+Put $P_0=h+\Delta+G+R$, a sum of nonnegative terms.
+Equation~\eqref{eq:relG} gives $L\le(7/3)P_0+O(\eta L)$,
+so $L\le3P_0$ for all sufficiently large $n$.
+Subtracting $1/27$ times \eqref{eq:relG} from \eqref{eq:rels}
+eliminates $d$ and gives
+\begin{equation}\label{eq:reduced}
+ s-s_*=\frac8{27}h+\frac{16}{27}\Delta+\frac1{27}G+
+        \frac{103}{1620}R+e_s-\frac{e_G}{27}.
+\end{equation}
+The error is $O(\eta P_0)$. All four coefficients are positive,
+hence $s-s_*\ge(3/100)P_0$ eventually.
+
+Any row with $s\le s_*$ must therefore have $P_0=L=0$. Then
+$B=B_*$ and $\lambda=\lambda_*$ by the exact moment equations.
+Since $\Delta=0$, every entry of the padded lower group equals
+$\lambda_*/m>0$. There are no padding zeros, so $r=1$ and the
+remaining parameter is $1-B_*$. This proves
+Theorem~\ref{thm:finite} without assuming continuity of $D$ at a tie.
+
+\begin{corollary}\label{cor:firstorder}
+Along any sequence of rows of lengths $n\to\infty$, $ns\to16/27$ if and only if
+\[
+ nh\to0,\qquad nA\to1,\qquad nB\to4/3,\qquad G\ge0\ \text{eventually}.
+\]
+If $s\le16/(27n)+O(n^{-2})$, then $r$ is bounded.
+\end{corollary}
+
+\begin{proof}
+For necessity, $16/27<3/5$ ensures that the comparison applies
+from some point on. Then $P_0=O(s-s_*)=o(1/n)$ and $L\le3P_0$.
+The limits follow since $A=\lambda^2(t+\Delta)$ and $B_*$ is given by \eqref{eq:Q}.
+For sufficiency apply \eqref{eq:s}. The stronger hypothesis gives
+$\Delta=O(n^{-2})$, while Cauchy--Schwarz on the unpadded group yields
+$\Delta\ge1/(n-r)-1/(n-1)$. Hence $r=O(1)$.
+\end{proof}
+
+Even the three numerical limits in Corollary~\ref{cor:firstorder}
+do not fix the direction. Take $y=4t/3$ and impose variance one
+on the same small-root branch as in \eqref{eq:tie}, without imposing
+the tie. The first equation of \eqref{eq:system} gives
+$Q=1+2t/3+13t^2/9+O(t^3)$. Then
+$a_2-a_1=-t^2/9+O(t^3)<0$ eventually, and $V\delta_D\to1/2$.
+
+\section{A distance correction at a mode}\label{sec:mode}
+
+For this section allow every $V>0$. Let $\mathcal M$ be the set of
+modes. We first give a local estimate with its equality cases and
+then use it to settle attainment for the remaining finite lengths.
+
+\begin{theorem}\label{thm:mode}
+For every $c\in\mathcal M$ we have $V\ge(c-\mu)^2$ and
+\begin{equation}\label{eq:mode}
+ \delta_c\ge\frac{1}{1+V-(c-\mu)^2}.
+\end{equation}
+In particular $\delta_c>1/(1+V)$. Equality in \eqref{eq:mode} holds exactly when the $N$ nondeterministic trials
+all have the same probability $p$ and $(N+1)p$ is an integer.
+In that case both modes give equality. For any support point $k$,
+\begin{equation}\label{eq:all}
+ \delta_k>\frac{1}{1+V+\dist(k,\mathcal M)}.
+\end{equation}
+\end{theorem}
+
+The coefficient of $(c-\mu)^2$ in the denominator is therefore sharp.
+In particular \eqref{eq:all} at the point following the rightmost mode
+also proves $\delta_D>1/(V+2)$ when that point is in the support.
+We again delete deterministic trials. This shifts $\mu$ and the
+modes by the same integer.
+
+\subsection{Two cubic identities and propagation}
+
+We record the algebra behind the inequalities of Hillion and Johnson
+\cite[Appendix A, (78)--(79)]{HJ1} and the reciprocal comparison of
+Reynolds \cite[(2.5)]{Reynolds}. The identities below are
+\cite[Appendix A, p.~12, (33)--(34)]{HJ2} in determinant form.
+Proposition 2.8 there treats a distinguished fair trial and
+other probabilities at most $1/2$. The identities hold for
+all $0<p_i<1$. See also Anonymous \cite[p.~4, (2.6)]{Anon}
+for the second identity at $j=k-1$, $1\le k<N$.
+
+For a mass function $a$ put
+\[
+ A_j(a)=a_j^2-a_{j-1}a_{j+1},\quad
+ B_j(a)=a_ja_{j+1}-a_{j-1}a_{j+2},\quad
+ M_j(a)=\det\begin{pmatrix}
+ a_j&a_{j+1}&a_{j+2}\\
+ a_{j-1}&a_j&a_{j+1}\\
+ a_{j-2}&a_{j-1}&a_j
+ \end{pmatrix}.
+\]
+For a sum of $\ell$ nondeterministic trials,
+$M_j(a)>0$ for $0\le j\le\ell$. Indeed, on indices $0,\ldots,\ell+2$
+the matrix $(a_{v-u})_{u,v}$ is the product of the upper bidiagonal
+matrices with diagonal $q_i$ and superdiagonal $p_i$. Every minor
+of a factor is nonnegative since a nonzero term must match rows
+and columns in order. Apply Cauchy--Binet to rows $0,1,2$ and columns
+$j,j+1,j+2$. Shifting all three indices right in the first $j$
+factors and keeping them fixed thereafter gives a positive term.
+The empty product is the identity.
+
+For $g_i=f^{(-i)}$, summing the one-step and two-step differences
+of $m_i$ gives
+\[
+ \sum_i w_i A_j(g_i)=f_j f_{j+1},\qquad
+ \sum_i w_i B_j(g_i)=2 f_j f_{j+2}.
+\]
+The first is \eqref{eq:inc} after clearing denominators. The second
+follows by subtracting $m_i(j)$ from $m_i(j+2)$ and using
+$\sum_i m_i(k)=k$. Both identities hold also when a factor on
+the right vanishes, by the support of $g_i$. For $0\le j<N$,
+\begin{equation}\label{eq:cubic}
+\begin{aligned}
+ f_{j+1}A_j(f)-f_{j-1}A_{j+1}(f)&=\sum_i w_i q_i M_j(g_i),\\
+ f_j A_{j+1}(f)-f_{j+2}A_j(f)&=\sum_i w_i p_i M_j(g_i).
+\end{aligned}
+\end{equation}
+Indeed, the first left side is the sum over $i$ of $w_i$ times
+\[
+ f_j A_j(g_i)+f_{j+2} A_{j-1}(g_i)-f_{j+1} B_{j-1}(g_i).
+\]
+Substituting $f_k=q_i(g_i)_k+p_i(g_i)_{k-1}$ cancels the $p_i$ terms,
+and the coefficient of $q_i$ is the determinant by expansion.
+Reflection gives the second identity. Both right sides are positive.
+Dividing respectively by $f_j^2 f_{j+1}$ and $f_j f_{j+1}^2$ gives
+$\delta_j>(1-\delta_j)\delta_{j+1}$ and its reverse-direction
+counterpart, hence
+\begin{equation}\label{eq:propagate}
+ \left|\frac1{\delta_{j+1}}-\frac1{\delta_j}\right|<1.
+\end{equation}
+
+\subsection{The forward Stein kernel}
+
+The following kernel and convexity identity are the finite Bernoulli
+case of Anonymous \cite[p.~4, (2.3), Lemma 2.3 and Proposition 2.4, (2.7)]{Anon}.
+See also \cite[p.~10, Corollary 7.1]{Anon} with weights $p_i$.
+Set
+\[
+ \tau_k=\sum_i p_i(1-m_i(k))=\frac{\sum_i w_i(g_i)_k}{f_k},
+ \qquad t_k=\tau_{k-1}-\tau_k\quad(1\le k\le N).
+\]
+Then $\tau_0=\mu$, $\tau_N=0$ and $\E\tau_W=V$.
+By \eqref{eq:inc}, $t_k$ is an average of the $p_i$ with positive
+weights $m_i(k)-m_i(k-1)$ summing to one. Thus $0<t_k<1$.
+
+Convexity also follows from Schubr \cite[Proposition 2.4]{SchubrNewton}.
+Use only elementary factors, with $\alpha_i=p_i/q_i$ and atoms
+$-\alpha_i$. The rate $\theta(u)=u/(1-u)$ is increasing there and
+$\theta(-\alpha_i)=-p_i$. In his notation the logarithmic derivative is
+$M_k=-\sum_i p_i m_i(k)=\tau_k-\mu$. We derive the full identity
+from \eqref{eq:cubic} to exhibit the remainder.
+
+Fix $1\le k<N$, set $j=k-1$, and write
+$g_{i\ell}=f^{(-i,-\ell)}$. Apply \eqref{eq:cubic} to $g_i$,
+multiplying its first identity by $p_i$ and subtracting $q_i$
+times its second. The result is
+\[
+ f_{k+1}A_j(g_i)-f_{k-1}A_{j+1}(g_i)
+ =\sum_{\ell\ne i}w_\ell(p_i-p_\ell)M_j(g_{i\ell}).
+\]
+Multiply by $p_iw_i$ and sum over $i$. Pairing the terms, and using
+\eqref{eq:inc} on the left, gives
+\begin{equation}\label{eq:kernel}
+ (t_k-t_{k+1})f_{k-1}f_k f_{k+1}
+   =\sum_{i<\ell}w_iw_\ell(p_i-p_\ell)^2 M_{k-1}(g_{i\ell})\ge0.
+\end{equation}
+Thus $\tau$ is convex. Moreover, by subtracting the two expressions
+involving $g_i$,
+\begin{equation}\label{eq:stein}
+ \tau_{k-1}f_{k-1}-\tau_k f_k
+ =\sum_i w_i\big((g_i)_{k-1}-(g_i)_k\big)
+ =(k-\mu)f_k \qquad(1\le k\le N),
+\end{equation}
+since each summand equals $(m_i(k)-p_i)f_k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mode}]
+Reflect $W$ to $N-W$ if necessary, defining the kernel anew, so
+$d=c-\mu\ge0$. Then $c\ge1$. Put $T=\tau_c$ and $t=t_c$.
+By \eqref{eq:stein},
+$f_{c-1}/f_c=(T+d)/(T+t)\le1$, hence $d\le t$.
+Convexity gives $\tau_j\ge T-t(j-c)$ throughout the support.
+Taking expectations yields
+\begin{equation}\label{eq:support}
+ V\ge T+td\ge T+d^2.
+\end{equation}
+
+If $c=N$, then $\delta_c=1=1/(1+T)$.
+Otherwise $T>0$, and putting $v=t_{c+1}$ gives $0<v\le t<1$ and
+$f_{c+1}/f_c=T/(T+1+d-v)$ by \eqref{eq:stein}. Substituting both ratios,
+\[
+ (1+T)\delta_c-1
+ =\frac{T}{T+1+d-v}
+  \left(t-v+\frac{(t-d)(1-t)}{T+t}\right)\ge0.
+\]
+Thus $\delta_c\ge1/(1+T)\ge1/(1+V-d^2)$.
+If $d=0$ then $c<N$ and the last term in parentheses is positive.
+This also proves $\delta_c>1/(1+V)$ for every mode.
+Propagation by \eqref{eq:propagate} from a nearest mode gives
+\eqref{eq:all}.
+
+Equality in \eqref{eq:mode} requires $d>0$, $d=t$ and equality
+throughout \eqref{eq:support}. As every mass is positive, the supporting
+line must meet $\tau_j$ at every $j$. Its endpoints force
+$\tau_j=\mu(1-j/N)$, whence
+$V=\mu-\mu^2/N=\mu-\sum_i p_i^2$. Thus all $p_i=p=\mu/N$,
+and $d=t=p$ says $c=(N+1)p$. If we reflected, the original
+index is $N-c=(N+1)(1-p)-1$ before restoring deterministic trials. Conversely, for common
+$p$ with $a=(N+1)p$ integral, the binomial ratios give exactly the
+two modes $a-1,a$. At $a$ the kernel is affine with $t_k=p=d$,
+so equality holds, including when $a=N$. Reflect for $a-1$.
+\end{proof}
+
+\paragraph{A finite-length bound from Schubr's convexity.}
+Delete deterministic trials and put $r_k=f_{k-1}/f_k$, $L_k=1/\delta_k$
+for $0\le k\le N$. Then $0=r_0<\cdots<r_N$ by \eqref{eq:count}.
+Since $f_k/f_0$ is the $k$th elementary symmetric function of the odds,
+Schubr \cite[(3.2), Proposition 3.2]{SchubrShift} gives convexity
+of $(N-k+1)r_k$. Set $m=N-j$ for $0\le j<N$.
+If $m\ge2$, convexity at $j+1$ gives
+\begin{equation}\label{eq:affine}
+ (m-1)(r_{j+2}-r_{j+1})\ge(m+1)(r_{j+1}-r_j),
+ \qquad L_{j+1}\le1+\frac{m-1}{m+1}L_j.
+\end{equation}
+Indeed $L_j=r_{j+1}/(r_{j+1}-r_j)$ and
+$L_{j+1}-1=r_{j+1}/(r_{j+2}-r_{j+1})$.
+For $m=1$ the second bound holds with equality since $L_N=1$.
+
+For $V\ge1$ choose $j=c=D-1$. Then $c\ge1$, so $m+1\le N\le n$.
+Equations \eqref{eq:mode} and \eqref{eq:affine} give
+$L_D\le 1+(1-2/n)(1+V)\le(3-4/n)V$. Thus for $n\ge4$,
+$\kappa_n\ge1/(3-4/n)=1/3+4/(9n)+O(n^{-2})$.
+The coefficient $4/9$ falls short of $16/27$ in \eqref{eq:kappa}.
+
+\begin{corollary}\label{cor:every}
+For every $n\ge4$, $\kappa_n$ is attained on $[0,1]^n$.
+For $n=4$ only the fair row is feasible, and $\kappa_4=5/8$.
+\end{corollary}
+
+\begin{proof}
+For $n=4$, $V\ge1$ forces $p_i=1/2$ for all $i$, giving $D=3$ and
+$\delta_3=5/8$.
+For $n\ge5$, Proposition 1.2 of \cite{Reynolds} gives
+$\kappa_n\le1/2$. From a minimizing sequence select a convergent
+subsequence in $[0,1]^n$ with fixed descent index $D$. In the
+limit $V\ge1$, and $c=D-1$ remains a mode with $f_c\ge1/(n+1)$.
+If $f_D=0$, contiguous support makes $c$ an upper endpoint,
+which cannot be a mode by the endpoint ratios in
+Section~\ref{sec:sharp}. Thus the objective evaluated at this
+fixed $D$ passes to the limit. If $f_D=f_c$, then $D$ is also a
+mode and Theorem~\ref{thm:mode} gives
+$V\delta_D>V/(1+V)\ge1/2$, impossible.
+Hence $f_D<f_c$ and all earlier steps remain nondecreasing.
+The limit has the prescribed first descent and attains the infimum.
+\end{proof}
+
+For $n\ge5$ this compactness argument alone does not settle uniqueness
+or attainment on $(0,1)^n$. Theorem~\ref{thm:finite} gives both
+conclusions for every sufficiently large $n$.
+
+\clearpage
+\pdfbookmark[1]{References}{refs}
+\markboth{References}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+
+\bibitem{Anon}
+Anonymous.
+\emph{A variance bound for Poisson-binomial density ratios}.
+Candidate preprint, version 0.1.0-candidate, 3 November 2026.
+\doi{10.5281/zenodo.23913938}.
+
+\bibitem{BCV}
+J.-B. Baillon, R. Cominetti and J. Vaisman.
+\emph{A sharp uniform bound for the distribution of sums of Bernoulli trials}.
+\arxiv{0806.2350v4}, 2013.
+
+\bibitem{BBL}
+J. Borcea, P. Br\"and\'en and T. M. Liggett.
+\emph{Negative dependence and the geometry of polynomials}.
+\arxiv{0707.2340v2}, 2008.
+
+\bibitem{Branden}
+P. Br\"and\'en.
+\emph{Iterated sequences and the geometry of zeros}.
+\arxiv{0909.1927v3}, 2010.
+
+\bibitem{CR}
+D. A. Cardon and A. Rich.
+\href{https://mathdept.byu.edu/cardon/papers/TuranInequalitiesJIPAM.pdf}{\emph{Tur\'an inequalities and subtraction-free expressions}}.
+J. Inequal. Pure Appl. Math. \textbf{9} (2008), no.~4, Article~91.
+
+\bibitem{DW}
+L. D\"umbgen and J. A. Wellner.
+\emph{The density ratio of Poisson binomial versus Poisson distributions}.
+\arxiv{1910.03444v4}, 2020.
+
+\bibitem{EDGE}
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/f91a566610aafc04e896127724ae1df23f4ca811/papers/sharp-poisson-binomial-density-ratio/paper.en.md#L855-L885}{\emph{Poisson Density Ratios of Heterogeneous Bernoulli Sums}}.
+EDGE-Public \#208, revision \texttt{f91a566}, 25 November 2026.
+
+\bibitem{Gnedin}
+A. Gnedin.
+\emph{Cross Modality of the Extended Binomial Sums}.
+\arxiv{2408.06477v1}, 2024.
+
+\bibitem{HJ1}
+E. Hillion and O. Johnson.
+\emph{Discrete versions of the transport equation and the Shepp--Olkin conjecture}.
+Annals of Probability \textbf{44} (2016), 276--306.
+\arxiv{1303.3381v3}.
+
+\bibitem{HJ2}
+E. Hillion and O. Johnson.
+\emph{A proof of the Shepp--Olkin entropy monotonicity conjecture}.
+\arxiv{1810.09791v1}, 2018. We use the numbering of this version.
+
+\bibitem{KN}
+J. Kahn and M. Neiman.
+\emph{A strong log-concavity property for measures on Boolean algebras}.
+\arxiv{0907.0243v1}, 2009.
+
+\bibitem{ManiMittal}
+S. Mani and P. Mittal.
+\emph{Beyond the Square-Root Barrier: Sharp Coefficient Inequalities
+and Extremal Rooted Forests}.
+\href{https://hexagonmath.org/2612.05296v1}{Hexagon 2612.05296v1},
+21 December 2026.
+
+\bibitem{PP}
+R. Pemantle and Y. Peres.
+\emph{Concentration of Lipschitz functionals of determinantal and other
+strong Rayleigh measures}.
+\arxiv{1108.0687v3}, 2013.
+
+\bibitem{PoissonTest}
+\texttt{BrettRey}.
+\href{https://github.com/BrettRey/erdos-problem-993/issues/5#issuecomment-4879498238}{Numerical search}
+and
+\href{https://github.com/BrettRey/erdos-problem-993/issues/5#issuecomment-4879661087}{Poisson calibration}.
+GitHub comments of 3 July 2026 on issue~5 of \texttt{BrettRey/erdos-problem-993}.
+
+\bibitem{SignedTest}
+\texttt{BrettRey}.
+\href{https://github.com/BrettRey/erdos-problem-993/issues/5#issuecomment-4881982307}{Numerical tests of differences of two binomials}.
+GitHub comment of 4 July 2026 on issue~5 of \texttt{BrettRey/erdos-problem-993}.
+
+\bibitem{ReynoldsNote}
+\texttt{BrettRey}.
+\href{https://github.com/BrettRey/erdos-problem-993/blob/6b078d214793eabfda4ae4ae43150165f3e87c1a/notes/literature/universal_poisson_binomial_effective_drop_2026-07-10.md#L547-L549}{\emph{Universal Poisson-Binomial Effective-Drop Theorem}}.
+Research note, 10 July 2026, lines 547--549.
+
+\bibitem{Reynolds}
+B. Reynolds.
+\emph{Variance and local log-concavity of Poisson--binomial laws}.
+Preprint, 2026. \doi{10.5281/zenodo.23137930}.
+
+\bibitem{RS}
+S. Ruetz and K. Schnass.
+\emph{Non-asymptotic bounds for inclusion probabilities in rejective sampling}.
+\arxiv{2212.09391v1}, 2022, pp.~5--7 and 10--11.
+
+\bibitem{Schubr}
+S. Schubr.
+\emph{Maximizers and strict concavity of optimal standardized Bernoulli
+point probabilities}. Preprint, archive edition 3, 25 December 2026.
+\doi{10.5281/zenodo.25644973}.
+
+\bibitem{SchubrNewton}
+S. Schubr.
+\emph{Newton ratios of elementary and complete symmetric functions are
+monotone under spreading}. Preprint, archive edition 1, 23 December 2026.
+\doi{10.5281/zenodo.25554306}.
+
+\bibitem{SchubrMoments}
+S. Schubr.
+\emph{Real-rooted polynomials and Bernoulli sums with prescribed power sums:
+simultaneous extremisers beyond sums of functions}.
+Preprint, archive edition 1, 23 December 2026. \doi{10.5281/zenodo.25555026}.
+
+\bibitem{SchubrShift}
+S. Schubr.
+\emph{Symmetric polynomial ratios along the diagonal shift}.
+Preprint, archive edition 3, 25 December 2026. \doi{10.5281/zenodo.25644555}.
+
+\bibitem{Yang}
+Y.-G. Yang.
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md}{\emph{The sharp square-root constant for Poisson-binomial density ratios}}.
+Manuscript PC-IP-01-017, revision \texttt{82544c6}.
+See the sections on rigidity and on exact optimizers near large integer means.
+
+\end{thebibliography}
+
+% The main text and references also compile if this appendix is omitted.
+\ifdefined\OmitQuantitativeAppendix\else
+\clearpage
+\appendix
+\section{An explicit sufficient range}\label{sec:cutoff}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A.\arabic{equation}}
+\renewcommand{\theHequation}{A.\arabic{equation}}
+
+We give constants in the proof of Theorem~\ref{thm:finite}.
+The cutoff below is sufficient. Its optimal value is left open.
+Write
+\[
+ n\ge10^{12},\qquad \epsilon=1/n,\qquad \eta=\sqrt\epsilon\le10^{-6},
+ \qquad m=n-1,\qquad t=1/m.
+\]
+We show that the candidate in \eqref{eq:system} has
+$s_*<3\epsilon/5$ and that every row with $s\le3\epsilon/5$ satisfies
+$r\ge1$, $D=r+2$, $u\le5\epsilon$ and
+\begin{equation}\label{eq:effective}
+ s-s_*\ \ge\ \frac{3}{100}(h+\Delta+G+R).
+\end{equation}
+As in Section~\ref{sec:finite}, this implies the claimed unique
+minimum up to permutation.
+
+\subsection{Locating the candidate}
+
+In \eqref{eq:system}, eliminate $y=(Q-1)/K$ and write
+$\Phi(Q)=Q/(1+tQ)^2+y(1-y)-1$. For $1\le Q\le1+t$ put $a=Q-1$.
+Then
+\[
+ K=\frac{1+t}{2}+(1+t)a-\frac{1-t}{2}a^2,\qquad
+ K-aK'=\frac{1+t}{2}+\frac{1-t}{2}a^2 .
+\]
+Thus $1/2\le K\le1/2+3t$, and $y$ increases from zero to at most $2t$.
+As $(1-tQ)/(1+tQ)^3>0$, $\Phi$ is strictly increasing.
+We have $\Phi(1)<0$ and, using $(1+v)^{-2}\ge1-2v$ for $v\ge0$,
+\[
+ \Phi(1+t)\ge t-2t(1+t)^2+\frac{2t(1-2t)}{1+6t}
+           \ge t-20t^2-2t^3>0.
+\]
+The unique root in this interval gives $0<x,y<1/2$. It lies on
+the branch through $(Q,y)=(1,0)$, since these brackets hold down to
+$t=0$ and the derivative of $\Phi$ in $Q$ is positive. In particular
+\begin{equation}\label{eq:rough}
+ A_*=t\left(\frac Q{1+tQ}\right)^2
+ \le t(1+t)^2\le1.001\epsilon,\qquad B_*\le2t,\qquad u_*\le5\epsilon.
+\end{equation}
+
+\subsection{Uniform error for one row}
+
+For the moment suppose $u\le\rho^2$ with $\rho=1/6000$.
+In the notation of \eqref{eq:single}, the correction through degree
+two in $J-P$ is $CU-CT^2/2$. The log tails of degree at least
+three are bounded by summing $(2v)^3/[3(1-2v)]$ over $v=x_i,y_i$.
+Using $\sum x_i^3\le A^{3/2}$ and $\sum y_i^3\le B^3$ gives
+\[
+ \norm{J-P}\le4u^2+\frac83\frac{u^{3/2}+u^3}{1-2\sqrt u}
+       \le4u^{3/2},\qquad
+ \norm{J}\le4u+4u^{3/2}\le5u.
+\]
+Since $\ee^{5u}\le2$, the norm of $\ee^J-1-J$ is at most $25u^2$.
+Consequently
+\begin{equation}\label{eq:norm1}
+ \norm{F-\ee^U(1+P)}\le5u^{3/2},\qquad
+ \norm{F-\ee^U}\le5u.
+\end{equation}
+
+For $j=0,\ldots,3$, $\ee\,j!<18$ gives
+$|b_j-1|\le90u<0.01$ and $|b_j-1-c_j|\le90u^{3/2}$.
+Hence $f_{r-1}\le5u<f_r$ and $f_{r+1}>f_{r+2}>0$.
+If $G<0$ then $D=r+1$ and
+\[
+ V\delta_D\ge 1-\frac{1.01^2}{2(0.99)^2}>0.47.
+\]
+Otherwise $D=r+2$.
+
+For $G$ use $\ee\,j!<3$ at $j=0,1$. For $\mathcal S$ in
+\eqref{eq:score}, the gradient at $o$ has absolute sum $3$.
+On the box of maximum coordinate distance $0.01$ from $o$,
+each second partial is at most $4(1.01)^3/(0.99)^4<5$ in
+absolute value by differentiation. Taylor's formula in four variables
+therefore gives, with $\theta=h+2A$,
+\begin{align}
+ |G-\theta+3B/2|&\le30u^{3/2},\label{eq:absg}\\
+ |s-\theta/3+B/18|&\le270u^{3/2}+40(90u)^2
+       \le330u^{3/2}\quad(G\ge0).\label{eq:abss}
+\end{align}
+The quadratic term comes from $4^2$ entries of the Hessian
+with a factor $1/2$.
+
+\subsection{Restricting the comparison}
+
+The candidate has $h_*=G_*=0$ and $u_*\le5\epsilon\le\rho^2$,
+so $|B_*-4A_*/3|\le20u_*^{3/2}$ by \eqref{eq:absg}.
+Using \eqref{eq:rough} and \eqref{eq:abss} gives
+\[
+ s_*\le\tfrac{16}{27} A_*+332u_*^{3/2}
+ \le\big(\tfrac{16}{27}\cdot1.001+332\cdot15\eta\big)\epsilon
+ <\tfrac35\epsilon,
+\]
+where $5^{3/2}<15$.
+
+For any row with $s\le3\epsilon/5$, \eqref{eq:localize} gives
+$u\le24000\epsilon\le\rho^2$. Since $1/3+s<0.47$, the preceding
+bounds force $G\ge0$. Thus
+$B\le2\theta/3+20u^{3/2}$ and $u\le5\theta/3+20u^{3/2}$.
+Substitute the first inequality in \eqref{eq:abss} and then use the
+second to get
+\[
+ s\ge\tfrac8{45}u-
+ \left(330+\tfrac{20}{18}+\tfrac{96}{27}\right)u^{3/2}
+ \ge\left(\tfrac8{45}-335\rho\right)u>\tfrac3{25}u.
+\]
+Here $u>0$ since $A=B=0$ would give $V=0$. Hence $u\le5\epsilon$.
+If $r=0$, then $B=0$, $\lambda\ge1$ and $A\ge\epsilon$, so
+\eqref{eq:abss} gives
+$s\ge(2/3-330\cdot15\eta)\epsilon>3\epsilon/5$. Thus $r\ge1$.
+
+\subsection{Relative error for two rows}
+
+Use \eqref{eq:parameters} for this row and compare with the candidate.
+We have $|\lambda-1|,|\lambda_*-1|\le5\epsilon$,
+$B,B_*\le5\epsilon$, and $M\le3\eta$ since
+$\max x_i\le\sqrt{5\epsilon}$ and $\lambda\ge0.99$.
+From the exact moment relations of Section~\ref{sec:finite},
+\[
+ |C-C_*+R|\le10\epsilon|d|,\qquad
+ |A-A_*-\Delta|\le11\epsilon\Delta+3\epsilon|\lambda-\lambda_*|.
+\]
+Indeed $|\lambda^2-1|\le11\epsilon$ and $t(\lambda+\lambda_*)\le3\epsilon$.
+Putting $\xi=h+\Delta-d-R$ gives
+$|\lambda-\lambda_*-\xi|\le11\epsilon L+3\epsilon|\lambda-\lambda_*|$.
+As $|\xi|\le L$ and $(1+11\epsilon)/(1-3\epsilon)<2$,
+\[
+ |\lambda-\lambda_*|\le2L,\qquad
+ \max\big(|\lambda-\lambda_*-\xi|,|A-A_*-\Delta|\big)\le17\epsilon L.
+\]
+The first two degrees of the individual logs in $J-J_*$ thus
+differ from $P_\Delta$ by at most $2(17+17+10)\epsilon L=88\epsilon L$
+in norm.
+
+For the tails in Lemma~\ref{lem:difference}, if $0\le2v\le0.01$ then
+\[
+ \norm{\psi_Z'(v)}\le\frac{8v^2}{1-2v}\le9v^2,\qquad
+ \norm{\psi_Z''(v)}\le4\big((1-2v)^{-2}-1\big)\le24v.
+\]
+These follow by differentiating the series from degree three onward.
+All arguments obey this restriction since
+$\lambda M\le1.01\cdot3\eta$ and $B,B_*\le5\epsilon$.
+
+\par\pagebreak[3]
+For the lower group the second derivative of $\psi_U(\lambda v)$
+on $[0,M]$ has norm at most $24\lambda^3 M$.
+The linear cancellation in Lemma~\ref{lem:difference} gives
+\[
+ \left\|\sum_i\psi_U(\lambda\alpha_i)-m\psi_U(\lambda t)\right\|
+ \le 12\lambda^3 M\Delta\le38\eta\Delta .
+\]
+The change to $\lambda_*$ costs at most $20\epsilon^2L$, since
+$mt=1$ and $9(1.01t)^2\le10\epsilon^2$.
+For the upper group the double integral for merging $a,b$ has
+norm at most $24Bab$, so the sum of these costs is at most
+$12BR\le60\epsilon R$. The final change to $B_*$ costs at most
+$9(5\epsilon)^2|d|$.
+Adding these errors yields
+\[
+ \norm{J-J_*-P_\Delta}\le
+ (38\eta+148\epsilon+245\epsilon^2)L\le39\eta L.
+\]
+Since $\norm{P_\Delta}\le4L$, this implies $\norm{J-J_*}\le5L$.
+Throughout the segment in \eqref{eq:integral},
+$\norm{J_v}\le25\epsilon$ and $\norm{\ee^{J_v}-1}\le50\epsilon$.
+Consequently
+\[
+ \norm{F-F_*-\ee^U P_\Delta}\le(39\eta+250\epsilon)L\le40\eta L,
+ \qquad \norm{F-F_*}\le(4+40\eta)L\le5L.
+\]
+
+\subsection{The final comparison}
+
+Every difference $b_j-b_{*,j}$ for $0\le j\le3$ is at most $90L$
+in absolute value and its linear approximation has error at most
+$720\eta L$. For the difference of the first two coefficients use
+$2\cdot3\cdot40\eta L$ instead. In \eqref{eq:relG} this gives
+\[
+ |e_G|\le240\eta L.
+\]
+Both inputs to $\mathcal S$ are within $450\epsilon$ of $o$ in maximum
+norm and within $90L$ of one another. In the gradient integral
+leading to \eqref{eq:rels}, the $16$ second partials are again bounded
+by $5$. Therefore
+\[
+ |e_s|\le(3\cdot720\eta+80\cdot450\cdot90\epsilon)L
+       \le2200\eta L .
+\]
+Now \eqref{eq:relG} gives $L\le(7/3)P_0+160\eta L$, so $L\le3P_0$.
+The absolute error in \eqref{eq:reduced} is at most
+$3(2200+240/27)\eta P_0\le6700\eta P_0$.
+Its smallest main coefficient is $1/27$. Thus
+\[
+ s-s_*\ge(1/27-6700\eta)P_0\ge\frac{8191}{270000}P_0
+ \ge\frac3{100}P_0.
+\]
+This proves \eqref{eq:effective}, including the case $P_0=0$.
+
+\paragraph{Arithmetic checks.}
+The accompanying \texttt{exact\_checks.py} recomputes the Taylor
+coefficients in $\mathbb Q[t]/(t^3)$, the linear comparison by signed
+Poisson shifts and the scalar margins of this appendix by rational
+arithmetic. In the upper bounds, all positive powers of $\eta$ and
+$\sqrt u$ can be bounded at $10^{-6}$ and $1/6000$ respectively.
+The uniform estimates above explain why these endpoint checks suffice.
+\fi
+\end{document}
