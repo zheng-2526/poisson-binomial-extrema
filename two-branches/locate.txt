@@ -1,0 +1,12 @@
+3/5 retained (1,) winner 1
+5/8 retained (2,) winner 2
+3/5, dense input retained (1,) winner 1
+9/10, extra double root at 1 retained (7,) winner 7
+(sqrt(5)-1)/2 retained (1, 2) winner 1
+sqrt(2) over 2 retained (2,) winner 2
+near first tie, below retained (1, 2) winner 1
+near first tie, above retained (1, 2) winner 2
+3/4 retained (3,) winner 3
+99/100 retained (79,) winner 79
+1-10^-20 retained (78997842134356795815,) winner 78997842134356795815
+PASS

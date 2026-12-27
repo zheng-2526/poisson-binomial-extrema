@@ -1,0 +1,168 @@
+\section{A worst-case bound in terms of the input}\label{sec:separation}
+
+The precision parameter \(S\) in Section~\ref{sec:cost} depends on the
+actual scores. We bound it here using a quantitative estimate of
+Waldschmidt. All logarithms without a subscript are natural.
+
+\begin{theorem}[Input size]\label{thm:input}
+For the algebraic inputs of Section~\ref{sec:cost}, put
+\(L=2+m+H_0+E_0\) using the notation of Section~6.4.
+For a reduced fraction \(d=u/v\) use the polynomial \(vX-u\) and
+the interval \((0,1)\) to define these parameters.
+If the algorithm compares the pair \(k,k+1\), put
+\(N=k+1\) and \(B=H_0+\log(2mN)\). Then
+\begin{equation}
+ S=O\!\left(\frac{m^3 N^7 B^2}{\log(2mNB)}\right).
+ \tag{13}\label{eq:precision-input}
+\end{equation}
+In all cases the bit cost of finding the winning index and giving
+the optimizer implicitly is \(2^{O(L)}\).
+\end{theorem}
+
+\begin{proof}
+Suppose a comparison is needed. The pair contains every winner
+and no algebraic input is a tie, so \(\Delta=\Delta_k(d)\ne0\).
+
+\paragraph{Algebraic factors.}
+For \(n=k,k+1\) put
+\[
+ \mathcal P_n(X,Y)=
+ \sum_{i=0}^{n}\frac{n!}{i!}\binom ni n^i
+ X^{n-i}(1-Y)^i(Y-X)^i,\qquad
+ B_n=\frac{\mathcal P_n(d,p_n)}{(np_n)^n}.
+\]
+By (1), \(C_n=e^{np_n}B_n\), including \(p_1=d,\ B_1=1\).
+For \(n\ge2\), stationarity gives \(\mathcal R_n(d,p_n)=0\), where
+\[
+ \mathcal R_n=Y\partial_Y\mathcal P_n+n(Y-1)\mathcal P_n.
+\]
+Both polynomials are integral with \(X\)-degree at most \(n\).
+Their leading \(Y\)-coefficients, in degrees \(2n,2n+1\), are
+\((-1)^nn^n,(-1)^nn^{n+1}\), respectively. For the sum of absolute
+coefficients the binomial theorem gives
+\[
+ \|\mathcal P_n\|_1\le n!(1+4n)^n,\qquad
+ \|\mathcal R_n\|_1\le4n\|\mathcal P_n\|_1 .
+\]
+Set \(K=\mathbb Q(d)\), \(r_n=[K(p_n):K]\le 2n+1\),
+\(r=\min(r_k,r_N)\), \(R=\max(r_k,r_N)\). Thus
+\[
+ D=[K(p_k,p_N):\mathbb Q]\le D_0:=mrR .
+\]
+
+\paragraph{Heights of the conjugates.}
+Use the absolute logarithmic height \(h\)
+\cite[p.~448]{wald78}, equivalently the local formula in
+\cite[pp.~259--260]{wald80}. For \(A\in\mathbb Z[X,Y]\) such that
+\(A(d,Y)\) has positive degree and roots \(\lambda_i\) counted with
+multiplicity,
+\begin{equation}
+ \sum_i h(\lambda_i)\le\log\|A\|_1+(\deg_X A)h(d).
+ \tag{14}\label{eq:roots-height}
+\end{equation}
+Indeed, take a number field containing \(d\) and all these roots.
+Use absolute values extending those of \(\mathbb Q\), weighting
+each logarithm by local degree divided by field degree.
+If \(a\) is the leading coefficient of \(A(d,Y)\), the weighted sum of
+\(\log(|a|_v\prod_i\max\{1,|\lambda_i|_v\})\) is the left side of
+\eqref{eq:roots-height} by the product formula.
+
+At a finite place the quantity inside the logarithm equals the maximum
+absolute coefficient of \(A(d,Y)\). This norm is multiplicative, as
+seen by scaling two polynomials to unit norm and reducing modulo the
+maximal ideal. At an infinite place the same quantity is bounded by
+the sum of absolute coefficients, by the mean formula
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|e^{it}-w|\,dt=\log\max(1,|w|).
+\]
+The resulting finite-place bound is \(\max(1,|d|_v)^{\deg_X A}\)
+and the infinite-place bound is \(\|A\|_1\) times this expression.
+Summing proves \eqref{eq:roots-height}.
+
+Applied to the input polynomial this gives
+\(h(d)\le H_0\log2+\log(m+1)\).
+For \(n\ge2\) all \(r_n\) distinct \(K\)-conjugates of \(p_n\)
+occur among the roots of \(\mathcal R_n(d,Y)\) and have the same
+absolute height. Hence
+\[
+ r_n h(p_n)\le\log\|\mathcal R_n\|_1+n h(d)=O(nB).
+\]
+The same order holds for \(n=1\) since \(p_1=d\).
+Local bounds and the product formula give
+\(h(xy),h(x/y)\le h(x)+h(y)\) for \(y\ne0\) and
+\(h(x\pm y)\le h(x)+h(y)+\log 2\).
+Bounding polynomial evaluation in the same way gives
+\[
+ h(B_n)\le\log\|\mathcal P_n\|_1+n h(d)+2n h(p_n)
+                 +n(\log n+h(p_n))=O(n^2B/r_n),
+\]
+since \(r_n\le3n\). Consequently
+\[
+ \begin{aligned}
+ \alpha&=B_k/B_N>0, & h(\alpha)&=O(N^2B/r),\\
+ \beta&=Np_N-kp_k, & h(\beta)&=O(NB/r),\qquad
+ \Delta=\beta-\log\alpha .
+ \end{aligned}
+\]
+
+\paragraph{The comparison interval.}
+Only here do we use that the pair actually reached the comparison
+step in Section~\ref{sec:direct}. Its open interval has \(w>k\), so
+\[
+ N\delta=\frac{z(k+1)}{w+a_0}
+ <\frac{0.79(k+1)}{k+0.978}<0.8,\qquad k\delta<0.79
+\]
+even at \(k=1\). Thus \(d\le p_n\le1\) gives
+\(0.2<1-N\delta\le\beta\le1+k\delta<1.79\).
+If \(|\Delta|>1/10\) then \(S\le4\), which suffices for (13).
+Otherwise \(0.1<\log\alpha<1.89\) in the real embedding.
+
+\paragraph{Separation.}
+Apply Waldschmidt's Theorem A \cite[p.~451]{wald78} with
+\[
+ V=\max\{1+h(\alpha),N^2B/r\},\qquad E=2DV .
+\]
+Both algebraic numbers are nonzero and
+\(D\ge[\mathbb Q(\alpha,\beta):\mathbb Q]\).
+By the product formula \(|\log\alpha|\le D h(\alpha)\), hence
+\(V\ge\max\{h(\alpha),|\log\alpha|/D,1/D\}\).
+As \(DV\ge1\) and \(0<\log\alpha<2\),
+\(1<E\le\min\{\exp(DV),4DV/|\log\alpha|\}\).
+With \(V^+=V\) the theorem gives
+\[
+ -\log|\Delta|<
+ 2^{35}D^3 V\big(h(\beta)+\log(EDV)\big)
+ \frac{\log(ED)}{(\log E)^2}.
+\]
+This is the one-logarithm case of the bound in
+\cite[pp.~257--258, 282]{wald80}. The term \(h(\beta)\) includes
+the constant coefficient as required by the author's correction.
+
+Now \(V=O(N^2B/r)\), \(D\le D_0\le9mN^2\), and
+\[
+ \log(EDV)\le2\log(2DV)=O(B)=O(NB/r),\qquad
+ \frac{\log(ED)}{(\log E)^2}\le\frac2{\log(2DV)}.
+\]
+For fixed \(V\ge1\), \(x^3/\log(2Vx)\) increases on \(x\ge1\)
+since \(3\log(2Vx)>1\). Thus
+\[
+ \frac{D^3}{\log(2DV)}
+ \le\frac{D_0^3}{\log(2D_0V)}
+ \le\frac{m^3r^3R^3}{\log(2mNB)},
+\]
+where \(D_0V\ge mRN^2B\ge mNB\). Multiplying by
+\(O((N^2B/r)(NB/r))\) gives
+\[
+ S=O\!\left(\frac{m^3 rR^3 N^3 B^2}{\log(2mNB)}\right),
+\]
+which gives (13) by \(r,R\le3N\).
+
+Finally \(\log N=O(m+H_0+1)\) by the expansion at one in Section~6.4
+and \(k(1-d)<0.79\). Thus \(S\le2^{O(L)}\). If no comparison is
+needed, \(S=1\) by definition. In either case the parameters
+\(M_A\) or \(M_Q\) in Section~6.4 are \(O(L+S)\), giving the stated
+cost. Here \(L\) is at most linear in the dense input length and is
+comparable to the input length for a reduced fraction.
+The algorithm never has to compute
+a number field, a height or a separation bound.
+\end{proof}

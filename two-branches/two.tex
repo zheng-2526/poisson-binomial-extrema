@@ -1,0 +1,854 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006764}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Direct localization of Poisson-binomial density-ratio maximizers}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Poisson-binomial density ratios}
+\fancyhead[R]{\small\color{ink}Direct localization}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus 0.8ex minus 0.4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus 0.7ex minus 0.3ex}{0.8ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\wh}{\widehat}
+\newcommand{\coef}[1]{[s^{#1}]}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Direct localization of Poisson-binomial\\[3pt]
+density-ratio maximizers}\\[7pt]
+{\small 28 December 2026}
+\end{center}
+
+\begin{abstract}
+At fixed relative variance deficit, a classification theorem orders the
+extremizers by consecutive integers. We give a uniform expansion of the
+transition locations and prove that its scaled sixth-order remainder
+decreases to a unique minimum at index three and then increases strictly.
+A rational approximation of a shifted lattice coordinate to absolute error
+\(1/4\) selects at most two consecutive candidates. For each pair
+\(k,k+1\) the algorithm needs a score comparison only within a deficit
+interval of length less than \(0.00115/k^8\). For algebraic input we
+bound the bit cost of the exact decision in terms of the input and
+the gap between adjacent optimized logarithmic scores. A theorem of
+Waldschmidt gives a single-exponential worst-case upper bound in the
+input length.
+\end{abstract}
+
+\section{Setting and classification}
+Let \(X\) be a sum of independent Bernoulli variables of probabilities
+\(p_i\), possibly countably many, and an independent Poisson variable.
+Write \(\lambda=\mathbb E X\in(0,\infty)\) and
+\(d=\sum_i p_i^2/\lambda\in(0,1)\), so
+\(\delta=1-d=\operatorname{Var}(X)/\lambda\).
+We maximize \(\Pr(X=j)/\Pr(\Poi(\lambda)=j)\) over \(X\) and integers
+\(j\ge0\) at fixed \(d\). All assertions about maximizing laws refer to
+this extended class.
+
+We use Theorem 1.1, Lemma 5.1 and Sections 8.1--8.3 of
+\cite{classification}. The precise inputs are as follows. Set
+\[
+ L_n(u)=\sum_{i=0}^n\binom ni\frac{u^i}{i!},\qquad
+ C_n(d,p)=e^{np}n!\left(\frac{d}{np}\right)^n
+ L_n\left(\frac{n(1-p)(p-d)}d\right).
+ \tag{1}
+\]
+The first branch has \(p_1=d,\ C_1=e^d\). For \(n\ge2\) let
+\(p_n\in(d,1)\) be the unique stationary point of \(C_n(d,p)\)
+in \(p\). The score increases before this point and decreases after it.
+Put \(C_n=C_n(d,p_n)\). The associated law and point are
+\[
+ X_n=\Bin(n,p_n)+\Poi\!\left(np_n(p_n-d)/d\right),\qquad j=n .
+\]
+The classification gives transitions \(0=d_0<d_1<\cdots\uparrow1\).
+The unique winner on \((d_{n-1},d_n)\) is \(n\).
+Exactly \(n,n+1\) win at \(d_n\), which is transcendental.
+The gap \(\Delta_n=\log C_{n+1}-\log C_n\) has a single zero \(d_n\)
+in the corresponding bracket in (2), crossing from negative to positive.
+\begin{equation}
+ \left(\tfrac35,\tfrac58\right),\quad
+ \left(\tfrac58,1-\tfrac{11}{60}\right),\quad
+ \left(1-\tfrac{33}{40n},1-\tfrac{11}{20(n+1)}\right)
+ \quad(n=1,\ n=2,\ n\ge3,\ \text{respectively}).
+ \tag{2}
+\end{equation}
+The interior maxima for \(n\ge2\) are nondegenerate. If the Poisson term
+is forbidden, the same sharp value is a supremum. It is attained exactly
+for \(d\le d_1\), then only by \(\Bern(d)\) at count one
+\cite[Theorem 1.1(iii)]{classification}.
+
+\subsection{Earlier work and scope}
+For the pure equal-probability binomial problem Christensen et al.\
+(1995) found a piecewise linear log envelope, as reported in
+\cite[Section 3.1, (9)]{dsw}. In (1)
+that family has \(p=d\), where the right log derivative in \(p\) equals
+\(n(n-1)(1-d)/d>0\) for \(n\ge2\).
+For the extended class Yang \cite{yang} gives finite approximations
+throughout the deficit range, the first transition, and the late
+two-candidate cells. In his coordinate \(x=z/\delta-(6z+1)/12\) a late
+tie satisfies \(x=h+1/2+\sigma\delta+O(\delta^2)\), with \(\sigma>0\).
+He proves transversality on the late cells and analyticity in
+\(1/(h+(6z+7)/12)\) near zero, with a recursion for further coefficients.
+
+Thus Yang's result already gives expansions to arbitrary order, eventual
+strict decrease of \(z/(1-d_h)-h\), and two candidates even with any
+fixed rounding tolerance below \(1/2\) sufficiently far along the
+sequence. Indeed, for fixed \(0\le\epsilon<1/2\), the late tie
+displacements \(x-h-1/2\) lie in \((0,1/2-\epsilon)\). Any late
+winner \(n\) therefore satisfies
+\(
+n-1<x-1/2<n+1/2-\epsilon
+\).
+Moving \(x\) by at most \(\epsilon\) leaves its floor in \(\{n-1,n\}\).
+A fifth-degree displacement approximation has error \(O(h^{-6})\).
+Inverting \(z/(1-d_h)\) multiplies that error by \(O(h^{-2})\), giving
+an asymptotic \(O(h^{-8})\) window without an explicit starting index.
+Here we give explicit bounds and a uniform decision rule for
+\emph{all} indices, locate the unique minimum of the scaled remainder,
+and account for the arithmetic of a certified comparison.
+
+Sections 4 and 5 prove Theorem~\ref{thm:uniform} below. Appendix~\ref{sec:shape-extra}
+sharpens its bounds independently of the decision procedure.
+Section~\ref{sec:direct} applies the two results, and Section~\ref{sec:cost}
+analyzes the algorithm. Appendix~\ref{sec:separation} bounds the
+comparison precision in terms of the input alone.
+
+\section{A uniform location theorem}
+Write \(I_0(x)=\sum_{j\ge0}(x/2)^{2j}/(j!)^2\). Let \(z\) be the positive
+zero of
+\[
+ V(x)=(1/2-x)I_0(x)+x I'_0(x).
+\]
+The series gives \(L'=x-L^2/x\) for \(L=xI'_0/I_0\). At any positive
+zero of \(V\), the derivative of \(V/I_0\) is \(-1/(4x)\), proving
+uniqueness. Direct rational sums give
+\(0.78997842134356795815<z<0.78997842134356795816\).
+For each endpoint, the terms from \(j=1\) onward are positive and the
+tail after \(j=23\) is at most twice its first term by ratios. The
+certificate uses this test with a tighter bracket.
+
+\begin{theorem}[Uniform displacement]\label{thm:uniform}
+Define \(\tau_h=z/(1-d_h)-h\). With the exact coefficients \(a_i\)
+specified below, every integer \(h\ge1\) satisfies
+\begin{equation}
+ \tau_h=\sum_{i=0}^{5}\frac{a_i}{h^i}+\frac{q_h}{h^6},\qquad
+ \begin{cases}
+  0.019<q_1<0.020,\\
+  0.011<q_h<0.014 & (h\ge2).
+ \end{cases}
+ \tag{3}
+\end{equation}
+The first two coefficients are
+\begin{equation}
+ a_0=\frac{6z+7}{12},\qquad
+ a_1=\frac{(z-1)(120z^3-176z^2+59z-5)}{288(2z-1)^2}=z\sigma .
+ \tag{4}
+\end{equation}
+The finite recursion \textup{(11)} defines \(a_1,\ldots,a_5\).
+Each is a Laurent polynomial in \(2z-1\) over \(\mathbb Q\).
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+ & Lower & Upper & & Lower & Upper\\
+\midrule
+\(a_0\)& \(0.9783225440\)& \(0.9783225441\)&
+\(a_3\)& \(-0.0009718322\)& \(-0.0009718321\)\\
+\(a_1\)& \(0.0196582856\)& \(0.0196582857\)&
+\(a_4\)& \(0.0194837689\)& \(0.0194837690\)\\
+\(a_2\)& \(0.0380436793\)& \(0.0380436794\)&
+\(a_5\)& \(-0.0054760576\)& \(-0.0054760575\)\\
+\bottomrule
+\end{tabular}\\[3pt]
+{\small Strict coefficient enclosures from \code{uniform.py}.}
+\end{center}
+
+\begin{corollary}\label{cor:shift}
+The \(\tau_h\) decrease strictly to \(a_0\), with
+\(1.068<\tau_1<1.070\) and \(a_0<\tau_h<1\) for \(h\ge2\).
+The difference \(\tau_h-a_0-a_1/h-a_2/h^2\) is positive through
+\(h=19\) and negative from \(h=20\) onward.
+\end{corollary}
+\begin{proof}
+The derivative of \(\sum_{i=1}^5 a_i t^i\) on \([0,1]\) is at least
+\(a_1+t(2a_2-3|a_3|-5|a_5|)>0.0196\). Thus
+\(\tau_h-\tau_{h+1}>0.0196/[h(h+1)]-0.014/(h+1)^6>0\).
+The bounds at \(h=1,2\) follow by substitution. For the sign assertion,
+multiply the difference by \(h^6\) to obtain
+\(h^2(a_4+h a_3)+h a_5+q_h\).
+For \(1\le h\le19\), concavity in \(h\) gives
+\(h(a_4+h a_3)>0.018\) by the two endpoint checks.
+For \(h=20\) direct substitution gives a negative upper bound.
+For \(h\ge21\) both \(a_4+h a_3\) and \(h a_5+q_h\) are negative.
+\end{proof}
+
+\section{Direct selection without searching the indices}\label{sec:direct}
+Given \(d\le3/5\), return the single Bernoulli law. For \(d>3/5\)
+form a rational \(\wh w\) such that
+\begin{equation}
+ w=\frac z\delta-a_0,\qquad
+ |\wh w-w|\le\frac14,\qquad
+ k=\max\{1,\lfloor\wh w+1/2\rfloor\}.
+ \tag{5}
+\end{equation}
+The floor in (5) acts only on a rational number. If \(n\ge2\) wins,
+the two neighboring transition locations and Corollary~\ref{cor:shift}
+give \(n-1<w<n+0.1\), including a tie at either boundary.
+Consequently \(k=n-1\) or \(k=n\). If \(1\) wins then \(w<1.1\) and
+\(k=1\). This proves that \(\{k,k+1\}\) contains every winner.
+Furthermore,
+\[
+ k\delta<0.79,\qquad (k+1)\delta<1.19,\qquad \delta>0.28/k .
+\]
+Indeed \(k\le w+3/4\) unless clamped to one, and
+\(z/\delta\le k+a_0+3/4<2.75k\).
+
+For the possible switch from \(k\) to \(k+1\), compute a rational
+enclosure \([u_-,u_+]\) of width at most \(1/5000\) for
+\begin{equation}
+ u=k^6\left(w-k-\sum_{i=1}^5a_i/k^i\right).
+ \tag{6}
+\end{equation}
+Use the bounds of Theorem~\ref{thm:uniform} at \(k=1\) and
+Theorem~\ref{thm:shape} in Appendix~\ref{sec:shape-extra} at \(k\ge2\).
+They give \(l_k<q_k<r_k\) with
+\[
+ (l_k,r_k)=
+ \begin{cases}
+  (0.019,0.020) & (k=1),\\
+  (0.011974,0.013026) & (k\ge2).
+ \end{cases}
+\]
+Return \(k\) if \(u_+\le l_k\), or
+\(k+1\) if \(u_-\ge r_k\). In the remaining case compare
+\(C_k,C_{k+1}\). Equality returns both laws. Indeed \(u\) increases
+strictly with \(d\), its value at \(d_k\) is \(q_k\), and the
+classification orders the winners, including any ties.
+
+For fixed \(k\), a comparison is needed only in the open interval
+\[
+ l_k-1/5000<u<r_k+1/5000 .
+\]
+Its length in \(w\) is at most \(0.001452/k^6\), since the two
+possible lengths in \(u\) are \(0.001+2/5000\) and \(0.001052+2/5000\).
+Throughout that interval \(w>k\) by positivity of
+\(\sum_{i=1}^5 a_i/k^i\). Thus \(d=1-z/(w+a_0)\) has derivative less
+than \(0.79/k^2\) in \(w\). The deficit interval has length strictly below
+\[
+ \frac{0.79\cdot 0.001452}{k^8}=\frac{0.00114708}{k^8}
+ <\frac{0.00115}{k^8}.
+\]
+The argument is valid even if different admissible approximations in
+(5) would give different pairs. No index search or exact rounding of a
+transcendental quantity is necessary.
+
+\section{An analytic gap with an exact factorial cancellation}
+We prove Theorem~\ref{thm:uniform}. For \(h\ge16\) write \(s=1/h\).
+With a trial displacement \(c\), set
+\[
+ D=\frac{zs}{1+cs},\qquad d=1-D,\qquad
+ t_i=\frac{s}{1+is},\qquad x_i=\frac{z(1+is)}{1+cs}\quad (i=0,1).
+\]
+Then \(D=t_i x_i\). For a generic \(t,x\) write \(D=tx,\ p=1-bD\)
+and define
+\begin{align}
+ P(t,y)&=\sum_{j\ge0}\frac{y^j}{(j!)^2}
+       \prod_{\nu=1}^{j-1}(1-\nu t),&
+ y&=\frac{x^2b(1-b)}{1-D}, \tag{7}\\
+ \ell(v)&=\sum_{j\ge0}\frac{v^j}{j+1}=\frac{-\log(1-v)}v,&
+ F(t,x,b)&=-x\{\ell(D)-b[\ell(bD)-1]\}+\log P(t,y).
+ \tag{8}
+\end{align}
+Empty products are one, and \(\ell(0)=1\).
+For \(t=1/n\), \(P(t,y)=L_n(y/n)\), with the same argument as in
+(1). Direct substitution gives
+\[
+ \log C_n(d,p)=n+\log(n!)-n\log n+F(t,x,b).
+\]
+The series for \(P\) is analytic on compact sets in \((t,y)\) by
+\(\prod_{\nu=1}^{j-1}|1-\nu t|\le(1+|t|)^{j-1}(j-1)!\) for \(j\ge1\).
+Let \(F^*(t,x)\) mean the value at the stationary \(b_*(t,x)\)
+specified next. Thus the exact adjacent gap at integral \(h\) is
+\begin{equation}
+ G(s,c)=1-\ell(-s)+F^*(t_1,x_1)-F^*(t_0,x_0)=\Delta_h(d).
+ \tag{9}
+\end{equation}
+This cancels the factorials before expansion. The same principle appears
+in Yang's analytic comparison \cite{yang}.
+
+Schubr's return series \cite[(11.3)]{schubr} specializes to (7) by
+setting its two reciprocal counts to \(0,1/n\) and its rates to
+\(a,n(1-p)\). This gives \(y=an(1-p)/p\), as required for
+\(a=np(p-d)/d\). His Lemma 11.1 uses complex neighborhoods and
+Cauchy bounds for a related derivative certificate. The objective in
+his (12.1) includes the standard deviation. At fixed deficit one must
+also divide by \(\sqrt{\delta\lambda}\,\Pr(\Poi(\lambda)=n)\) to get
+the density ratio, a factor that varies with \(p\).
+
+\subsection{The stationary parameter}
+Put \(r=P_y/P,\ j_b=2b-1\). Differentiation yields
+\begin{equation}
+ F_b=-\frac{x^2}{pd}S,\qquad
+ S=j_b p r-btd,\qquad
+ b_*=\frac12+\frac{t b_* d}{2p r}.
+ \tag{10}
+\end{equation}
+The last identity uses \(p,r\) evaluated at \(b_*\).
+At \(t=0,x=z,b=1/2\) one has \(S=0,\ S_b=2r>0\).
+There is an analytic stationary branch nearby. To control the whole
+tail we only need a root at integer indices and a bound for its error.
+
+Suppose \(0.97<c<1,\ 0<s\le 1/16,\ 1/2\le b\le7/10\).
+For either index, \(x<0.84,\ D<0.05,\ d>0.95,\ p>0.965,\ y<0.2\).
+At \(t=1/n\) the series terminates with nonnegative terms.
+In \(P_y/P\) the ratio of corresponding coefficients is
+\((1-j/n)/(j+1)\) for \(0\le j\le n\), a decreasing sequence.
+Its average under weights proportional to \([y^j]P\) times \(y^j\)
+therefore decreases with \(y\). Indeed the derivative is the covariance
+with \(j\) divided by \(y\), with the endpoint understood by continuity.
+Thus \(r_y\le0\), and \(r\ge1/P\ge e^{-y}>0.8\).
+Consequently
+\[
+ S_b=(2p-j_bD)r-j_b^2p x^2 r_y/d-td>1 .
+\]
+The signs at \(b=1/2,7/10\) are strictly negative and positive,
+respectively. By (1) and the classification this root is the optimizer.
+For any approximation \(\bar b\) in that interval, monotonicity and
+\(x^2/(pd)<1\) give the useful error bound
+\[
+ 0\le F^*(t,x)-F(t,x,\bar b)\le |S(t,x,\bar b)|^2.
+\]
+Indeed the distance to the stationary point is at most \(|S(\bar b)|\)
+and the derivative is bounded by the same number along the segment.
+
+\subsection{The leading term and the exact recursion}
+Let \(\Psi(t,x)=\tfrac12\log x+t/12+F^*(t,x)\).
+The difference of the two \(\Psi\)'s agrees with \(G\) through
+order \(s^2\) by expanding \(\tfrac12\log(1+s)+(t_1-t_0)/12\).
+At \(t=0\) the stationary value has \(b_*=1/2\), and stationarity
+allows one to hold \(b\) fixed to compute the first derivative. This gives
+\[
+ \Psi(t,x)=f(x)+t A(x)+O(t^2),\qquad
+ f(x)=\tfrac12\log x-x+\log I_0(x),\quad
+ A(x)=\tfrac1{12}-\tfrac{x^2}2+\tfrac{2x+1}4 L(x).
+\]
+In detail, with \(Y=x^2/4\) the normalized first and second falling
+factorial moments of the \(I_0\) series are \(L/2\) and \(Y-L/2\).
+The \(t\) coefficient from \(\log P\) is
+\(xL/2-(Y-L/2)/2\), and the remaining part of \(F\) contributes
+\(-3x^2/8\). Since \(L(z)=z-1/2\) and \(L'=x-L^2/x\),
+\[
+ f'(z)=0,\quad z^2 f''(z)=-1/4,\quad z A'(z)-A(z)=-(6z+1)/48 .
+\]
+The two analytic terms of order \(t^2\) have equal leading coefficients
+at \(s=0\) and cancel at order \(s^2\). It follows that
+\[
+ G(s,c)=s^2\left\{\frac{1-2c}{2}z^2 f''(z)+zA'(z)-A(z)\right\}
+ +O(s^3)=\frac{c-a_0}{4}s^2+O(s^3).
+\]
+In particular the derivative of \(G/s^2\) in \(c\) at \(s=0\) is
+\(1/4\). With \(a_0\) from (4) define
+\begin{equation}
+ a_i=-4\coef{i+2}G\left(s,\sum_{j=0}^{i-1}a_j s^j\right),
+ \qquad 1\le i\le5 .
+ \tag{11}
+\end{equation}
+For any constant \(q\), substitution of
+\(c(s)=\sum_{j=0}^5 a_j s^j+q s^6\) now annihilates exactly the terms
+of degrees \(0,\ldots,7\) in \(G\). This algebraic cancellation is used
+before dividing by \(s^8\).
+
+\subsection{A rational way to evaluate the coefficients}
+For this paragraph put \(w_*=2z-1,\ Y=z^2/4,\ u=y/Y-1\).
+Let \(M_j\) be the normalized falling factorial moments of the
+\(I_0(z)\) series. The differential equation of \(P(0,Y)\) gives
+\[
+ M_0=1,\quad M_1=w_*/4,\qquad M_{j+1}=Y M_{j-1}-j M_j .
+\]
+In the basis \((i)_j=i(i-1)\cdots(i-j+1)\) write
+\(\prod_{\nu=0}^{i-1}(1-\nu t)=\sum_{m,j}b_{mj}(i)_j t^m\).
+Start with \(b_{00}=1\). For each \(b_{mj}\), add
+\(-jb_{mj}/(j+1)\) and \(-b_{mj}/(j+2)\) to the entries
+\((m+1,j+1)\) and \((m+1,j+2)\), respectively.
+This is the forward difference identity for falling factorials. Then
+\[
+ [t^m u^r]\frac{P(t,Y(1+u))}{I_0(z)}
+ =\frac1{r!}\sum_j b_{mj}
+ \sum_{\ell=0}^{\min(j,r)}\binom j\ell\binom r\ell\ell!\,M_{j+r-\ell}.
+\]
+This follows by multiplying \((i)_j(i)_r\) and averaging term by term.
+Only \(m+r\le7\) is needed. Express \(u\) using
+\(x_i/z=(1+is)/(1+cs)\), and replace \(r=P_y/P\) in (10) by
+\(P_u/(YP)\). The only variable denominator at the base point of
+the recursion is \(M_1=w_*/4\). Hence (11) uses Laurent polynomials in
+\(w_*\). The exact operations in \code{formal.py} verify (4) and
+print the six Laurent forms. They give a finite method for (6) at any
+requested precision.
+
+\section{Proof of the uniform remainder}\label{sec:cert}
+All numerical inequalities in this section are rational certificates
+in \code{uniform.py}. No floating point value is used in a test.
+The calculation of (3) is independent of \code{formal.py}.
+
+\subsection{Interval arithmetic for the entire tail}
+Set \(H=16,\ N=12,\ R=[0,1/H]\). A Taylor enclosure is
+\[
+ f(s)=f_0+f_1s+\cdots+f_{N-1}s^{N-1}+f_N(s)s^N,\qquad s\in R ,
+\]
+with closed intervals for the coefficients, including a range for the
+last one. Endpoints are multiples of \(10^{-48}\). Every elementary
+operation rounds outwards. Products use convolution, with terms above
+degree \(N\) folded into the last coefficient by Horner evaluation on
+\(R\). To divide \(f\) by \(g\), first use formal division to obtain
+\(v\) through degree \(N-1\). The last coefficient is the degree-\(N\)
+remainder enclosure of \(f-gv\) divided by the range of \(g\) on
+\(R\). The lower coefficients of \(f-gv\) vanish by construction.
+All division denominators used for intervals have strictly positive
+lower endpoints.
+
+For an input \(v\) with \(v(0)=0\), the enclosure for \(\ell\) uses
+\[
+ \ell(v)=\sum_{j=0}^{N-1}\frac{v^j}{j+1}
+ +v^N\int_0^1\frac{u^N}{1-uv}\,du .
+\]
+The integral lies in \(1/((N+1)(1-[0,1]v(R)))\).
+For \(P\) the logarithm is taken relative to its common constant
+\(P_0=I_0(z)\), which cancels in (9). Put \(v=(P-P_0)/P_0\)
+with constant coefficient exactly zero and use \(\log(P/P_0)=v\ell(-v)\).
+
+For the infinite series (7) define the norm of an enclosure to be
+\(\sum_{i=0}^N \sup |f_i| H^{-i}\), using the supremum over \(R\)
+for the last coefficient. Before outward rounding, folding higher
+orders preserves the product bound for this norm. The code checks
+that the input enclosures for \(t,y\) have norms at most one.
+For \(j\ge1\) the \(j\)-th summands of \(P,P_y\) consequently have
+norms at most \(1/j!\) and \(1/(j-1)!\), respectively,
+since \(\prod_{\nu=1}^{j-1}(1+\nu)=j!\).
+After degree 36 in \(y\), each omitted sum has norm at most \(2/36!\).
+The code widens each coefficient of order \(i\) by
+\(2H^i/36!\) in each direction. This also bounds the order-\(N\)
+remainder. The majorant applies to the exact omitted terms, while the
+computed prefix is independently rounded outwards. In particular this
+step allows arbitrary signs beyond the first negative factor for
+nonintegral \(1/t\).
+
+\subsection{The stationary approximation and the two signs}
+For each \(i=0,1\) the map in (10) has the form
+\(1/2+sB_i(s,b)\) with analytic \(B_i\) near \((0,1/2)\).
+Starting with \(1/2\), compute the coefficients of \(b_*\) successively
+through order four. Each new coefficient requires only the earlier
+ones. For the resulting polynomial \(\bar b\) the first five
+coefficients of \(S(\bar b)\) vanish exactly. The code checks
+\(\bar b(R)\subset[1/2,7/10]\) and encloses
+\(e_i=S(\bar b)/s^5\) by the remaining terms. Near zero, analyticity
+and stationarity imply that replacing \(b_*\) by \(\bar b\) changes
+the value of \(F\) by \(O(s^{10})\). For positive reciprocal integers
+throughout \(R\) the explicit bound after (10) is \(s^{10}|e_i|^2\).
+This justifies both the coefficient computation and the uniform sign
+test. For \code{formal.py} the corresponding degree-three approximation
+already has log error \(O(s^8)\), enough through order seven.
+
+Let \(\bar G\) denote (9) with \(\bar b\) on both branches. For
+\(c(s)=\sum_{j=0}^5 a_j s^j+q s^6\) the code checks \(0.97<c(s)<1\).
+By (11), the terms through degree seven vanish exactly. For this reason
+we may start evaluating the quotient with the coefficient of degree eight.
+The check that the lower coefficient intervals contain zero is an
+additional consistency test. We add an error interval of radius
+\(\big(\sup|e_0|^2+\sup|e_1|^2\big)/H^2\) to a bound for
+\(\bar G/s^8\), obtaining the strict bounds
+\[
+\begin{array}{crr}
+ q & \text{Lower bound on }10^6G/s^8 & \text{Upper bound on }10^6G/s^8\\
+ \hline
+ 0.011 &-584&-293\\
+ 0.014 & 166&390
+\end{array}
+\]
+at all \(s=1/h,\ h\ge16\). Both trial deficits belong to (2) since
+\(hD<z<33/40\) and \((h+1)D>z>11/20\).
+The crossing direction in (2), and the strict increase of
+\(1-z/(h+c)\) in \(c\), prove (3) for the whole tail.
+
+\subsection{The first fifteen switches}
+For \(1\le h<16\), the two endpoints in (3) determine trial values
+\(d=1-z/(h+c)\). At the lower endpoint use a rational upper enclosure
+of \(d\), and at the upper endpoint use a rational lower enclosure.
+The code checks containment of the test points in (2). The derivative
+in \(p\) in (1) has the sign of
+\[
+ (p-1)L_n(u)+p(1+d-2p)L_n'(u)/d,\qquad u=n(1-p)(p-d)/d .
+\]
+At rational arguments it is tested by integer polynomial evaluation.
+After 64 halvings write the root bracket as \([l,r]\). To enclose
+\(C_n=e^{A_n}B_n\), use \(A_n\in[nl,nr]\) and
+\[
+ \frac{n!d^n}{(nr)^n}L_n\left(\frac{n(1-r)(l-d)}{d}\right)
+ \ \le B_n\le\
+ \frac{n!d^n}{(nl)^n}L_n\left(\frac{n(1-l)(r-d)}{d}\right).
+\]
+For \(n=1\) use \(A_1=d,\ B_1=1\). The code verifies
+\(0<A_{h+1}-A_h<3\) and compares \(B_{h+1}\) with
+\(B_h\exp(-(A_{h+1}-A_h))\). For a positive argument \(v\),
+Taylor polynomials of degrees 47 and 48 give lower and upper bounds
+for \(\exp(-v)\) by the signs of the remainders. Each lower trial gives
+a strictly negative gap and each upper trial gives a strictly positive
+gap. The directed choices of \(d\) make the conclusions valid at
+the desired endpoints. This completes the proof of
+Theorem~\ref{thm:uniform}.\hfill\(\square\)
+
+\section{An exact comparison with short series}\label{sec:cost}
+
+A rational input is an exact fraction. For an algebraic input supply a
+dense descending list of integer coefficients and an open interval with
+rational endpoints in \([0,1]\). The polynomial must be nonzero at both endpoints and the interval must
+contain exactly one root, which is simple. The code checks the signs at the endpoints and assumes isolation.
+
+For context, Kawamura et al.\ \cite[Definition 3.4(c), Theorem 3.7(b)]{kmrz}
+give polynomial-time approximation of interval maxima for analytic
+functions supplied with suitable derivative bounds. We give an explicit
+decision algorithm here. We account separately for the accuracy needed
+to distinguish two optimized logarithmic scores.
+
+\subsection{Precision for the initial pair and the narrow interval}
+To obtain \(z\) to \(b\) bits, bisect on \([25/32,51/64]\).
+Here
+\[
+ V'(x)=(x-1)I_0(x)+(1/2-x)I'_0(x)<-1/5 .
+\]
+With a test enclosure of width at most \(2^{-b-4}\), a test containing
+zero implies distance less than \(2^{-b-1}\) to the root. In that
+case return the tested point \(x\) with this error bound.
+This avoids any equality decision about the Bessel constant.
+
+For detail, \code{bessel\_sign} in \code{locate.py} takes \(b\ge16\)
+and bounds the terms \(T_j=(x/2)^{2j}/(j!)^2\) by rounding the
+positive recurrence
+\(T_j=T_{j-1}x^2/(4j^2)\) down and up with scale
+\(W=2^{b+20+2\operatorname{bitlength}(b)}\).
+Each bound is within \(2/W\) since the multiplier is less than \(1/4\).
+The term \(j=0\) of \(V\) is exact. For \(j\ge1\) use the positive
+weights \(1/2+2j-x\). At the first upper term at most \(2/W\), or
+at \(j=b+12\), bound the entire remaining sum by twice its first upper
+term including the weight. The ratio of consecutive weighted terms
+is less than \(1/2\). At \(j=b+12\) the true term \(T_j\) is at most
+\(4^{-b-12}<1/W\) for \(b\ge16\).
+Thus the test width is at most \(100(b+13)^2/W<2^{-b-4}\).
+The code also checks the actual width.
+
+Use rational enclosures of \(d,z\) of width at most \(\epsilon=2^{-b}\)
+and put \(J=\lceil1/\delta\rceil\). Before \(k\) is known,
+\(b\ge2\lceil\log_2 J\rceil+4\) suffices to bound the lower endpoint
+for \(\delta\) by \(1/(2J)\) from below. The width obtained for
+\(w=z(1/\delta-1/2)-7/12\) is at most
+\((3.2J^2+2J)\epsilon<1/2\). Take its midpoint for (5). The resulting
+\(k\) satisfies \(J\le4k\).
+
+For (6) it suffices to take \(b\ge8\lceil\log_2 k\rceil+18\).
+The lower endpoint for \(\delta\) then exceeds \(0.14/k\) and the
+width for \(w\) is less than \(48k^2\epsilon\).
+Write \(a_i=\sum_j c_{ij}(2z-1)^j\).
+The termwise interval evaluation in \code{locate.py} uses
+\(2z-1\in[9/16,19/32]\), including the entire \(z\) enclosure.
+By the exact check in \code{formal.py},
+\[
+ \sum_{i=1}^5\ \sum_{j\ne0}2|j c_{ij}|
+ \max\{(9/16)^{j-1},(19/32)^{j-1}\}<3.
+\]
+Thus the width for \(u\) is less than
+\(51 k^8\epsilon\le51/2^{18}<1/5000\). Both stages use geometric
+precision increases, taking \(O(1+\log k)\) total precision including
+the restarted bisections.
+
+\subsection{A concavity bound}
+For \(n=k,k+1\), work temporarily with \(3/5\le d<1\) and
+\(n(1-d)\le2\). Write \(P_n(y)=P(1/n,y)\), where now
+\(y=n^2(1-p)(p-d)/d\le 1/d<2\), and \(r=P_n'/P_n\).
+For \(f_n(p)=\log C_n(d,p)\), direct differentiation gives
+\begin{align*}
+ f'_n(p)/n&=1-1/p+n(1+d-2p)r/d,\\
+ f''_n(p)&=n/p^2-2n^2r/d+n^4(1+d-2p)^2r_y/d^2 .
+\end{align*}
+The coefficient argument after (10) yields \(r_y\le0,\ r\le1\).
+Also \((1+y)P_n'\ge P_n\) coefficientwise, so \(r\ge1/(1+y)\).
+For \(n\ge3\), \(2np^2/d\ge2nd>1+y\). For \(n=2\) use
+\(y\le(1-d)^2/d\le4/15\) to get the same strict inequality.
+Hence \(f_n\) is strictly concave for \(n\ge2\).
+On \(d\le p\le1\) we have
+\begin{equation}
+ |f_n'(p)|\le4n,\qquad
+ \left|\partial_d\log C_n(d,p)\right|
+ =\left|n/d-n^2p(1-p)r/d^2\right|\le8n .
+ \tag{12}
+\end{equation}
+The latter bound holds along the maximizing branch by stationarity,
+and for the first branch directly.
+
+\paragraph{Summation precedents.}
+Yang's \code{Switch-Checks.py} \cite{yang} already uses the short
+positive recurrence for the mass by conditioning on failures.
+In his variables the ratio of successive terms is
+\((n+1-j)ca/((n-c)j^2)\), where \(c=n(1-p)\) and \(a=np(p-d)/d\).
+This is the multiplier for \(P_n\) below. Also
+\[
+ P_n(y)={}_1F_1(-n;1;-y/n),\qquad
+ P_n'(y)={}_1F_1(1-n;2;-y/n).
+\]
+General rigorous tail estimates and summation methods for these functions
+are given by Johansson \cite[Theorem 1, Sections 4.1--4.2]{johansson}.
+We track rounding, truncation and optimization errors together.
+
+\subsection{Computing the sign}
+Let \(r_0=\operatorname{bitlength}(k+1)\). Start with
+\(b=\max\{12,r_0\}\). In each round put
+\(L=b+r_0+12,\ \eta=2^{-L}\). Take the midpoint of the \(d\)
+enclosure of width at most \(\eta\), raised to \(3/5\) if necessary,
+as the rational \(d'\). Then
+\(3/5\le d'<1,\ |d-d'|\le\eta\). Since
+\((k+1)(1-d')\le1.19+(k+1)\eta<2\), (12) holds throughout the
+change. Each optimized log score changes by at most \(8n\eta\).
+
+At rational \(p\) enclose \(P_n,P_n'\) by lower approximations
+\(P^\circ,R^\circ\) to absolute error less than \(\eta\), with
+\(1\le P^\circ\le P_n<8,\ 0\le R^\circ\le P^\circ\).
+Here is the precise truncation used in \code{lag\_short}. Put
+\(W=2^{L+8+\operatorname{bitlength}(L)}\) and start with \(a_0'=W\).
+For \(j=1,\ldots,\min(n,L+4)\) use the integers
+\[
+ a_j'=\left\lfloor\frac{a_{j-1}'(n+1-j)y}{n j^2}\right\rfloor,
+ \qquad
+ b_j'=\left\lfloor\frac{a_{j-1}'(n+1-j)}{n j}\right\rfloor .
+\]
+Sum the \(a_j'\) including \(a_0'\), and the \(b_j'\) from \(j=1\),
+then divide by \(W\). Each value term loses at most \(2/W\) because
+the multiplier after the first step is at most \(1/2\). Each derivative
+term loses at most \(3/W\). One may stop at the first zero \(a_j'\),
+as the remaining tails then cost at most \(4/W\) each. Otherwise the
+terms beyond \(L+4\) of either series are bounded in sum by
+\(2^{-(L+4)}\), using \(j2^{j-1}/(j!)^2\) and its successive ratios.
+In fact \(j2^{j-1}/(j!)^2\le2^{-j}\) for \(j\ge4\), and the
+successive ratio is \(2/(j(j+1))\).
+Each rounded derivative term is at most the preceding rounded value
+term. The total loss in either series is bounded by
+\((3(L+4)+4)/W+2^{-L-4}<\eta\).
+
+In the derivative formula, replace \(r\) by \(R^\circ/P^\circ\).
+The ratio error is at most \(2\eta\), so the error in \(f_n'/n\)
+is less than \(7\eta\). If the resulting normalized derivative has
+absolute value at most \(8\eta\), stop. By concavity the loss in
+log score is then at most \(15n\eta\) because the interval length
+is less than one. Otherwise the sign is correct and we halve the
+root bracket accordingly. After \(L\) halvings the log loss at its
+midpoint is at most \(4n\eta\) by (12). For the first branch take
+\(p=d',P^\circ=1\).
+
+At the two selected parameters compute
+\[
+ T_n=n\{p+\log(d'/p)\}+\log P^\circ,\qquad
+ \wh\Delta=T_{k+1}-T_k-k\log(1+1/k).
+\]
+The factorials have canceled. Approximate each logarithm within
+\(\eta\). Indeed for \(x\in[3/5,8]\) set \(v=(x-1)/(x+1)\), so
+\(|v|<4/5\). Use the first \(2L+6\) terms of
+\(2v\sum_{i\ge0}v^{2i}/(2i+1)\).
+The tail is less than \(6(16/25)^{2L+6}<\eta/2\).
+Horner evaluation of the inner sum at scale \(2^{L+6}\), with separate
+downward rounding of each summand \(1/(2i+1)\) and each product,
+costs less than \(10/2^{L+6}\) in the final logarithm, by a geometric sum.
+
+The change from \(P_n\) to \(P^\circ\) in \(\log P_n\) costs less
+than \(\eta\). Summing all errors yields
+\[
+ |\wh\Delta-\Delta_k(d)|\le (49k+28)\eta<64(k+1)\eta<2^{-b}.
+\]
+Indeed one branch contributes at most \((8n+15n+n+1+1)\eta\)
+for the input, the optimization, the logarithm multiplied by \(n\),
+the series truncation with rounding, and the final logarithm. The
+factorial difference contributes at most \(k\eta\).
+If \(|\wh\Delta|>2^{-b}\), return its sign. Otherwise double \(b\)
+and repeat. An algebraic \(d\) cannot be a transition by the
+classification, so this procedure terminates. For arbitrary real inputs
+(5) and (6) remain valid. An oracle returning rational approximations
+alone need not decide exact equality at a transition.
+
+\subsection{Bit complexity and output}
+For an algebraic input set \(m\) equal to the length of the supplied
+dense coefficient list minus one, including any leading zeros.
+Let \(H_0\) be the maximum bit length of a coefficient and \(E_0\) the
+total bit length of the rational endpoints. For a comparison let
+\[
+ S=\max\left\{1,\left\lceil
+ \log_2\frac1{|\log C_{k+1}(d)-\log C_k(d)|}
+ \right\rceil\right\}.
+\]
+Otherwise set \(S=1\). This measures the actual gap between adjacent
+optimized logarithmic scores. The algorithm does not require \(S\)
+as an input. Use the parameters
+\[
+ M_A=2+m+H_0+E_0+S,\qquad
+ M_Q=2+\operatorname{bitlength}(a)+\operatorname{bitlength}(b')+S
+\]
+for an algebraic input and a reduced rational \(a/b'\), respectively.
+Write \(M\) for the applicable parameter.
+
+To bound \(r_0\), expand the integer polynomial as
+\(f(1-\delta)=\sum_j c_j\delta^j\). If \(j\) is the first nonzero
+coefficient index, the root condition gives
+\[
+ 1\le|c_j|\le\delta\sum_{i>j}|c_i|\le\delta(m+1)2^{H_0+m}.
+\]
+This includes any multiplicity at \(1\). For a rational input use
+\(\delta\ge1/b'\). Thus \(k\delta<0.79\) implies \(r_0=O(M)\).
+
+The comparison rounds use \(b_i=2^i\max\{12,r_0\}\). Every round
+with \(b_i\ge S+1\) is decisive since \(|\Delta_k|\ge2^{-S}\) and
+the approximation error is strictly below \(2^{-b_i}\). Consequently
+\[
+ b_{\rm last}<2\max\{12,r_0,S+1\},\qquad
+ L_i=b_i+r_0+12\le3b_i,\qquad
+ \sum_i L_i\le6b_{\rm last}=O(M).
+\]
+This counts the input and parameter bisections restarted in every
+round. The initial pair and offset tests separately use a total
+precision \(O(1+\log k)\).
+
+With schoolbook integer arithmetic the bit costs are
+\(O(M_Q^4)\) for rational input and \(O(M_A^6)\) for algebraic input.
+Indeed every bisection endpoint is a dyadic combination of the starting
+endpoints, so after \(L\) steps its denominator divides \(2^L\) times
+the product of the starting denominators. The two nested bisections
+therefore keep \(O(M)\)-bit fractions. The fixed Laurent table,
+the fixed powers in (6), and each of the finitely many operations
+per parameter test also use \(O(M)\)-bit fractions outside the
+polynomial sign evaluations.
+
+There are \(O(M)\) calls to Bessel and short-series evaluations,
+each using \(O(M)\) multiplications and divisions of \(O(M)\)-bit
+integers. The \(O(M)\) outer fraction operations fit even with a cubic
+bit allowance per reduction. For algebraic input there are also
+\(O(M)\) polynomial signs by integer Horner evaluation. Each takes
+\(O(m)\) integer products and sums with at most
+\(O(H_0+mM+\log(m+1))=O(M^2)\) bits after clearing denominator powers.
+These counts give the two stated bounds.
+
+The output is a winning integer and an implicit description of the
+optimizer and score via (1) and the unique stationary point. The
+algorithm need not expand a degree-\(n\) polynomial or a distribution.
+The bounds above include \(S\). Theorem~\ref{thm:input} in
+Appendix~\ref{sec:separation} also gives a single-exponential
+worst-case bound in the input length. These estimates imply no
+polynomial bound in input length alone.
+
+\section{Reproduction}
+The five programs use only the standard library of Python 3.9 or
+later. The first three certify the mathematical bounds, and the last
+two implement and test the selection algorithm.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Purpose\\
+\midrule
+\code{python -B uniform.py} & Finite and infinite ranges of (3)\\
+\code{python -B formal.py} & Exact Laurent recurrence and sensitivity\\
+\code{python -B verify\_shape.py} & Appendix~\ref{sec:shape-extra} and the sharper thresholds\\
+\code{python -B locate.py} & Rational and algebraic examples\\
+\code{python -B crosscheck.py} & Screening and score comparisons\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an extra test, \code{crosscheck.py} restricts the same Taylor
+enclosure from Section~\ref{sec:cert} to \(0<s\le1/4096\).
+It obtains \(0.0129<q_h<0.0130259\) for \(h\ge4096\).
+A separate rational Bessel sum and the Laurent forms construct two
+dyadic inputs at \(k=10^{20}\) with \(u\) within \(10^{-8}\) of
+\(0.0125\) and \(0.01302595\), respectively. Both fall strictly inside
+the refined thresholds, so both require an actual score comparison.
+The two returned indices are checked against the bounds above.
+These regression tests are separate from both proofs.
+
+\appendix
+\input{shape-appendix}
+\input{separation-appendix}
+
+\begin{thebibliography}{9}
+\bibitem{classification}
+\href{https://github.com/zheng-2526/poisson-binomial-extrema/tree/2184eb739734f6c3c6a1eddb8c8fad4ee249c74e/fixed-deficit}{\emph{Poisson-binomial density ratios at a fixed relative variance deficit}}.
+Revision \code{2184eb739734}, Theorem 1.1, Lemma 5.1 and Sections 8.1--8.3.
+
+\bibitem{yang}
+Yang-Guang Yang,
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md}{\emph{The sharp square-root constant for Poisson-binomial density ratios}}.
+PC-IP-01-017, revision \code{82544c6c3fad}.
+See the
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md#L458-L478}{late cells},
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md#L524-L540}{transverse crossings},
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md#L546-L577}{analytic expansion},
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md#L616-L624}{coefficient sign} and
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/article.md#L1085-L1100}{first transition}.
+See also
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/proof.md#L295-L376}{Section 80, Theorem 63 of the supporting arguments}
+and
+\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/Switch-Checks.py#L31-L79}{\code{Switch-Checks.py}, lines 31--79}.
+
+\bibitem{dsw}
+L.~D\"umbgen, R.~J.~Samworth and J.~A.~Wellner,
+\href{https://arxiv.org/pdf/1905.03009#page=6}{\emph{Bounding distributional errors via density ratios}}.
+arXiv:1905.03009, Section 3.1.
+
+\bibitem{schubr}
+S.~Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0352/v/3/files/global_maximizers_of_standardized_bernoulli_point_probabilities_ed3.pdf#page=15}{\emph{Maximizers and strict concavity of optimal standardized Bernoulli point probabilities}}.
+LO-2026-0352, edition 3, Sections 11--12.
+
+\bibitem{johansson}
+F.~Johansson,
+\href{https://arxiv.org/pdf/1606.06977#page=7}{\emph{Computing hypergeometric functions rigorously}}.
+arXiv:1606.06977v2, Theorem 1 and Sections 4.1--4.2.
+
+\bibitem{kmrz}
+A.~Kawamura, N.~Th.~M\"uller, C.~R\"osnick and M.~Ziegler,
+\href{https://arxiv.org/pdf/1211.4974#page=28}{\emph{Parameterized uniform complexity in numerics:
+from smooth to analytic, from NP-hard to polytime}}.
+arXiv:1211.4974v1, Definition 3.4(c) and Theorem 3.7(b).
+
+\bibitem{wald78}
+M.~Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=7}{\emph{Transcendence measures for exponentials and logarithms}}.
+J.~Austral.\ Math.\ Soc.\ Ser.~A \textbf{25} (1978), 445--465.
+See the
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf#page=4}{height on p.~448}
+and Theorem A on p.~451.
+
+\bibitem{wald80}
+M.~Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/AA/ActaArith37_1980.pdf#page=2}{\emph{A lower bound for linear forms in logarithms}}.
+Acta Arith.\ \textbf{37} (1980), 257--283.
+See pp.~257--260,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/AA/ActaArith37_1980.pdf#page=14}{the constant on p.~282}
+and the \href{https://webusers.imj-prg.fr/~michel.waldschmidt/texts.html}{author's erratum}
+to p.~258, line 4.
+\end{thebibliography}
+\end{document}

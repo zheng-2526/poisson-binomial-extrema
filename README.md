@@ -15,3 +15,11 @@ The paper determines all maximizing laws and indices for prescribed positive mea
 [Paper](fixed-deficit/transitions.pdf) · [Source and exact verification](fixed-deficit/README.md)
 
 With $d=1-\operatorname{Var}(X)/\mathbb E X$ fixed and the mean free, the paper determines the sharp Poisson density ratio for every $0<d<1$. In the extended class allowing an independent Poisson term, the optimizing count advances through all positive integers in order. Exactly two laws tie at each transition. Bernoulli sums alone attain the bound exactly for $0<d\le d_1$, and their only attaining law is $\operatorname{Bern}(d)$. The other optimizer at $d_1$ has a positive Poisson component. The paper connects Yang’s classification through $d=0.71$ with the known transitions near one. The accompanying Python checks are part of the proof.
+
+## Direct selection of the winning branch
+
+[Paper](two-branches/two.pdf) · [Algorithm and proof certificates](two-branches/README.md)
+
+At fixed relative variance deficit, one approximate lattice coordinate selects at most two consecutive candidates without a search over the indices. For each pair $k,k+1$, the algorithm compares their scores only within a deficit interval of length less than $0.00115/k^8$. A uniform expansion of every transition places the unique minimum of its scaled sixth-order remainder at index three.
+
+The standard-library Python implementation returns the winning index for rational and real algebraic inputs. Section 6 bounds the bit cost in terms of the input and the gap between adjacent optimized logarithmic scores. Appendix B applies Waldschmidt's Theorem A to give a single-exponential worst-case upper bound in the input length.

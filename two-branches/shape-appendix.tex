@@ -1,0 +1,207 @@
+\section{Shape of the sixth-order remainder}\label{sec:shape-extra}
+
+\begin{theorem}[Shape and sharper bounds]\label{thm:shape}
+The remainder in (3) satisfies
+\[
+ \begin{gathered}
+ q_1>q_2>q_3,\qquad q_3<q_4<\cdots\uparrow q_\infty,\\
+ 0.0130258648211805237844<q_\infty<0.0130258648211805237845.
+ \end{gathered}
+\]
+The minimum is attained only at \(h=3\). For \(h\ge2\) the unattained
+supremum is \(q_\infty\), and \(0.011974<q_h<0.013026\).
+\end{theorem}
+\begin{proof}
+Write \(c=\sum_{j=0}^5 a_js^j+qs^6\) and
+\(\Gamma(s,q)=G(s,c)\) in the notation of (7)--(11).
+The certificate \code{verify\_shape.py} uses integer and rational bounds.
+It uses the analytic gap, the stationary loss bound after (10) and
+the crossing windows (2). It does not call the selection or score
+comparison programs.
+
+\paragraph{A polynomial stationary parameter.}
+For each branch put \(E=(2b-1)pP_y-btdP=PS\). Compute a polynomial
+\(\bar b\) through degree six, starting at \(1/2\). At step \(j\) take
+the negative of the coefficient of \(s^j\) in \(E\) at the current
+polynomial and divide by \(2P_y(0,z^2/4)\), the derivative in \(b\)
+at the base point. The parameter \(q\) first enters \(x_i\) at degree
+seven, so both polynomials are independent of \(q\).
+Then \(E_i=O(s^7)\) and replacing both stationary parameters by these
+polynomials changes the gap by \(O(s^{14})\) near zero. Denote the
+result by \(\bar\Gamma\) and set \(W=\bar\Gamma/s^8\). By (11) this
+quotient is analytic at zero and
+\[
+ W(0,q)=\tfrac14(q-q_\infty),\qquad
+ q_\infty=-4[s^8]\bar\Gamma(s,0).
+\]
+Here the coefficient of \(q\) is \(1/4\) by the leading term of \(G\)
+before (11). The degree-eight calculation encloses the number
+\(q_\infty\) as stated. We identify it as the limit below.
+
+\paragraph{Complex disk bounds.}
+For \(q\in\{0\}\cup[0.0126,0.0131]\), on \(|s|\le1/4\)
+the sums of the absolute coefficients weighted by \(4^{-j}\)
+give \(|c-1|<0.03\) and \(|\bar b-1/2|<1/5\).
+These tests include the intermediate polynomials.
+Thus \(|t_i|\le1/3,\ |x_i|<1.07,\ |D|<1.07/4\), using
+\((1+s)/(1+cs)=1+(1-c)s/(1+cs)\).
+Since \(b(1-b)=1/4-(b-1/2)^2\), we obtain \(|y|<1/2\).
+Indeed \(|y|\le 1.07^2(1/4+1/25)/(1-1.07/4)\).
+The product in (7) is bounded by \(j!\) for \(j\ge1\), so
+\[
+ |P-1|\le e^{1/2}-1<2/3,\quad |P_y|<5/3,\quad
+ |\log P|<2,\quad |F|<4,\quad |\bar\Gamma|<9,\quad |E_i|<2 .
+\]
+For clarity, \(|P-1|<2/3\) permits the logarithm series about one,
+and \(|1-\ell(-s)|\le1/3\).
+The estimates for \(F,E_i\) follow from \(|bD|<1/5,\ |p|<6/5\) and
+\[
+ 1.07\{1/(1-1.07/4)+7/40\}+2<4,\qquad
+ \{(2/5)(6/5)+(7/10)(1+1.07/4)/3\}(5/3)<2.
+\]
+These bounds use only polynomial parameters on the complex disk.
+Analytic continuation of the true optimizer to the disk is unnecessary.
+
+Keep the terms through \(j=45\) in \(P,P_y\). Either omitted series
+is bounded by \(2/45!\) there. Cauchy's estimate allows an error
+\(2\cdot4^l/45!\) in each coefficient of degree \(l\).
+Compute ordinary power series through \(N=30\), taking the logarithm
+relative to its constant by integrating \(P'/P\) in \(s\).
+For a disk bound \(M\), after removal of \(m\) vanishing coefficients,
+the error in evaluating the quotient by \(s^m\) on \([0,1/16]\)
+is at most
+\[
+ M4^m\frac{(1/4)^{N+1-m}}{1-1/4}.
+\]
+Apply this to \((\bar\Gamma,8,9)\) and \((E_i,7,2)\), with the last
+two entries denoting \(m,M\).
+
+\paragraph{Comparing successive integers.}
+On the real segment the certificate checks \(0.97<c<1\)
+and \(1/2\le\bar b_i\le7/10\), using positivity of
+\((\bar b_i-1/2)/s\) for the lower bound. At reciprocal integers \(P\ge1\),
+so the loss bound following (10) gives
+\[
+ |\Gamma/s^8-W|\le B s^6,\qquad
+ B=\sum_{i=0}^1\sup|E_i/s^7|^2.
+\]
+At \(q=0.0126,0.0131\) the respective enclosures of
+\(10^6\Gamma/s^8\) are \([-116,-5]\) and \([9,109]\).
+Both trials are in (2), hence \(0.0126<q_h<0.0131\) for \(h\ge16\).
+The expansion at zero is uniform on this bounded \(q\)-interval.
+Since \(\Gamma(1/h,q_h)=0\), it gives
+\(0=(q_h-q_\infty)/4+O(1/h)\), proving convergence.
+
+Split this \(q\)-interval into the eight closed parts
+\[
+ I_j=[(1008+5j)/80000,(1013+5j)/80000],\qquad j=0,\ldots,7 .
+\]
+In each part bound \(B\) on the entire real segment and differentiate
+the series for \(W\) at fixed \(q\). The derivative tail is at most
+\[
+ 9\cdot4^9\sum_{l=N-7}^\infty l(1/4)^{l-1}<0.000004173.
+\]
+Including this error, the eight checks give
+\(W_s>0.00029\) and \(544B/16^6<9.2\cdot10^{-8}\).
+
+Fix \(q=q_h,\ s=1/h,\ v=1/(h+1)\) with \(h\ge16\).
+Since \(s-v=s^2/(1+s)\),
+\[
+ \frac{\Gamma(v,q_h)}{v^8}
+ \le B(s^6+v^6)-0.00029(s-v)
+ \le (s-v)(544 B/16^6-0.00029)<0 .
+\]
+Indeed \((s^6+v^6)/(s-v)\le2(17/16)16^{-4}=544/16^6\).
+At \(v\) the trial with \(q=q_h\) is again in (2), since
+\(0.97<c(v,q_h)<1\). The crossing direction for index \(h+1\)
+now gives \(q_h<q_{h+1}\).
+The derivative is used only for \(W\). The errors of the actual
+stationary values are used only at the two integer indices.
+
+\paragraph{Finite checks.}
+For \(1\le h\le16\) the script tests two rational offsets
+\(m/10^9,(m+1)/10^9\) per row. As in Section~\ref{sec:cert},
+round the lower trial deficit up and the upper trial deficit down,
+now on the grid of step \(2^{-132}\). For Poisson parameter
+\(a=np(p-d)/d\), put \(H_j=[u^j](1-p+pu)^l e^{au}\). Use
+\[
+ (j+1)(1-p)H_{j+1}
+ =\big((l-j)p+a(1-p)\big)H_j+apH_{j-1}
+\]
+starting at \(H_{-1}=0,\ H_0=(1-p)^l\).
+For \(l=n-1\), the sign of \(H_{n-2}-H_n\) bisects the stationary
+parameter on the same grid by the deleted-trial identity
+\cite[Lemma 5.1]{classification}. To see the integer calculation,
+write \(p=P_*/2^{132},\ Q_*=2^{132}-P_*,\ a=A_*/B_*\).
+At each interior test set
+\(U_j=j!(B_*Q_*)^jH_j/H_0\). The recurrence becomes
+\[
+ U_{j+1}=\big((n-1-j)P_*B_*+A_*Q_*\big)U_j
+       +jA_*P_*Q_*B_*U_{j-1}.
+\]
+Thus the required sign is that of
+\(n(n-1)(B_*Q_*)^2 U_{n-2}-U_n\).
+For \(l=n\), evaluate the unscaled recurrence over the parameter
+bracket to obtain \(H_n/p^n=P(1/n,y)\).
+Subtract the adjacent logarithms of (1) by forming
+\(T_{h+1}-T_h-h\log(1+1/h)\), where
+\(T_n=n(p+\log(d/p))+\log(H_n/p^n)\) for \(n\ge2\) and \(T_1=d\).
+After inversion when needed, \(|1-x|\le0.51\) for every logarithm.
+The first 142 terms of \(-\sum_{j\ge1}(1-x)^j/j\) have error
+at most \(0.51^{143}/0.49\).
+The disjoint enclosures decrease to the third row and then increase.
+The sixteenth row overlaps the range proved above.
+The first rows give \(q_2<0.012102<q_\infty\) and
+\(0.011974058<q_3<0.011974059\), proving the claim.
+\end{proof}
+
+\subsection*{Details of the exact checks}
+Run \code{python -B verify\_shape.py}. The script has no file inputs.
+It verifies the Laurent forms by exact cancellation through order seven.
+For this check alone let the formal variable \(w\) stand for \(2z-1\),
+independently of the coordinate in (5). The normalized coefficient of \(t^m u^r\)
+from Section~4.3 has degree at most \(2m+r\) in \(w\), by the moment
+recurrence there. The script computes this coefficient using the
+polynomial in \(i\) given by
+\(\binom ir [T^m]\prod_{\nu=0}^{i-1}(1-\nu T)\).
+Its degree is at most \(2m+r\), since the forward difference of
+the product coefficient of order \(m\) is \(-i\) times the coefficient
+of order \(m-1\). Interpolate at the integers \(0,\ldots,2m+r\).
+The normalized ordinary moments are
+\(\theta^l H/H\), with \(H=P(0,Y)\), \(\theta=Y\partial_Y\),
+\(\theta^2 H=YH\), and \(\theta H/H=w/4\) at \(Y=z^2/4\).
+
+Each candidate \(a_i\) has powers between
+\(-(2i+1)\) and \(2i+1\).
+Inductively, positive-order coefficients \(j\) of \(x_i/z,D,p,u,b\)
+have powers bounded in absolute value by \(2j-1\).
+Indeed the normalized \(P\) and \(P_u/w\) then have bounds \(2j\),
+with nonzero constant terms \(1\) and \(1/4\).
+In (10) the new \(b_j\) uses the extra factors \(t\) and
+\((z^2/4)/w\), giving the required bound from earlier orders.
+Thus the coefficients of the gap through order seven have powers
+between \(-15\) and \(15\). Testing \(w=1,\ldots,31\) with the
+formal moment relation \(M_1=w/4\) proves the identities after
+multiplication by \(w^{15}\). These are substitutions into polynomial
+identities. The substituted values of \(z\) need not solve the Bessel
+root equation.
+The numerical bounds use midpoint-radius intervals on a binary
+grid of step \(2^{-832}\). A decimal estimate only proposes endpoints
+for \(z\), checked independently by integer sums through \(j=109\)
+with twice the first omitted term bounding the tail as in Section~2.
+
+For the real coefficient calculations let the scale be \(T=2^{832}\).
+A ball with integer center \(m\) and radius \(e\) represents
+\([m-e,m+e]/T\). For multiplication, take
+\(m=\lfloor m_xm_y/T\rfloor\) and round up the radius
+\[
+ (|m_x|e_y+|m_y|e_x+e_xe_y+|m_xm_y-mT|)/T .
+\]
+For division, require \(|m_y|>e_y\), set
+\(m=\lfloor m_xT/m_y\rfloor\), and round up
+\[
+ (Te_x+|m|e_y+|m_xT-mm_y|)/(|m_y|-e_y).
+\]
+These formulas follow by the triangle inequality. The real balls
+enclose Taylor coefficients. The bounds on complex disks supply
+the omitted tails.
