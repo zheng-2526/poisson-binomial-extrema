@@ -1,0 +1,1941 @@
+% Searchable scalable math delimiters for pdfTeX.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=160mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{192F47}
+\definecolor{teal}{HTML}{00645D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={Sharp sampling radii and certified localization for Poisson-binomial density ratios}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Poisson-binomial density ratios}
+\fancyhead[R]{\small\color{ink}Transition slopes and localization}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.8ex minus 0.4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.7ex minus 0.3ex}{0.85ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\rnd}{\operatorname{round}}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\labelpart}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\strip}{I_k(10^{-3})}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dprime}{\Delta'_k}
+\newcommand{\dsecond}{\Delta''_k}
+\newcommand{\dthird}{\Delta'''_k}
+\newcommand{\teal}[1]{\textcolor{teal}{#1}}
+\newcommand{\repo}[2]{\href{https://github.com/zheng-2526/poisson-binomial-extrema/blob/afbc65e5a18e4a4744830291d9c850a18a6172cf/#1/README.md}{#2}}
+\newcommand{\yang}[2]{\href{https://github.com/yangyangguang1991-tech/inequality-problems-01/blob/82544c6c3fadd07cd72bc0cb1d8b8af39faac7d8/entries/PC-IP-01-017/#1}{#2}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 0.4pt}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Sharp sampling radii and certified localization\\[4pt]
+for Poisson-binomial density ratios\par}
+\end{center}
+
+\begin{abstract}
+As the relative variance deficit varies, maximizers of the Poisson
+density ratio switch at transitions \(d_k\). We study the slopes
+of adjacent log gaps and their first two normalized residuals.
+For independent derivative or secant samples within \(\Lambda/k^5\)
+of \(d_k\), the sharp coefficient preserving all three orders is
+\(0.0009987843310216587\ldots\). A tie requires the right endpoint
+derivative at six and the left endpoint derivative at seven.
+With secants alone, all comparisons remain strict at this radius.
+For eventual order the sharp coefficient is
+\(0.034267150258064399\ldots\). At that radius even secants can
+reverse infinitely many comparisons. Uniform curvature estimates
+let us reduce a transition bracket of radius \(e\) to one of radius
+\(e^2/k^2\) with one evaluation of the gap and its derivative.
+For a binary index \(k\), enclosing \(d_k\) to width \(2^{-b}\) costs
+\(\soft(b+\log(2k))\) bit operations with fast integer arithmetic.
+We also give gap-dependent bounds for selecting the winning index.
+\end{abstract}
+
+\section{The problem and the earlier classification}\label{sec:problem}
+When two maximizers exchange places, the slope of their log ratio
+measures the gain from switching per unit change of the constraint.
+Here these slopes decrease. Removing their common limit and rescaling
+reveals a minimum at six. A second rescaling reveals a sign change
+between three and four. How far may one move each sample from the
+true transition while preserving all these comparisons?
+
+Let \(X\) be a sum of independent Bernoulli variables of probabilities
+\(p_i\in[0,1]\), possibly countably many, and an independent Poisson
+variable of mean \(\mu\ge0\). Write
+\[
+ \lambda=\mu+\sum_i p_i\in(0,\infty),\qquad
+ d=1-\frac{\Var X}{\lambda}=\frac{\sum_i p_i^2}{\lambda}\in(0,1).
+\]
+For fixed \(d\), let \(C(d)\) be the maximum of
+\(\Pr(X=j)/(e^{-\lambda}\lambda^j/j!)\) over these laws and integers
+\(j\ge0\). The mean is free. With
+\begin{equation}\label{eq:P}
+ P(t,y)=\sum_{i\ge0}\frac{y^i}{(i!)^2}
+              \prod_{\nu=1}^{i-1}(1-\nu t),
+ \qquad y=\frac{n^2(1-p)(p-d)}d,
+\end{equation}
+use the branches
+\begin{equation}\label{eq:branch}
+ C_1(d)=e^d,\qquad
+ C_n(d)=\max_{d<p<1}
+ e^{np}n!\left(\frac{d}{np}\right)^nP(1/n,y)
+ \quad(n\ge2).
+\end{equation}
+Empty products equal one. With the usual Laguerre convention,
+\(P(1/n,y)=L_n(-y/n)\). The positive-coefficient polynomial in
+\cite{F,T} uses the opposite argument convention.
+
+\subsection{Inputs from the classification}\label{sec:inputs}
+We use \cite[Theorem 1.1, Lemma 5.1 and Section 8]{F}. For \(n\ge2\)
+the maximum in \eqref{eq:branch} is at the unique interior stationary
+point \(p_n(d)\), which is nondegenerate. Put \(p_1=d\). Branch \(n\)
+represents the count \(j=n\) and law
+\begin{equation}\label{eq:law}
+ \Bin(n,p_n)+\Poi\big(np_n(p_n-d)/d\big).
+\end{equation}
+The two terms are independent. For \(0=d_0<d_1<d_2<\cdots\uparrow1\)
+the sole winner on \((d_{n-1},d_n)\) is \(n\), and exactly \(n,n+1\)
+win at \(d_n\). Each \(d_k\) is transcendental.
+Write \(\Delta_k(d)=\log C_{k+1}(d)-\log C_k(d)\).
+This analytic gap has a unique zero \(d_k\) in the corresponding
+interval below and crosses from negative to positive there.
+\begin{equation}\label{eq:windows}
+ (\tfrac35,\tfrac58)\quad(k=1),\qquad
+ (\tfrac58,1-\tfrac{11}{60})\quad(k=2),\qquad
+ \left(1-\frac{33}{40k},1-\frac{11}{20(k+1)}\right)\quad(k\ge3).
+\end{equation}
+For Bernoulli sums alone the supremum is \(C(d)\), attained exactly
+for \(d\le d_1\) and then only by \(\Bern(d)\) at count one.
+
+\subsection{Earlier work and scope}
+The fixed-deficit question appears in \cite[Proposition 8.1]{Anon}.
+D\"umbgen and Wellner \cite{DW} study the density ratio of a given
+Bernoulli sum and analyze variation along rays of probabilities.
+Here both optimizing laws vary with \(d\). Z.~He
+\cite[Theorem 4.1]{He} determined the limit of
+\(\sqrt{1-d}\,C(d)\) as \(d\uparrow1\) for both classes.
+Schubr \cite{Sch} studies standardized point probabilities using
+reciprocal trial counts and certified curvature bounds.
+As explained in \cite[Section 7]{F}, his return series specializes
+to \eqref{eq:P}. Our optimization includes the Poisson denominator
+and the deficit constraint.
+
+Yang \cite{Yang} derived an analytic comparison of late adjacent
+branches, a recursion for their switches, and numerical checks of
+individual switches. The first two slope terms and the curvature
+limit follow by differentiating his expansion. Further coefficients
+can be extracted from the analytic gap of \cite{T}. We state the
+inputs from \cite{T} in Sections~\ref{sec:analytic} and~\ref{sec:selection}.
+The computations here certify the early comparisons and the uniform
+remainder bounds connecting them to the tail.
+
+\section{Sharp radii and derivative orders}\label{sec:main}
+Write \(I_0(x)=\sum_{i\ge0}(x/2)^{2i}/(i!)^2\) and let \(z\) be the
+positive root of
+\begin{equation}\label{eq:z}
+ V_0(x)=(1/2-x)I_0(x)+xI'_0(x)=0,\qquad L=\frac1{4z}.
+\end{equation}
+In particular \(0.78997842134356795815<z<0.78997842134356795816\).
+For a finite real \(\Lambda\ge0\), sample independently at each
+positive integer \(k\) in
+\[
+ I_k(\Lambda)=[d_k-\Lambda/k^5,d_k+\Lambda/k^5]\cap(0,1).
+\]
+Choose \(u_k\) to be \(\dprime\) at any point of this interval or
+the slope of a secant of \(\Delta_k\) between any two distinct
+points of it. At radius zero use the center derivative. Put
+\begin{equation}\label{eq:residual}
+ v_k=k(u_k-L),\qquad
+ w_k=k^2\big(u_k-L-1/(6k)\big).
+\end{equation}
+The constants \(g_j\) in the statements below are defined by
+\begin{equation}\label{eq:center}
+ \dprime(d_k)=L+\frac{s}{6}+g_2s^2+g_3s^3+g_4s^4+g_5s^5+O(s^6),
+ \qquad s=1/k.
+\end{equation}
+We prove this expansion in Section~\ref{sec:coeff}, with \(g_2<0<g_3\) and \(g_4<0\).
+
+\begin{theorem}[All indices]\label{thm:all}
+The following three assertions hold simultaneously for every independent
+choice precisely when \(0\le\Lambda<\Lambda_*\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(u_k\) decreases strictly to \(L\).
+\item \(v_1>\cdots>v_6<v_7<v_8<\cdots\), with limit \(1/6\).
+\item \(w_k\) decreases strictly to \(g_2\), with \(w_3>0>w_4\).
+\end{enumerate}
+The number \(\Lambda_*\) is the unique zero in \((0,10^{-3})\) of
+\begin{equation}\label{eq:F}
+ F(\Lambda)=7\Delta'_7(d_7-\Lambda/7^5)
+             -6\Delta'_6(d_6+\Lambda/6^5)-L,
+\end{equation}
+and satisfies
+\[
+ 9987843310216587238823<10^{25}\Lambda_*<9987843310216587238824 .
+\]
+At equality in the radius bound, only \(v_6<v_7\) can fail.
+Equality \(v_6=v_7\) occurs exactly when the sixth and seventh
+samples are the right and left endpoint derivatives, respectively.
+For positive radii, restricting all samples to nondegenerate secants,
+or to points strictly inside the intervals, allows \(\Lambda=\Lambda_*\).
+\end{theorem}
+
+\begin{theorem}[Eventual order]\label{thm:tail}
+Require the three limits and only eventual strict decrease, increase
+and decrease of \(u_k,v_k,w_k\), respectively. The condition for
+every choice is then \(0\le\Lambda<\Lambda_\infty=zg_3\), with
+\[
+ 0.034267150258064399743133357186
+ <\Lambda_\infty<
+ 0.034267150258064399743133357187 .
+\]
+At equality, even nondegenerate secants can reverse infinitely many
+comparisons. Replacing \(\Lambda/k^5\) by any sequence of nonnegative
+radii \(o(k^{-5})\) preserves the eventual orders. If the radii divided
+by \(k^{-5}\) tend to infinity, some choice violates eventual order.
+\end{theorem}
+
+At \(\Lambda=10^{-3}\) the ordering of \(v_6,v_7\) can be
+reversed while all other prescribed comparisons remain stable.
+At \(\Lambda=1/1024\) every comparison holds.
+
+\begin{theorem}[Curvature and third derivatives]\label{thm:der}
+Choose any \(x_k,y_k\in\strip\) independently. Then
+\[
+ 2>h_1>h_2>\cdots\ \longrightarrow\ 2L,
+ \qquad h_k=\frac{\dsecond(x_k)}k .
+\]
+In particular each gap is strictly convex on its stated interval. For
+\(D_k=\dthird(y_k)/k^2\) we have
+\[
+ D_1<0<D_2<D_3<D_4<D_5>D_6>D_7>\cdots,\qquad
+ \lim_{k\to\infty}D_k=\frac1z-\frac1{2z^2}+\frac1{8z^3}.
+\]
+\end{theorem}
+
+The next comparison controls errors when the gap and its derivative
+are used to locate a transition. Its two arguments may differ, as
+they do in a Taylor remainder. Define \(q=2z-1\) and
+\begin{align}
+ a&=z+\frac5{12}-\frac1{24z},\qquad
+ 1.153<a<1.154,\quad -0.099<\beta<-0.098,\label{eq:a}\\
+ \beta&=\frac{-27+18q+126q^2-72q^3-547q^4-254q^5+496q^6+324q^7}
+                    {4608zq^4}.
+ \label{eq:beta}
+\end{align}
+
+\begin{theorem}[The error coefficient]\label{thm:R}
+For arbitrary independent \(x_k,y_k\in\strip\), set
+\(R_k=\dsecond(y_k)/(2\dprime(x_k))\).
+Then \(R_k/k\) decreases strictly to \(1\) and \(R_k-k\)
+increases strictly to \(a\). Uniformly,
+\begin{align}
+ 0.31&<\dprime(x_k)<0.6,\qquad
+  1<R_k/k<5/3,\qquad 0<a-(R_k-k)<0.6/k, \label{eq:bound1}\\
+ -0.43&<k^2(R_k-k-a-\beta/k)<-0.17 .\label{eq:bound2}
+\end{align}
+\end{theorem}
+
+For example, \(h_1\) is between \(1.748\) and \(1.756\), whereas
+\(h_{16}\) is between \(0.7005\) and \(0.7006\).
+Theorems~\ref{thm:der} and~\ref{thm:R} concern one specific band.
+Their radii are sufficient for our purposes. The sharp radii in
+Theorems~\ref{thm:all} and~\ref{thm:tail} concern the simultaneous
+order of \(u_k,v_k,w_k\).
+
+\labelpart{Plan of proof}
+We first compute the local expansions and settle the tail threshold.
+We then certify the finite comparisons and a uniform expansion valid
+from \(k=16\), which gives the other three theorems. The remaining
+sections construct rational brackets for \(d_k\) and use them to select
+the winner. Two appendices supply the accuracy and cost proofs for
+the evaluators. The final appendix records a rounding effect specific
+to the accompanying implementation.
+
+\clearpage
+\section{Analytic coordinates and exact coefficients}\label{sec:analytic}
+
+\subsection{A stationary equation regular at reciprocal count zero}
+At count \(n\ge2\) let
+\[
+ \begin{gathered}
+ t=1/n,\qquad x=n(1-d),\qquad d=1-tx,\qquad
+ b=\frac{1-p}{1-d}=\frac{1+t\alpha}{2},\\
+ p=1-btx,\qquad y=\frac{x^2 b(1-b)}{d},\qquad r=\frac{P_y}{P}.
+ \end{gathered}
+\]
+The logarithmic derivative of the free score in \eqref{eq:branch}
+with respect to \(p\) is \(n(1-1/p)+n^2(1+d-2p)r/d\).
+Thus the stationary equation is
+\begin{equation}\label{eq:H}
+ H=\alpha p r-bd=0,\qquad \alpha=\frac{d}{2pr-td}.
+\end{equation}
+The second form holds when the denominator is nonzero.
+At an optimizer \(b>1/2\), since the derivative at and above
+\(p=(1+d)/2\) is negative in \(p<1\). Consequently \(0<\alpha<n\).
+
+The series \eqref{eq:P} is analytic near each finite \((t,y)\),
+by the bound \((1+|t|)^{i-1}(i-1)!\) on the product for \(i\ge1\).
+At \(t=0,x=z\), \(r>0\), \(H_\alpha=r\) and \(\alpha=1/(2r)>0\).
+This defines an analytic stationary branch near \((0,z)\). At small
+positive reciprocal integers the root gives \(0<b<1\), so uniqueness
+in Section~\ref{sec:inputs} identifies the optimizer.
+
+For derivatives with \(n\) fixed put
+\[
+ U=\frac{(\log C_n)'}n,\qquad V=\frac{(\log C_n)''}{n^2}.
+\]
+The derivative of the optimized score is the partial derivative
+in \(d\), since the \(p\)-derivative vanishes. It gives
+\(U=1/d-xbpr/d^2\). Eliminate \(r\) by \eqref{eq:H} and use
+\(\partial_d=-n\partial_x\) along the optimizing branch to get
+\begin{equation}\label{eq:uv}
+ U=\frac{1-xb^2/\alpha}{d},\qquad
+ V=-U_x=\frac{b^2/\alpha-xb(1-b)\alpha_x/\alpha^2-tU}{d},
+ \qquad \alpha_x=-H_x/H_\alpha.
+\end{equation}
+Here the subscripts on \(H\) denote partial derivatives. In particular
+\begin{align}
+ H_\alpha&=(p-\alpha xt^2/2)r
+          -\alpha^2pr_y x^2t^2/(2d)-td/2,\label{eq:Ha}\\
+ H_x&=-\alpha btr+\alpha pr_yxb(1-b)(1+d)/d^2+tb .
+ \label{eq:Hx}
+\end{align}
+Section~\ref{sec:interval} verifies \(H_\alpha>0\) on the regions
+where we use these divisions. For \(n=1\) we set \(U=1,V=V_x=0\)
+directly.
+
+\subsection{An analytic center and its shifts}
+For \(s=1/k\), put \(X=k(1-d)\), \(c=z/(1-d)-k\). The adjacent
+branches are evaluated at
+\begin{equation}\label{eq:coords}
+ X=\frac z{1+sc},\qquad
+ (t_0,x_0)=(s,X),\qquad
+ (t_1,x_1)=\big(s/(1+s),(1+s)X\big).
+\end{equation}
+Let \(\ell(v)=-\log(1-v)/v\), extended by \(\ell(0)=1\).
+Write \(B(t,x)\) for
+\(-x\{\ell(tx)-b[\ell(btx)-1]\}+\log P(t,y)\)
+at the stationary branch. Formula \eqref{eq:branch} gives
+\(\log C_n=n+\log(n!)-n\log n+B(t,x)\).
+The exact factorial cancellation of \cite[(9)]{T} yields
+\begin{equation}\label{eq:G}
+ G(s,c)=1-\ell(-s)+B(t_1,x_1)-B(t_0,x_0)=\Delta_k(d).
+\end{equation}
+The left-hand side extends analytically near \(s=0\) and bounded
+\(c\). No convergent expansion of the factorial is needed.
+
+For the centers we use \cite[Theorem 1, Corollary 2 and Appendix A]{T}.
+With \(a_0=z/2+7/12\), every \(k\ge2\) satisfies
+\begin{equation}\label{eq:shift}
+ c_k=\frac z{1-d_k}-k=\sum_{j=0}^5 a_j s^j+\rho_k s^6,\qquad
+ a_0<c_k<1,\qquad
+ 0.011974<\rho_k<0.013026 .
+\end{equation}
+The coefficients are given by (11) of that paper and can also be
+recovered as below. The narrower bounds on \(\rho_k\) come from
+Appendix A there. Only the weaker \(0.011<\rho_k<0.014\) is used
+in the uniform derivative estimates.
+
+Use subscripts 0 and 1 for \eqref{eq:coords}. The three expressions
+\begin{align}
+ u(s,X)&=\frac{(1+s)U_1-U_0}{s}=\dprime(d),\notag\\
+ W(s,X)&=\frac{(1+s)^2V_1-V_0}{s}=s\dsecond(d)=-u_X(s,X),\label{eq:scaled}\\
+ D(s,X)&=-\frac{(1+s)^3(V_x)_1-(V_x)_0}{s}
+            =s^2\dthird(d)=-W_X(s,X)\notag
+\end{align}
+are analytic near \((0,z)\), since at \(s=0\) the two arguments
+coincide. For \(\Lcal=xI'_0/I_0\), \(P(0,x^2/4)=I_0(x)\) gives
+\(U(0,x)=1-\Lcal(x)/x\). Hence
+\[
+ u(0,X)=1-\Lcal'(X),\qquad
+ W(0,X)=\Lcal''(X),\qquad D(0,X)=-\Lcal'''(X).
+\]
+The series yields \(\Lcal'=x-\Lcal^2/x\). At a positive root of
+\(V_0\), \(\Lcal=x-1/2\), so \((V_0/I_0)'=-1/(4x)<0\).
+This proves uniqueness once the opposite endpoint signs in
+Section~\ref{sec:finite} have been checked. Differentiating before
+substituting the root gives
+\begin{equation}\label{eq:limits}
+ u(0,z)=L,\qquad W(0,z)=2L,\qquad D(0,z)=1/z-1/(2z^2)+1/(8z^3).
+\end{equation}
+
+By the chain rule \(G_c=s^2 z\,u(s,X)/(1+sc)^2\). This identity
+also follows by differentiating the analytic formula for \(B\).
+Thus \(G_c=s^2/4+O(s^3)\). Since \(G(1/k,c_k)=0\) and
+\(c_k=a_0+O(s)\), the coefficients of \(1,s\) vanish and
+\[
+ G(s,c)/s^2=(c-a_0)/4+O(s).
+\]
+The analytic implicit function theorem gives a unique analytic zero
+\(c_*(s)\) through \(a_0\), agreeing with \(c_k\) for all large
+integers. The expansion in \eqref{eq:shift} identifies its first six
+coefficients. Replacing the exact displacement by their polynomial
+changes \(X\) by \(O(s^7)\), so the same is true for \(u,W,D\).
+More generally a change of at most \(M s^5\) in \(d\) changes
+\(X\) by at most \(M s^4\). The resulting \(O_M(s^4)\) bounds on
+the three expressions are uniform for each fixed finite \(M\).
+
+\subsection{The coefficients used below}\label{sec:coeff}
+Let \([b_0,\ldots,b_m]_q=\sum_{i=0}^m b_i q^i\), where \(q=2z-1\).
+Besides \eqref{eq:center}, we will use the expansion
+\begin{equation}\label{eq:W}
+ W(s,X)=2L+\Gamma s+js^2+O_M(s^3),\qquad
+ \Gamma=\frac{40z^2+10z-1}{48z^2}
+\end{equation}
+on \(|d-d_k|\le M s^5\). The letter \(j\) in this formula is
+a constant. Exact coefficient extraction gives
+\begin{align}
+ zg_2&=\frac{[-9,9,72,-95,-133,60]_q}{4608q^3},\notag\\
+ zg_3&=\frac{[-810,540,2565,270,17678,16888,-8645,810]_q}{829440q^4},
+ \label{eq:g}\\
+ z^2j&=\frac{[-27,0,126,90,47,1018,1822,828]_q}{9216q^4}.\notag
+\end{align}
+The following strict bounds suffice for the comparisons.
+\begin{equation}\label{eq:signs}
+ \begin{gathered}
+ -0.013<g_2<-0.012,\qquad 0.043<g_3<0.044,\\
+ -0.016<g_4<-0.015,\qquad 0.029<g_5<0.030,\qquad
+ 1.06<\Gamma<1.07 .
+ \end{gathered}
+\end{equation}
+
+\labelpart{Reproducing the algebra}
+To verify the coefficients and the six displacement rows of
+\code{locator.py}, the script \code{coefficients.py} uses
+\(\theta=y\partial_y\) and the identities from \eqref{eq:P}
+\begin{equation}\label{eq:ode}
+ yP_{yy}+(1+ty)P_y-P=0,\qquad
+ (\theta^2-y)P_m=-y\theta P_{m-1},\quad P_m=[t^m]P,\quad P_{-1}=0.
+\end{equation}
+Represent \(P_m=A P_0+B\theta P_0\) by polynomials in \(y\).
+At \(m=0\) the pair is \(1,0\). For \(m\ge1\), write \(a,b\)
+temporarily for the preceding pair. Set \(A_0=0\), use degrees
+at most \(m,m-1\) for \(A,B\), and compute their coefficients for
+\(i=m,\ldots,1\) in the following order. Missing coefficients are zero.
+\begin{align*}
+ 2iA_i+i^2B_i&=-a_{i-1}-(i-1)b_{i-1},\\
+ i^2A_i+(2i-1)B_{i-1}&=-(i-1)a_{i-1}-b_{i-2}.
+\end{align*}
+Indeed \(\theta^2 P_0=yP_0\) gives these two identities by
+substitution in \eqref{eq:ode}. The constant and outlying
+coefficients agree as well. The equation and \(P_m(0)=0\) uniquely
+determine \(P_m\) for \(m\ge1\), since the coefficient of the
+unknown at power \(i\ge1\) is \(i^2\).
+
+Set \(Y=z^2/4,\ v=y/Y-1,\ f(t,v)=P(t,y)/P_0(Y)\). To increase
+the order \(l\) in \(v\) by one, apply \((\theta-l)/(l+1)\)
+before evaluation at \(Y\). Use \(\theta P_0(Y)/P_0(Y)=q/4\).
+Through total degree nine, with \(t\)-degree at most seven, this
+gives \(f,f_v,f_{vv}\) through total degree seven after differentiation.
+Put \(\tau=x/z,\ \xi=\alpha/Y\). The required formulas become
+\begin{equation}\label{eq:formal}
+ \xi=\frac{df}{2pf_v-tYdf},\qquad
+ zU=\frac{z-4\tau b^2/\xi}{d},\qquad z^2V=-\partial_\tau(zU).
+\end{equation}
+Since \(p=1-tx(1+t\alpha)/2\) and \(4b(1-b)=1-t^2\alpha^2\),
+the right side of the first identity depends on \(\xi\) only
+from degree two in \(s\). Four substitutions from zero suffice
+modulo \(s^8\). Compute \(\partial_\tau\xi\) by implicit
+differentiation of \(\xi p f_v-bdf=0\) at fixed \(t\).
+
+Work in \(\Q[q,q^{-1}][s]/(s^8)\). In the difference of the two
+scores one can replace \(\log P\) by
+\(\log f=(f-1)\ell(1-f)\). Starting with \(a_0\), the coefficient
+\(a_i\) for \(1\le i\le5\) equals
+\[
+ -4[s^{i+2}]G\left(s,\sum_{h<i}a_hs^h\right),
+\]
+since \(G_c=s^2/4+O(s^3)\). Equivalently, the code checks that the
+six rows make the gap vanish through degree seven. Then
+\((1+s)zU_1-zU_0\) gives \(zs u\), and
+\((1+s)^2z^2V_1-z^2V_0\) gives \(z^2s W\).
+Their leading terms and the rows in \eqref{eq:g} are checked exactly.
+Each divisor starts with a nonzero Laurent monomial, as checked
+by the code. Termwise bounds at the endpoints for \(q>0\) certify
+the range for \(zg_3\). The script prints the remaining rows.
+Section~\ref{sec:uniform} also verifies \eqref{eq:signs}.
+
+\labelpart{Relation to the lower-order comparison}
+In Yang's notation \cite{Yang}, let \(\delta=1-d\) and
+\(r_0=-(6z+1)/12\), \(r=k-z/\delta\). His analytic comparison
+has the form \(\Delta_k=\delta^2 Q(\delta,r)\) with
+\(Q(0,r)=-(r+1/2-r_0)/(4z^2)\).
+The coefficient of \(\delta\) in \(Q\) is
+\(P_3(r+1)-P_3(r)\), where the quadratic and cubic coefficients
+of \(P_3\) are \(p_2=(6z^2+3z+1)/(48z^3)\) and
+\(p_3=(z+1)/(12z^3)\). At the crossing \(Q=0\) and
+\(r=r_0-1/2+O(\delta)\). The derivative at fixed \(k\) is
+\(-2\delta Q-\delta^2Q_\delta-zQ_r\).
+Since \(2p_2+6r_0p_3=-1/(6z^2)\) and \(\delta=zs+O(s^2)\),
+this gives \(L+s/6+O(s^2)\). Also \(Q_{rr}=6p_3\delta+O(\delta^2)\).
+Differentiating once more at fixed \(k\) gives, at the crossing,
+\(\delta\dsecond=2zQ_r+6z^2p_3+O(\delta)\to1/2\).
+Hence \(\dsecond/k\to1/(2z)\).
+
+\clearpage
+\section{The threshold for the tail}\label{sec:tail}
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Keep \(\Lambda\) fixed. For all sufficiently large \(k\),
+\eqref{eq:W} gives strict convexity on \(I_k(\Lambda)\).
+Every secant is an interior derivative by the mean value theorem.
+Let \(w_k^-,w_k^+\) be the values from the left and right endpoint
+derivatives. Integrating the curvature expansion on each side gives
+\begin{equation}\label{eq:ends}
+ w_k^\pm=g_2+g_3s+
+   \left(g_4\pm\frac{\Lambda}{2z}\right)s^2
+   +(g_5\pm\Lambda\Gamma)s^3+O_\Lambda(s^4).
+\end{equation}
+Thus the smallest allowed difference, using \(1/(k+1)=s/(1+s)\),
+has expansion
+\begin{equation}\label{eq:worst}
+ \frac{w_k^--w_{k+1}^+}{s^2}
+ =g_3-\frac{\Lambda}{z}
+ +s\left(-g_3+2g_4+\frac{\Lambda}{z}-2\Lambda\Gamma\right)
+ +O_\Lambda(s^2).
+\end{equation}
+This explains the fifth power in the radius. A change \(O(k^{-5})\)
+in the argument produces an \(O(k^{-4})\) change of slope and
+hence an \(O(k^{-2})\) change of \(w_k\), the size of its adjacent
+difference.
+
+For \(\Lambda<zg_3\), \eqref{eq:worst} is eventually positive.
+The center differences for \(u_k-u_{k+1}\) and \(v_{k+1}-v_k\)
+are \(s^2/6+O(s^3)\) and \(-g_2s^2+O(s^3)\), respectively.
+The independent shifts cost only \(O_\Lambda(s^4)\) and
+\(O_\Lambda(s^3)\). This gives all three orders from a common
+index onwards, uniformly over choices, and preserves the limits.
+
+At \(\Lambda=zg_3\) the linear coefficient in \eqref{eq:worst}
+is \(2g_4-2\Lambda\Gamma<0\). Here and above the threshold, every
+sufficiently late adjacent pair permits strict reversal. Take infinitely
+many disjoint pairs, for instance \((2i,2i+1)\) for all large \(i\).
+On each pair choose the indicated endpoint derivatives, or sufficiently
+short secants on the interior side to keep the inequality strict.
+These choices give a single sequence failing eventual order.
+The assertions for variable radii follow by eventual interval inclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+For large \(k\), let \(\Lambda_k\) be the critical radius coefficient
+for the single strict comparison \(w_k>w_{k+1}\). Then
+\[
+ \Lambda_k=zg_3+2z(g_4-zg_3\Gamma)k^{-1}+O(k^{-2}),
+ \qquad \Lambda_k\uparrow zg_3\quad\text{eventually strictly}.
+\]
+\end{corollary}
+\begin{proof}
+For each endpoint substitute \(X=z/(1+sc_*(s))\mp\Lambda s^4\)
+in \(u(s,X)\). The quotient in \eqref{eq:worst} is analytic in
+\((s,\Lambda)\) after removing the indicated powers of \(s\).
+Its \(\Lambda\)-derivative at \((0,zg_3)\) is \(-1/z\).
+The analytic implicit function has the displayed negative first
+derivative in \(s\), and so is strictly decreasing near zero.
+For \(\Lambda\) in a fixed neighborhood of the limiting threshold,
+curvature is positive for both indices. The worst difference is then
+strictly decreasing in \(\Lambda\). Interval inclusion extends the two
+conclusions on either side of the zero to all smaller and larger radii.
+\end{proof}
+
+\section{Interval certificates for all indices}\label{sec:interval}
+Throughout this section the radius coefficient is \(10^{-3}\).
+The proof covers \(1\le k\le16\) by finite enclosures and \(k\ge16\)
+by a single Taylor calculation. The overlap at \(16\) is essential
+for adjacent comparisons. All interval endpoints are rounded outwards
+on the grid of spacing \(2^{-456}\), except for quantities computed
+as exact fractions. Division of intervals requires a strictly positive
+lower bound for the denominator. The grid implementation is in
+\code{enclosure.py}. We give the calculation rules and the margins
+used in the proof so that a replication can use a different grid.
+
+\subsection{One more derivative}
+The same formulas work with intervals and Taylor coefficients.
+Use dots for total \(x\)-derivatives along the stationary branch
+at fixed \(t\). After computing \(\dot\alpha\) by \eqref{eq:uv},
+temporarily put \(\ddot\alpha=0\) and mark the resulting second
+derivatives by a superscript \(0\). For \(w=b(1-b)\),
+\begin{align*}
+ \dot b&=t\dot\alpha/2,&
+ \dot p&=-t(b+x\dot b),&
+ \ddot p^0&=-2t\dot b,\\
+ \dot w&=\dot b(1-2b),&
+ \dot y&=(2xw+x^2\dot w+ty)/d .
+\end{align*}
+Differentiating \(d\cdot y=x^2w\) twice gives the first identity in
+\begin{align*}
+ \ddot y^0&=(2w+4x\dot w-2x^2\dot b^2+2t\dot y)/d,\\
+ r_{yy}&=(r-1)/y^2-(1/y+t+2r)r_y,\qquad
+ \dot r=r_y\dot y,\qquad
+ \ddot r^0=r_{yy}\dot y^2+r_y\ddot y^0,\\
+ \ddot H^0&=2\dot\alpha(\dot p r+p\dot r)
+       +\alpha(\ddot p^0r+2\dot p\dot r+p\ddot r^0)+2t\dot b.
+\end{align*}
+The formula for \(r_{yy}\) follows from \eqref{eq:ode}.
+Restore \(\ddot\alpha=-\ddot H^0/H_\alpha\) and let
+\(g=b^2/\alpha=1/(4\alpha)+t/2+t^2\alpha/4\). Differentiating
+\(dU=1-xg\) twice yields
+\begin{equation}\label{eq:Vx}
+ V_x=(2\dot g+x\ddot g+2tV)/d .
+\end{equation}
+In particular \((\log C_n)'''=-n^3 V_x\). This route uses
+implicit differentiation of the stationary equation throughout.
+
+\subsection{Finite enclosures and the critical sign test}\label{sec:finite}
+The following steps describe \code{finite.py}.
+
+\labelpart{Bessel root}
+For \(0<z<1\) evaluate the first 56 terms of
+\(2V_0(z)=\sum_{i\ge0}(1-2z+4i)(z^2/4)^i/(i!)^2\).
+After the last term the remaining positive sum is at most
+\(450/(4^{56}(56!)^2)\), by comparison with twice the first omitted
+majorant. The program checks opposite signs around the positive
+root, on an interval of width \(3\cdot10^{-95}\) before outward
+rounding. The shorter enclosure in Section~\ref{sec:main} follows.
+
+\labelpart{Laguerre evaluation}
+Set \(Q_i=L_i(-y/n)\), \(T_i=i(Q_i/Q_{i-1}-1)\).
+The three-term recurrence \cite[Section 4.1.1]{GST}, with Laguerre
+parameter zero and argument \(-y/n\), gives
+\[
+ i(Q_i-Q_{i-1})=(y/n)Q_{i-1}+(i-1)(Q_{i-1}-Q_{i-2})
+ \qquad (i\ge2).
+\]
+Thus \(T_1=y/n,\ T_{i+1}=y/n+iT_i/(i+T_i)\) and
+\(P=\prod_{i=1}^n(1+T_i/i)\). With primes in this paragraph denoting
+\(y\)-derivatives and \(v=i/(i+T_i)\),
+\[
+ T'_{i+1}=1/n+v^2T'_i,\qquad
+ T''_{i+1}=v^2\left(T''_i-\frac{2(T'_i)^2}{i+T_i}\right).
+\]
+Sum \(T'_i/(i+T_i)\) for \(r\) and its derivative for \(r_y\).
+
+\labelpart{Stationarity and transition locations}
+For each deficit interval, a decimal Newton calculation at its
+midpoint proposes a rational interval for \(\alpha\). Accept it only
+if it lies in \((0,n)\) and interval evaluation of \(H\) gives strict
+negative and positive signs at its left and right endpoints for the
+whole deficit interval. This and uniqueness enclose the stationary
+parameter. The program checks \(H_\alpha>0\) over this enclosure.
+The decimal calculation affects only the choice of trial endpoints.
+
+The list \code{CENTERS} supplies integers \(m_k\). At each of
+\((m_k-1)/10^{98}\) and \((m_k+2)/10^{98}\) verify inclusion
+in \eqref{eq:windows}. Write \(P_n=P(1/n,y_n)\) at the optimum,
+using \(P_1=1\). With \(N=k+1,\ A=Np_N-kp_k\), the sign of the
+gap is the sign of
+\begin{equation}\label{eq:sign}
+ e^A P_N d\left(\frac{kp_k}{Np_N}\right)^k-p_N P_k .
+\end{equation}
+This follows by canceling the factorials in \eqref{eq:branch}.
+Check \(0<A<2\), use the degree-60 exponential sum at \(A/128\)
+with additive remainder \([0,2/(64^{61}61!)]\), then square
+seven times. In every case the expression in \eqref{eq:sign}
+is strictly negative at the lower endpoint and strictly positive
+at the upper. This isolates \(d_k\). The same procedure covers
+\(17\le k\le24\) in Appendix~\ref{sec:sides}.
+
+\labelpart{Independent bands}
+Expand each center enclosure by \(1/(1000k^5)\) on both sides.
+For \(h_k\), partition the expanded interval into \(128\) grid
+subintervals at \(k=1\), eight at \(k=2,3\), and one thereafter.
+For \(D_k\) use \(128\) at \(k=1\), sixteen at \(2\le k\le5\),
+and one thereafter. Partition points are formed by rounding down
+equally spaced grid indices, retaining both outer endpoints.
+Take the interval hull of the answers from
+\eqref{eq:uv}--\eqref{eq:Hx} and \eqref{eq:Vx} on the pieces.
+In particular,
+\[
+ 0.632<h_k<2,\quad
+ -2.17<D_1<-2.09,\quad
+ 0.55<D_k<0.83\quad(2\le k\le16),
+\]
+where the curvature range covers all sixteen indices.
+The positive curvature permits bounding all slopes by evaluating
+\(\dprime\) at the two displaced center enclosures. Use independent
+intervals for numerator and denominator of \(R_k\).
+
+Here are the smallest directed margins among the 15 adjacent
+comparisons, rounded down after multiplication by \(10^{12}\).
+Each difference is taken in the desired positive direction. The
+\(v\) column omits \((6,7)\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ \(u\)&\(v\)&\(w\)&\(h\)&\(R/k\)&\(R-k\)&\(D\)\\
+\midrule
+ 689646554&30460710&167993845&4578273176&4732381576&350219709&234456678\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests also check \(w_k>0\) through three, \(w_k<0\) thereafter
+through sixteen, and \eqref{eq:bound1}--\eqref{eq:bound2} throughout.
+For example the interval for \(k^2(R_k-k-a-\beta/k)\) at \(k=1\)
+lies in \((-0.427181,-0.409224)\). The tightest third-derivative
+comparison is \(D_5>D_4\).
+
+\labelpart{The exceptional pair}
+Put \(m=9987843310216587238823\).
+At each test coefficient translate the two center enclosures by the
+corresponding signed rational radii in \eqref{eq:F}, then evaluate the
+two slopes by the same continued fraction. The resulting outward bounds are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\(\Lambda\)&Lower bound for \(10^{32}F(\Lambda)\)&Upper bound\\
+\midrule
+\(m/10^{25}\)& 34842&34843\\
+\((m+1)/10^{25}\)&$-26074$&$-26073$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular these are signed point evaluations. Overlap of the
+two \(v\)-intervals would not by itself prove reversal.
+
+\subsection{Uniform Taylor enclosures from index sixteen}\label{sec:uniform}
+We describe \code{tail.py}. Set \(0\le s\le1/16\). At each
+integer the true center displacement is covered by
+\begin{equation}\label{eq:TMdata}
+ c=\sum_{i=0}^5 a_i s^i+\rho s^6,\qquad
+ X=\frac z{1+sc}+\eps s^4,\qquad
+ 0.011\le\rho\le0.014,\qquad |\eps|\le0.001 .
+\end{equation}
+Indeed \(X=k(1-d)\) changes by exactly \(-k(d-d_k)\).
+Use \([l_i,l_i+1]/10^{10}\) for \(a_i\), where
+\[
+ (l_0,\ldots,l_5)=(9783225440,196582856,380436793,-9718322,194837689,-54760576).
+\]
+These bounds are checked from the exact rows in Section~\ref{sec:coeff}.
+In taking Taylor coefficients we regard \(\rho,\eps\) as arbitrary
+fixed parameters. At consecutive indices they can be chosen afresh.
+No derivative with respect to a discrete sequence is used.
+
+\labelpart{Arithmetic}
+At order \(m\), initially ten, a model consists of intervals for
+\(c_i\) and a nonnegative number \(E\) such that
+\[
+ f(s)=\sum_{i<m}c_i s^i+e(s)s^m,\qquad |e(s)|\le E.
+\]
+Its norm bound is \(\sum_{i<m}|c_i|_{\max}16^{-i}+E16^{-m}\).
+For multiplication, convolve the polynomials. Move degrees \(i\ge m\)
+to the absolute remainder with factors \(16^{m-i}\), and add
+\(E_f\|g\|+E_g\|f\|\), which safely charges the product of errors
+twice. For division, compute the first \(m\) coefficients of the
+quotient \(Q\) by formal long division. The coefficients of
+\(f-gQ\) through degree \(m-1\) are zero by this recursion. Divide
+its absolute tail bound by a positive lower bound for \(g\) on
+the whole interval. Such cancellations use exact identities between
+the represented coefficients. Mere containment of zero in an interval
+would be insufficient.
+
+For clarity about omitted series terms, the norm of an exact product
+model can be bounded by the product of the norm bounds, charging
+the product of errors once and using the triangle inequality for the
+discarded polynomial. This estimate applies to the uncomputed terms.
+The actual interval calculation may use wider bounds for the computed
+prefix. After checking \(\|t\|\le1,\ \|y\|\le1/4\), sum \eqref{eq:P}
+through \(i=28\), with weights \(1,i,i(i-1)\) for \(P,yP_y,y^2P_{yy}\).
+Since \(\prod_{\nu<i}(1+\nu)=i!\) with \(\nu\) starting at one,
+a common norm majorant at \(i\ge1\) is \(i^2/(4^i i!)\).
+From \(i=29\) the ratio is below \(1/2\). Thus take
+\[
+ E_*=\frac{2\cdot29^2}{4^{29}29!}
+\]
+and enlarge every coefficient of degree \(i<m\) by
+\(\pm16^i E_*\) and the absolute remainder by \(16^m E_*\).
+This bounds all three sums before division.
+
+\labelpart{The stationary point}
+Apply \(\alpha\mapsto d/(2pr-td)\) five times starting at zero,
+keeping the coefficients through degree nine at each step. Each
+substitution fixes two more coefficients, because the dependence
+on \(\alpha\) in \(p,b(1-b)\) carries a factor \(t^2\).
+Let \(A(s)\) be the resulting polynomial of \emph{exact}
+coefficients, themselves enclosed by the computed intervals.
+Give \(A(s)\) the symmetric allowance \(\pm e s^{10}\). The
+polynomial of the image is still exactly \(A(s)\), and the
+program bounds the new absolute remainder as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input and branch & \(e\)& Image bound & Lower bound on \(H_\alpha\)\\
+\midrule
+Center, \(k\) &256&107&0.875\\
+Center, \(k+1\)&64&36&0.867\\
+Full band, \(k\)&1024&784&0.875\\
+Full band, \(k+1\)&1024&616&0.867\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every fixed \(s\) the continuous map takes the closed interval
+\(A(s)\pm e s^{10}\) into itself. A fixed point therefore exists.
+The enclosures give \(0<\alpha<1\), \(0<b<1\), so for integer
+counts it is the desired stationary point. The enclosure argument
+does not require convergence of a numerical iteration.
+
+\labelpart{Remainders}
+Use \eqref{eq:scaled}, dropping the identical leading coefficients
+before division by \(s\). At the center the coefficient after
+factoring \(s^4\) out of \(u-L-s/6-g_2s^2-g_3s^3\) lies in
+\((-0.016,-0.012)\). For the full band the program obtains
+\[
+ 0.632<W<0.701,\qquad 0.71821<D<0.77351,\qquad
+ 0.28<\frac{W-2L-\Gamma s}{s^2}<0.30.
+\]
+Quotients here and below at zero mean the corresponding removable
+values. The center remainder \((W-2L-\Gamma s-js^2)/s^3\)
+is in \((-0.108212,-0.107015)\). Since \(u_X=-W,\ W_X=-D\),
+the shift in \eqref{eq:TMdata} costs at most \(0.001s^4\)
+for \(u\) and \(0.000774s^4\) for \(W\).
+This propagation retains the common low coefficients and avoids
+a loss from repeated occurrences of the shift in the interval expressions.
+Thus for arbitrary points in the full band,
+\begin{align}
+ u&=L+s/6+g_2s^2+g_3s^3+E s^4,
+   &-0.017&<E<-0.011,\notag\\
+ W&=2L+\Gamma s+js^2+T s^3,
+   &-0.114&<T<-0.102,\label{eq:uniform}\\
+ D&=D(0,z)+A s+B s^2,
+   &-1.378&<B<-1.230,\quad 0.884<A<0.885 .\notag
+\end{align}
+The last line uses \eqref{eq:Vx} directly. Its \(A\) is common
+to all indices since neither parameter in \eqref{eq:TMdata}
+affects the linear coefficient. The bounds on \(E,T,B\) allow
+independent choices. The more precise center coefficients in this
+same computation give \eqref{eq:signs}.
+
+\subsection{Joining the two ranges}\label{sec:join}
+From \eqref{eq:uniform}, allow the point contributing \(W\) to
+differ from the one contributing \(u\). Then
+\begin{equation}\label{eq:Rtail}
+ R_k-k=\frac{W-2u}{2su}=a+\beta s+Cs^2,\qquad -0.226<C<-0.193 .
+\end{equation}
+Indeed \(a=(\Gamma-1/3)/(2L)\), \(\beta=(j-2g_2-a/3)/(2L)\),
+which give \eqref{eq:a}--\eqref{eq:beta} by \eqref{eq:g}. To
+reproduce the bound on \(C\), divide the two polynomials in
+\eqref{eq:uniform} with interval last coefficients, taking \(E,T\)
+fixed at the sample in question. In detail,
+\begin{align*}
+ 2uC={}&T-2g_3-2a g_2-\beta/3
+  -2s(E+a g_3+\beta g_2)\\
+ &-2s^2(aE+\beta g_3)-2s^3\beta E .
+\end{align*}
+For tighter bounds \code{tail.py} retains the unrounded interval
+for \(T\) from the center estimate and the shift bound. It lies in
+\(10^{-12}[-108260033496,-106967270742]\).
+Interval long division then encloses \(C\) in
+\((-0.210209,-0.206299)\). The zero removed in forming \(R_k-k\)
+follows from the exact constant terms \(2L\) and \(L\).
+
+Let \(t=1/(k+1)=s/(1+s)\) in the following table. Each entry on
+the right is a strict lower bound for the indicated difference
+divided by \(s-t=s^2/(1+s)\), for \(0<s\le1/16\).
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Difference & Lower bound after division\\
+\midrule
+\(u_k-u_{k+1}\) & \(1/6-0.026s-0.017(1+s)s^2\)\\
+\(v_{k+1}-v_k\) & \(0.012-0.088s-0.017(1+s)s\)\\
+\(w_k-w_{k+1}\) & \(0.043-0.017(1+s)\)\\
+\(h_k-h_{k+1}\) & \(1.06-0.30(1+s)\)\\
+\(D_k-D_{k+1}\) & \(0.884-1.378(1+s)+1.230/(1+s)\)\\
+\(R_k/k-R_{k+1}/(k+1)\) & \(1.153-0.198s-0.226(1+s)s\)\\
+\((R_{k+1}-k-1)-(R_k-k)\)&\(0.098-0.033/(1+s)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To see the effect of independent errors, in the \(w\) row discard
+the positive term \(-E_{k+1}t^2\) and bound \(E_k s^2\) below
+by \(-0.017s^2\). The same signs apply in the first two rows
+after reversing the order for \(v\). The curvature row uses
+\(0.28<j+Ts<0.30\). In the last row use
+\(0.193s^2-0.226t^2\ge-0.033t^2\).
+Each lower bound is positive already by substitution of \(s=1/16\)
+or, in the last row, \(s=0\). Also \(w_k<-0.012+0.044s<0\),
+and \eqref{eq:uniform}--\eqref{eq:Rtail} give
+\eqref{eq:bound1}--\eqref{eq:bound2} for \(k\ge16\).
+Together with Section~\ref{sec:finite} and the limits computed in
+Section~\ref{sec:analytic}, this proves Theorems~\ref{thm:der}
+and~\ref{thm:R}. By the mean value theorem it proves the slope
+comparisons for secants too, except for the single \(v\)-comparison
+left open.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:all}]
+For \(0\le\Lambda\le10^{-3}\), strict convexity implies that the
+smallest possible \(v_7-v_6\) is precisely \(F(\Lambda)\).
+Moreover
+\[
+ F'(\Lambda)=-\frac{\Delta''_7(d_7-\Lambda/7^5)}{7^4}
+             -\frac{\Delta''_6(d_6+\Lambda/6^5)}{6^4}<0 .
+\]
+The two signs in Section~\ref{sec:finite} give the unique zero
+and its bracket. Only the indicated endpoint derivatives can give
+equality. Every nondegenerate secant lies strictly between the
+derivatives at its two endpoints. Hence the infimum at \(\Lambda_*\)
+is unattainable with secants alone or with interior sampling.
+
+If \(\Lambda>\Lambda_*\), choose a coefficient strictly between
+\(\Lambda_*\) and \(\min(\Lambda,10^{-3})\). The corresponding
+endpoint derivatives reverse the order strictly, and so do sufficiently
+short inward secants. This construction remains in the interior of the
+larger intervals even if they are clipped at zero or one.
+\end{proof}
+
+\clearpage
+\section{Certified transition refinement}\label{sec:refine}
+
+Suppose we have a rational center \(x\) and a positive integer \(P\)
+with
+\begin{equation}\label{eq:seed-condition}
+ |x-d_k|<e=1/P\le1/(2048 k^8).
+\end{equation}
+We reuse \(P\) without arguments for an integer, reserving \(P(t,y)\)
+for the special function. Two corrections use different amounts of
+information about \(R_k\). Write
+\[
+ A_1=k+a,\qquad A_2=k+a+\beta/k .
+\]
+In both cases one call returns the gap and its derivative at \(x\).
+In the classical Chebyshev correction the coefficient of the squared
+Newton quotient is the current second derivative divided by twice
+the current derivative \cite{HH}. There are also methods avoiding
+second derivatives by other evaluations \cite{YX}. Here the
+coefficient is precomputed from \(k\) and \(z\), using the uniform
+estimates for the entire family of log gaps.
+
+For a positive integer \(m\), \(\bits(m)=1+\lfloor\log_2 m\rfloor\).
+Use \(\rnd_B\) for nearest rounding to a multiple of \(2^{-B}\),
+with ties toward \(+\infty\). A request for \(b\) bits means
+absolute error strictly less than \(2^{-b}\).
+
+\begin{theorem}[Two correction rules]\label{thm:step}
+Choose \(\nu=1\) or \(2\). Put \(r=\bits(k)\).
+Approximate \(z\) to \(r+16\) bits if \(\nu=1\), or to \(2r+25\)
+bits if \(\nu=2\). Substitute this rational value in \(A_\nu\)
+to form \(\wh A_\nu\). Given \eqref{eq:seed-condition}, request
+\[
+ B=2\bits(P)+\nu r+6
+\]
+bits for \(f\) approximating \(\Delta_k(x)\) and \(g\) approximating
+\(\dprime(x)\). The update
+\begin{equation}\label{eq:step}
+ \wh q=f/g,\qquad
+ x'=\rnd_B(x-\wh q-\wh A_\nu\wh q^2),\qquad P'=k^\nu P^2
+\end{equation}
+satisfies \(|x'-d_k|<1/P'=e^2/k^\nu\).
+The coefficient \(\wh A_\nu\) can be reused in every round.
+\end{theorem}
+\begin{proof}
+The whole segment from \(x\) to \(d_k\) lies in \(\strip\).
+Write \(h=x-d_k,\ Q=\Delta_k(x)/\dprime(x)\).
+Taylor expansion at \(x\) gives
+\[
+ h-Q=R h^2,\qquad R=\dsecond(y)/(2\dprime(x))
+\]
+at some intermediate \(y\). In particular the exact uncorrected
+Newton point lies on or to the right of \(d_k\).
+By Theorem~\ref{thm:R}, \(|Q|\le1.01e\) and
+\[
+ h-Q-A_\nu Q^2=(R-A_\nu)h^2+A_\nu(2Rh^3-R^2h^4).
+\]
+The final term has absolute value at most \(8k^2e^3\), since
+\(R<5k/3,\ 0<A_\nu<2.154k\) and \(ke\le1/2048\).
+The first term is bounded by \(M_\nu e^2/k^\nu\), with
+\(M_1=0.6,\ M_2=0.43\).
+
+As functions of \(z\) on \([0.78,0.8]\),
+\(|a'|<2,\ |\beta'|<64\). For example, each coefficient \(b_i\)
+in the numerator of \eqref{eq:beta} contributes at most
+\[
+ \frac{|b_i|}{4608}
+ \left(\frac{2|i-4|}{0.78}\max_{q=0.56,0.60}q^{i-5}
+ +\frac{1}{0.78^2}\max_{q=0.56,0.60}q^{i-4}\right)
+\]
+to the latter derivative bound. Their sum is below four.
+It follows that \(|\wh A_\nu-A_\nu|<\delta_\nu/k^\nu\) with
+\(\delta_1=2^{-15},\ \delta_2=2^{-18}\).
+Let \(\eta=2^{-B}<e^2/(64k^\nu)\). Then \(g>0.30\) and
+\[
+ |\wh q-Q|\le(1+|Q|)\eta/g<4\eta,\qquad |\wh q|<2e.
+\]
+Charge the parameter error on \(\wh q^2\), and use
+\(|Q^2-\wh q^2|\le4e|Q-\wh q|\). Including rounding, the
+total error divided by \(e^2/k^\nu\) is below
+\begin{equation}\label{eq:budget}
+ M_\nu+\frac8{2048}+4\delta_\nu+
+ \frac{4+1+2.155\cdot4\cdot4/2048}{64}<1.
+\end{equation}
+Here \(k^{2+\nu}e\le1/2048\).
+\end{proof}
+
+\subsection{A rational seed for every positive index}\label{sec:seed}
+Let \(N=k+1\). For \(k=1\) take
+\[
+ x_0=618076558848248186647753/10^{24},\qquad P_0=2^{72}.
+\]
+Section~\ref{sec:finite} gives an error below \(10^{-24}\).
+For \(k\ge2\), set
+\begin{align}
+ P_0&=2048 k^6N^2,\qquad h=8\bits(N)+40,\notag\\
+ c_m(z)&=\sum_{i=0}^5 a_i(z)k^{-i}+1/(80k^6),\qquad
+ x_0=\rnd_h\left(1-\frac{\wh z}{k+c_m(\wh z)}\right).
+ \label{eq:seed}
+\end{align}
+Here \(\wh z\) is obtained by computing \(z\) to \(h+1\) bits
+and rounding to \(h\) bits. The \(a_i\) are the Laurent polynomials
+of Section~\ref{sec:coeff}.
+
+\begin{lemma}\label{lem:seed}
+The seed satisfies \eqref{eq:seed-condition}.
+Every endpoint or center generated from it by \eqref{eq:step}
+lies in \(\strip\) and in the evaluation region
+\begin{equation}\label{eq:J}
+ J_1=[3/5,5/8],\qquad
+ J_k=\{d:\ k(1-d)\ge1/2,\ N(1-d)\le4/5,\ 1-d\le0.27\}\quad(k\ge2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(k\ge2\), replacing \(\rho_k\) by \(1/80\) in
+\eqref{eq:shift} changes \(c_k\) by less than \(0.000526/k^6\).
+Both displacements exceed \(0.97\). The resulting error in \(d_k\)
+multiplied by \(k^6N^2\) is less than
+\[
+ 0.79\cdot0.000526\,(3/2.97)^2<0.000425.
+\]
+On \(9/16\le2z-1\le19/32\) the sum of termwise absolute
+derivative bounds for \(a_1,\ldots,a_5\) is below three,
+as checked by \code{coefficients.py}. Indeed a term \(b q^j\)
+contributes at most \(2|jb|\max(q^{j-1})\) over the endpoints.
+Including \(a_0\) gives \(3.5\). The perturbed denominator remains
+above \(k\). The additional error from the root approximation and
+rounding is below \(4\cdot2^{-h}\), since the derivative of
+\(z/(k+c_m)\) has magnitude at most \(1/k+0.8\cdot3.5/k^2\).
+Multiplying by \(k^6N^2\) adds less than \(4\cdot2^{-40}\).
+The sum is below \(1/2048\).
+
+All endpoints are within \(2/P_0\) of \(d_k\), hence in
+\(\strip\). To check \eqref{eq:J} for \(k\ge2\), use
+\[
+ k(1-d_k)>\frac{0.789k}{k+1},\qquad
+ N(1-d_k)<\frac{0.79 N}{k+0.978},\qquad
+ 1-d_k<\frac{0.79}{k+0.978}.
+\]
+The slack in each bound is smallest at two, where the respective
+possible losses \(2k/P_0,2N/P_0,2/P_0\) are also largest.
+Direct substitution suffices. For \(k=1\) use the displayed seed.
+\end{proof}
+
+Repeated application gives
+\[
+ P_i=\frac{(k^\nu P_0)^{2^i}}{k^\nu},\qquad
+ \frac2{P_1}\le\frac1{2^{21}k^{12+\nu}(k+1)^4}
+ <\frac1{2^{21}k^{16+\nu}} .
+\]
+Thus the first corrected widths are below \(2^{-21}k^{-17}\)
+and \(2^{-21}k^{-18}\), respectively. For fixed \(k\), both
+guarantees are quadratic in the current radius. The second uses
+more requested bits. The exponents \(17,18\) describe dependence
+on the index.
+
+\clearpage
+\section{Selecting the maximizing count}\label{sec:selection}
+
+\subsection{Exact inputs and rational comparisons}
+The routine \code{locate} takes either a rational \(d\in(0,1)\)
+or an integer polynomial \(f\) with rational endpoints
+\(0\le l<u\le1\). In the latter case the promise is that \(f\)
+has exactly one real root in the open interval, this root \(d\)
+is simple, and neither endpoint is a root. Repeated roots outside
+the interval are allowed. The input coefficients are a dense list
+in descending order, with leading zeros allowed. The program checks
+the format, endpoint range and opposite endpoint signs. It relies on
+the promise about the interior.
+
+For a rational test point \(x\), determine the sign of \(d-x\)
+by the endpoints if \(x\notin(l,u)\). Otherwise it is
+\(\operatorname{sgn}(f(l))\operatorname{sgn}(f(x))\), including
+the case of equality. The promise matters even if there is only one
+\emph{simple} root. For instance \((10X-9)(5X-3)^2\) on \((0,1)\)
+passes the endpoint checks but has an additional double root.
+The first comparison at \(3/5\) can then return equality and
+select one. The simple root \(9/10\) would select seven.
+This example is deliberately outside the input class.
+
+\subsection{The candidate and the stopping rule}
+For \(d\le3/5\) return one. Otherwise use the candidate rule
+of \cite[Section 3]{T}. Approximate
+\[
+ w=\frac{z}{1-d}-a_0
+\]
+by a rational \(\wh w\) with error at most \(1/4\), and take
+\(k=\max(1,\lfloor\wh w+1/2\rfloor)\). To see why this works,
+the neighboring transitions of any winner \(n\ge2\) give
+\(n-1<w<n+0.1\), using \eqref{eq:shift} and
+\(1.068<z/(1-d_1)-1<1.070\), the latter also following from
+the first center enclosure. Thus \(k=n-1\) or \(n\). If one
+wins, \(w<1.1\), so \(k=1\). Also
+\[
+ 0.28<k(1-d)<0.79.
+\]
+For the upper bound use \(k\le w+3/4\) unless clamped to one,
+and for the lower use \(z/(1-d)\le k+a_0+3/4<2.75k\).
+
+For explicit implementation, double \(b\) starting at 16. At
+each stage enclose \(d\) in \([d_-,d_+]\) of width at most
+\(2^{-b}\). Use the exact point for a rational. For an isolated
+root round the endpoints outwards to the dyadic grid of spacing
+\(2^{-b}\), and bisect by grid indices until at most one grid
+cell remains or an exact zero is found. All interior grid points
+of the rounded interval are strictly within the original interval.
+If \(d_+=1\), proceed to the next precision. Otherwise enclose
+\[
+ z\left(\frac1{1-d}-\frac12\right)-\frac7{12}
+\]
+using the two endpoints for \(d\) and a \(b\)-bit approximation
+to \(z\) enlarged by \(2^{-b}\) on each side. Take the midpoint
+once the width is at most \(1/2\). For
+\(J=\lceil1/(1-d)\rceil\), the condition
+\(b\ge2\lceil\log_2 J\rceil+6\) ensures \(1-d_+>1/(2J)\)
+and width at most \((4J^2+4J)2^{-b}<1/2\).
+The bound on \(k(1-d)\) gives \(J=O(k)\) after the choice.
+
+For the pair \(k,N=k+1\), start with the seed of
+Section~\ref{sec:seed}. At every stage test
+\begin{equation}\label{eq:decision}
+ d\le x-1/P\ \Longrightarrow\ k,\qquad
+ d\ge x+1/P\ \Longrightarrow\ N.
+\end{equation}
+Otherwise update by \eqref{eq:step} and test again.
+The true switch is in each \emph{open} bracket, so equality at
+either rational endpoint is decisive. The classification orders the
+winners on either side. The brackets need not be nested.
+Since \(d\) is algebraic and \(d_k\) transcendental, these tests
+eventually succeed. For a prescribed index alone,
+\code{bracket} stops at the first bracket of width at most \(2^{-b}\).
+
+\subsection{Bit complexity}
+Let \(L_Q\) denote the total binary length of a rational input.
+For an isolated root let \(m\) be the list length minus one, \(H\)
+the maximum bit length of a coefficient (at least one), and \(E\)
+the total bit length of the two rational endpoints. Put
+\(r_N=\bits(N)\), with \(r_N=2\) for the preliminary return at
+\(d\le3/5\). Set \(S=1\) if no correction is needed. Otherwise let
+\begin{equation}\label{eq:S}
+ S=\max\left(1,\left\lceil\log_2\frac1{|\Delta_k(d)|}\right\rceil\right).
+\end{equation}
+The algorithm does not need \(S\) as input. In \(\soft\) we suppress
+polylogarithmic factors in the bit lengths, precision parameters and
+list length, each increased by two.
+
+At length \(p\) we charge \(\soft(p)\) for integer multiplication,
+division and gcd in the fast model, and \(\soft(p^2)\) in the
+quadratic model. The latter allows schoolbook multiplication and
+division and the ordinary Euclidean algorithm.
+
+\begin{theorem}[Bit costs]\label{thm:cost}
+For either correction rule the costs in the fast model are
+\begin{equation}\label{eq:fast}
+\begin{array}{ll}
+ \text{Rational selection} & \soft(L_Q+S),\\
+ \text{Isolated root selection} & \soft\big(m[H+E+r_N(H+r_N)+S]\big),\\
+ \text{Width }2^{-b}\text{ at given }k & \soft(r_N+b).
+\end{array}
+\end{equation}
+In the quadratic model the first and third bounds become
+\(\soft((L_Q+S)^2)\) and \(\soft((r_N+b)^2)\). The second becomes
+\[
+ \soft\!\left(m^2\left[(H+E)^2+r_N(H+r_N)^2
+                     +(H+r_N+S)^2\right]\right).
+\]
+Selection returns the winning integer. It specifies the maximizing
+law implicitly via the input and \eqref{eq:law}. Root counting,
+expansion of a dense stationary polynomial and numerical evaluation
+of the optimum are outside these costs.
+\end{theorem}
+
+\begin{proof}
+Appendices~\ref{sec:kernels} and~\ref{sec:evaluate} prove the
+required evaluation bounds. For a request of \(B\) bits at a rational
+point of bit length \(p\) in \(J_k\), the joint cost for the gap
+and its derivative is \(\soft(p+r_N+B)\), or the corresponding
+soft square. The Bessel root at \(b\) bits costs \(\soft(b)\)
+or \(\soft(b^2)\). Thus the fixed number of operations on the
+Laurent rows gives the seed in \(\soft(r_N)\) or
+\(\soft(r_N^2)\).
+
+If \eqref{eq:decision} is unresolved, \(|d-d_k|<2/P\).
+The segment stays in \(\strip\), since \(2/P_0\le1/(1024 k^8)\).
+Theorem~\ref{thm:R} gives
+\[
+ 0.31|d-d_k|<|\Delta_k(d)|<0.6|d-d_k|,\qquad
+ 2^{-S}\le|\Delta_k(d)|<2/P .
+\]
+In particular the two unrounded precision measures from distance
+and gap differ by fewer than two bits. The inequality
+\(\log_2 P<S+1\) holds before every requested correction.
+The exact recurrence for \(P_i\) shows that the sum of all requested
+precisions is \(O(r_N+S)\), over
+\(O(1+\log(r_N+S))\) rounds. Rounding each new center ensures
+that the lengths of the current center and the endpoints are bounded
+by a constant times \(r_N+\bits(P)\). The same argument for a
+prescribed width gives total precision \(O(r_N+b)\), since before
+the final step \(2/P>2^{-b}\).
+
+For rational selection \(r_N=O(L_Q)\) follows by bounding \(1/(1-d)\)
+by the input denominator. Rational comparisons use cross products.
+Computing the candidate takes only logarithmically many precision
+stages, each with \(O(L_Q+r_N)\)-bit data. Together with the
+corrections this proves the first bound.
+
+For algebraic selection, consider evaluating the sign of \(f\)
+at \(x=u/v\) with \(p\) bits. A block of \(j\) coefficients carries
+its polynomial value with denominator \(v^{j-1}\) cleared, and the
+powers \(u^j,v^j\). Combine two blocks of lengths \(a,b\) and
+cleared values \(A,B\) into the value \(Au^b+Bv^a\).
+Each node needs \(O(H+jp+\log(j+1))\) bits. In a balanced tree
+the total at any level is \(\soft(m(H+p))\), so a sign costs
+\(\soft(m(H+p))\) or \(\soft(m^2(H+p)^2)\), respectively.
+
+Charge the initial endpoint checks with \(p=O(E)\). In the
+candidate phase there are \(O(r_N)\) signs at \(O(r_N)\)-bit
+dyadics, by the geometric precision schedule. Rounding the original
+endpoints to each new grid involves \(O(E+r_N)\)-bit operands
+only logarithmically often. In the final phase each round needs
+at most two signs at \(O(r_N+S)\)-bit points. Comparisons against
+the original rational endpoints also involve \(E\), covered by
+the first and last terms of the bounds. Summing yields the theorem.
+\end{proof}
+
+For distinct rational bracket endpoints with positive denominators
+\(v_1,v_2\), the width is at least \(1/(v_1v_2)\). The explicit
+bracket therefore needs at least \(b\) denominator bits in total.
+This lower bound concerns the bracket output only.
+On rational inputs one could instead evaluate the gap directly at
+an unresolved input, doubling the precision until its sign is
+certified. The same evaluators would give the same soft bounds.
+Inverse refinement produces brackets reusable across inputs. For a
+promised algebraic input it places all late polynomial sign tests
+at rational endpoints.
+
+The earlier algorithm \cite[Section 6 and Appendix B]{T}
+also has gap-dependent bounds and a single-exponential upper bound
+in input length. The screening conventions for \(S=1\) can differ.
+A polynomial worst-case bound in \(L_Q\) alone remains open here.
+Actual running times depend on the implementation of integer arithmetic.
+
+\section{Reproduction}\label{sec:replay}
+All inputs are in the accompanying Python files.
+Run \mbox{\code{python -I -B -X utf8 verify.py}} in their directory.
+This launches six fresh interpreters with assertions enabled and
+compares their transcripts with \code{expected.txt}. The mathematical
+checks precede transcript comparison. They require no network access,
+tables from earlier papers or third-party packages.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.67\linewidth}@{}}
+\toprule
+Program & Role\\
+\midrule
+\code{finite.py} & Root and switch signs, finite enclosures and critical pair.\\
+\code{coefficients.py} & Exact gap cancellation, coefficient identities and seed data.\\
+\code{tail.py} & Uniform Taylor remainders and directed margins.\\
+\code{locator.py} & Selection and enclosure routines with examples.\\
+\code{checks.py} & Rounding estimates, first-step comparisons and input tests.\\
+\code{large.py} & Independent interval evaluations for large-index regression tests.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shared modules \code{enclosure.py} and \code{kernels.py}
+implement interval arithmetic and the fast evaluation primitives,
+respectively. A verification of the earlier classification and
+displacement theorems themselves would require their separate
+proofs and certificates \cite{F,T}.
+
+\labelpart{Example}
+In a Python session in the same directory, compare a rational
+input, the positive root of \(2X^2-1\) and the two ends of a
+bracket for \(d_7\). Both modes use exact rational endpoints.
+{\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from locator import Isolated, bracket, locate
+
+assert locate(Q(9, 10)) == 7
+assert locate(Isolated([2, 0, -1], 0, 1)) == 2
+for mode in (1, 2):
+    lo, hi = bracket(7, 160, mode)
+    assert 0 < hi - lo <= Q(1, 2**160)
+    assert (locate(lo, mode), locate(hi, mode)) == (7, 8)
+\end{verbatim}
+}
+The optional argument \code{trace} of \code{locate} accepts a list
+to which each tested triple \( (k,\mathrm{lo},\mathrm{hi}) \) is
+appended. An empty trace records a preliminary decision at \(3/5\).
+The iterator \code{switches} yields successive brackets for a given
+index, starting with its seed.
+
+\appendix
+
+\clearpage
+\section{Laguerre evaluation with a binary index}\label{sec:kernels}
+
+\begin{proposition}\label{prop:kernel}
+Let \(n\ge2\) be given in binary, \(r=\bits(n)\), \(t=1/n\).
+Also allow \(n=0\) as a flag for \(t=0,\ r=0\).
+For rational \(y\in[1/128,1]\) of bit length \(p\) and \(b\ge8\),
+\code{lag(n,y,b)} returns rational approximations to \(P(t,y)\)
+and \(P_y(t,y)\) with absolute errors below \(2^{-b}\).
+The bit cost is \(\soft(p+r+b)\).
+For rational \(x\in[1/2,2]\) of length \(p\),
+\code{logq(x,b)} returns \(\log x\) with the same error bound
+in \(\soft(p+b)\) bit operations. In the quadratic model the
+bounds are the corresponding soft squares.
+\end{proposition}
+
+The proof combines a specialization of Tricomi's second expansion
+\cite[(1.12)--(1.15)]{LT} with binary splitting and bit-burst
+continuation \cite[Theorem 1 and Proposition 2]{M}.
+The dependence on the order of an orthogonal polynomial also arises
+in the discussion of individual Legendre roots in \cite[Section 5.2]{JM}.
+Here it matters that the weight \(1/n\) in \eqref{eq:ode} may itself
+cost \(r\) bits at every leaf of a product tree. Our initial expansion
+keeps the sum of those lengths small even when \(r\) and \(b\)
+are comparable.
+
+\subsection{Scale and initial argument}
+For \(0\le y\le1\) and any integer \(h\ge0\),
+\begin{equation}\label{eq:kernelbound}
+ 0\le\partial_y^h P(t,y)\le
+       \sum_{i\ge0}\frac{y^i}{i!(i+h)!}\le\exp(1).
+\end{equation}
+For \(t=1/n\) this uses only terms through \(n\), with all remaining
+terms zero. Set
+\[
+ \ell=b+8,\qquad w=\ell+\bits(\ell)+3,\qquad
+ c=\min(\ell,\max(12,r)).
+\]
+Truncate \(y\) downwards at \(\ell\) binary places, then start
+at its \(c\)-place prefix \(a\). Every prefix is at least \(1/128\).
+At this stage we seek both values to absolute error below \(2^{-w}\).
+
+\labelpart{Short indices}
+If \(r\le\max(12,\bits(w))\), form the series through \(i=J\)
+using the term ratios \((1-(i-1)t)a/i^2\). Accumulate also the
+terms weighted by \(i\), then divide the weighted sum by \(a\).
+Use the smallest power of two \(J\ge2\) satisfying
+\(J\lfloor\log_2(J/2)\rfloor\ge w+6\), capped at \(n\) if
+\(n\ne0\). If the series has not terminated, both tails are bounded
+by \(2/(J!)^2\). Indeed the term with \(i\ge J+1\) in either
+tail is at most \(1/((i-1)!i!)\). Since
+\(J!\ge(J/2)^{J/2}\), rounding the two sums to the nearest
+\(2^{-w}\) gives the desired accuracy. The tree for these exact
+finite sums has \(O(w)\) leaves of \(O(\log(w+2))\) bits.
+
+\subsection{Long indices and the initial Bessel pair}
+For \(r>\max(12,\bits(w))\), take the constant term in \(u\)
+to write
+\[
+ P(1/n,a)=[u^0](1+u/n)^n e^{a/u}.
+\]
+Define \(A_i,H_i\) by
+\[
+ \sum_{i\ge0} A_i u^i=e^{-u}(1+u/n)^n,\qquad
+ H_i=[u^0]u^i e^{u+a/u}
+     =\sum_{l\ge0}\frac{a^{l+i}}{l!(l+i)!}\quad(i\ge0).
+\]
+Also set \(H_{-1}=H'_0=H_1/a\), so \(H'_i=H_{i-1}\) for \(i\ge0\).
+Taking constant terms on a circle of positive radius, where the
+series converge absolutely, gives
+\[
+ P(1/n,a)=\sum_{i\ge0} A_iH_i,\qquad
+ P_y(1/n,a)=\sum_{i\ge0} A_iH_{i-1}.
+\]
+These are the needed Tricomi formulas. Differentiating the generating
+function and taking the constant term of a derivative
+\(u\partial_u\) acting on \(u^i e^{u+a/u}\) give
+\begin{equation}\label{eq:tricomi}
+ A_{-1}=0,\quad A_0=1,\quad
+ A_{i+1}=-\frac{iA_i+A_{i-1}}{n(i+1)},\qquad
+ H_{i+1}=aH_{i-1}-iH_i .
+\end{equation}
+Induction gives \(|A_i|\le n^{-i/2}\), the induction factor
+being \((i/\sqrt n+1)/(i+1)\le1\). Since \(H_i\le\exp(1)/i!\),
+the tails after \(J\ge1\) are each bounded by
+\(6 n^{-(J+1)/2}/J!\). Choose \(J\ge1\) by binary search up to
+\(\lceil 2(w+6)/(r-1)\rceil\) with
+\[
+ (J+1)(r-1)+J\max(0,\lfloor\log_2(J/2)\rfloor)\ge2(w+6).
+\]
+The tails are then below \(2^{-w}/8\), with \(J=O(1+w/r)\).
+
+Forward evaluation of the \(H_i\) recurrence could amplify errors.
+Instead use the four products
+\[
+ A_i H_i,\quad A_i H_{i-1},\quad A_{i-1}H_i,\quad A_{i-1}H_{i-1}
+\]
+as a state and attach two running sums. At \(i=0\) the state is
+\((H_0,H'_0,0,0)\) and the sums are zero. For \(i=0,\ldots,J\),
+add the first two entries to the sums before advancing by
+\eqref{eq:tricomi}. For \(a=u_0/v_0\) a common denominator of a
+step is \(n(i+1)v_0\). This specifies the six-dimensional rational
+matrix used in \code{\_tricomi}.
+
+Multiply the integer matrices and common denominators exactly by a
+balanced tree. Write the final two sums as \(C(H_0,H'_0)^T/D\),
+where \(C\) is a two by two integer matrix and \(D>0\).
+Let \(M\) be its maximum absolute row sum, referring to \(C\)
+alone. Use
+\[
+ g=6+\max(0,\bits(M)-\bits(D)),\qquad 32M\le2^gD,
+\]
+with \(\bits(0)=0\) here. Compute the initial pair by the
+\(t=0\) algorithm at \(w+g\) bits. Its initial summation always
+uses the short branch. Applying the exact map to this pair incurs
+less than \(2^{-w}/32\) propagated error. The series tail and the
+final rounding to \(w\) places leave the total below \(2^{-w}\).
+
+Each leaf uses \(O(r+\log(w+2))\) bits since the prefix has
+\(c\le r\) places here. The total leaf length is
+\[
+ O\big((r+\log(w+2))(1+w/r)\big)=O(r+w).
+\]
+In particular the length of the matrix product and the guard
+precision \(g\) are \(O(r+w)\). This pays also for the call with
+\(t=0\). The continuation and rounding proof for that case follows
+independently from the short branch.
+
+\subsection{Extending the prefixes}
+Increase \(c\) to \(\min(2c,\ell)\) at each step. Write the new
+prefix as \(a+h\) with \(0\le h\le2^{-c}\) for the old \(c\).
+Skip zero steps. If \(P(t,a+v)=\sum_{i\ge0}p_i v^i\),
+\eqref{eq:ode} gives
+\begin{equation}\label{eq:translate}
+ a(i+1)(i+2)p_{i+2}
+   =(1-ti)p_i-(i+1)(i+1+ta)p_{i+1}.
+\end{equation}
+Advance the pair \((p_i h^i,p_{i+1}h^i)\) while accumulating the
+first entry and \(i+1\) times the second. Use
+\(m=\lceil(w+6)/c\rceil\) states, starting at \(i=0\).
+By \eqref{eq:kernelbound} the two Taylor tails at exact initial
+values are at most \(\exp(1)h^m/m!<2^{-w}/8\).
+
+To propagate earlier errors, the maximum absolute row sum of
+one step on the pair is at most \(256h\). For the second row,
+after division by \(h\), use
+\[
+ \frac{1+i/2}{a(i+1)(i+2)}
+  +\frac{i+1+a/2}{a(i+2)}
+ \le\frac{3}{2a}\le192 .
+\]
+Thus the two accumulated outputs have norm at most
+\(\sum_{i\ge0}(i+1)(256h)^i\le(1-1/16)^{-2}<2\), since
+\(c\ge12\) whenever continuation is required. The code also checks
+the actual row sums. With \(e_i\) the input error at a step,
+rounding at \(w\) places gives \(e_{i+1}<2e_i+2^{-w}\).
+After \(J\le\lceil\log_2\ell\rceil\) steps the total is below
+\(2^{J+1-w}\). Add \(\exp(1)2^{-\ell}\) for truncating \(y\)
+and \(2^{-b-1}\) for final rounding. The result is below \(2^{-b}\).
+
+Whenever continuation occurs, \(r\le c\). Each step uses
+\(O(1+w/c)\) leaves of \(O(c+\log(w+2))\) bits. Their combined
+length over all steps is \(\soft(w)\).
+
+\subsection{Logarithms and product trees}
+For \(x\in[1/2,2]\), truncate downwards at \(\ell\) places as above.
+Starting at one, go first to the eight-place prefix, then double
+the prefix length up to \(\ell\). From \(a\) to \(z'\), put
+\(v=(z'-a)/(z'+a)\). Use
+\[
+ \log(z'/a)=2v\sum_{i\ge0}\frac{v^{2i}}{2i+1}.
+\]
+On the initial step \(|v|\le1/3\), so use \(c=1\) there.
+Subsequently \(|v|\le2^{-c}\) for the old prefix length \(c\).
+After \(m=\lceil(w+6)/(2c)\rceil\) terms the absolute tail is
+below \(3|v|^{2m}<2^{-w}/8\) for nonzero steps. Multiply term
+ratios \(v^2(2i+1)/(2i+3)\) and sum by a balanced tree. The
+error of each rounded increment is below \(2^{-w}\), with at most
+\(1+\lceil\log_2\ell\rceil\) increments. Initial truncation adds
+at most \(2^{1-\ell}\). Final rounding at \(b\) places preserves
+the desired error. The same leaf estimates apply.
+
+In all these trees the dimension is bounded by an absolute constant.
+If \(J\) leaves have at most \(h\) bits per entry, a node spanning
+\(i\) leaves uses \(O(i(h+1))\) bits per entry, by exact matrix
+multiplication with common denominators. The sum of lengths at any
+level is \(O(J(h+1))\), over \(O(\log(2J))\) levels. This gives
+costs \(\soft(J(h+1))\) and \(\soft((J(h+1))^2)\) in the two
+models, respectively. Truncating the original rational uses one
+division with \(O(p+b)\)-bit data. Each subsequent step rounds its
+outputs before they are used as inputs. Summing the costs proves
+Proposition~\ref{prop:kernel}.
+
+\section{Accuracy of the gap and derivative evaluations}\label{sec:evaluate}
+We detail the three precision schedules used in \code{locator.py}.
+Their geometric increase is standard variable-precision root finding
+\cite{Brent}. The numerical bounds below are specific to this family.
+
+\subsection{The Bessel constant}
+Start at the 20-place lower bound from Section~\ref{sec:main},
+with error \(<2^{-65}\). On \(25/32\le x\le51/64\),
+\[
+ V'_0=(x-1)I_0+(1/2-x)I'_0<-1/5,\qquad |V''_0|<10.
+\]
+Indeed \(I_0\ge1\), \(I'_0\ge0\), and \eqref{eq:kernelbound}
+gives \(I_0\le\exp(1)\), \(I'_0\le0.4\exp(1)\),
+\(I''_0\le0.66\exp(1)\), using
+\(I_0(x)=P(0,x^2/4)\). For a current error \(<2^{-t}\) set
+\(w=2t+8\). Use the pair from \code{lag} at \(w\) bits in
+\(I_0=P,\ I'_0=xP_y/2\). Both \(V_0,V'_0\) then have errors
+below \(2^{-w}\), directly from their coefficients. The derivative
+approximation has magnitude above \(0.19\).
+A Newton update rounded to \(w\) places has error below
+\[
+ (5\cdot2^{-2t}+2\cdot2^{-w})/0.19+2^{-w}<2^{-(2t-6)} .
+\]
+This follows by expanding at the current point towards the root.
+Set \(t\gets2t-6\). All iterates stay in the indicated interval.
+Stop when the requested number of bits is reached.
+
+\subsection{The inner maximizer}
+Take \(d\in J_k\) rational, \(n=k\) or \(k+1\), \(n\ge2\).
+Here \(t=1/n,\ x=n(1-d)\in[1/2,4/5]\), \(d\ge3/5\).
+Solve for \(b\in[1/2,7/10]\) in
+\begin{equation}\label{eq:station}
+ S_0=(2b-1)pr-btd=0,\quad
+ S_{0,b}=(2p-(2b-1)(1-d))r
+       -(2b-1)^2px^2r_y/d-td .
+\end{equation}
+For integer counts, \(r=P_y/P\) is the weighted mean of
+\((1-i/n)/(i+1)\), with weights proportional to the terms of
+\eqref{eq:P}. Its derivative is the covariance with \(i\)
+divided by \(y\), hence is nonpositive. Since \(P_{yy}\ge0\),
+\(r_y\ge-r^2\ge-1\). Also \((1+y)P_y\ge P\)
+coefficientwise. Throughout the indicated interval,
+\[
+ 1/32<y\le4/15,\qquad p\ge0.72,\qquad
+ 15/19\le 1/(1+y)\le r\le1 .
+\]
+At \(b=1/2\) the sign of \(S_0\) is negative. At \(7/10\) it
+is positive. For \(n\ge3\) use
+\(0.4(1-0.7\cdot0.8/3)(15/19)>0.7/3\).
+For \(n=2\), \(d=1-x/2\) and
+\(0.4(1-0.35x)>0.35(1-x/2+x^2/4)\) on \([1/2,4/5]\).
+Use \(r\ge1/(1+y)\) and \(d\cdot y\le x^2/4\) for this case.
+
+Consequently the stationary point lies inside the interval, and
+\(S_{0,b}\ge1.28(15/19)-1/2>1/2\).
+The coefficient ratios also give \(0\le\partial_y^jP\le P\)
+for all \(j\ge0\), so \(|r_{yy}|\le1+3+2=6\).
+Here \(|y_b|<0.43,\ |y_{bb}|<2.14\). The first and second
+derivatives in \(b\) of \((2b-1)p\) are bounded in magnitude
+by \(2,1.6\), respectively. Thus
+\[
+ |S_{0,bb}|\le1.6+4\cdot0.43+0.4(6\cdot0.43^2+2.14)<5 .
+\]
+
+Let \(\epsilon=2^{-w},\ w\ge18\). Divide the approximations
+to \(P_y,P\) to get \(\wh r\) with error \(<3\epsilon\), since
+\(P\ge1\) and \(r\le1\). By \eqref{eq:ode}, use
+\[
+ \wh r_y=\frac{1-(1+ty)\wh r}{y}-\wh r^2 .
+\]
+Its error is below \(108\epsilon\), using \(1/y<32\) and
+\(t\le1/2\). The errors in \eqref{eq:station} are below
+\(2\epsilon,32\epsilon\), respectively, since the multiplier of
+\(r_y\) has magnitude at most \(0.4^2\cdot0.8^2/0.6\).
+The approximate derivative exceeds \(0.49\).
+
+Start at \(b=0.6\). Round each Newton step to \(w\) places,
+then project onto \([1/2,7/10]\), which cannot increase distance
+to the root. With previous error at most \(v\), the new error
+is at most
+\[
+ \{2.5v^2+(2+32v)\epsilon\}/0.49+\epsilon .
+\]
+The first step uses \(v=0.1,\ w=20\), giving error \(<2^{-4}\).
+Subsequently, from level \(l\ge4\) use \(v=2^{-l},\ w=2l+10\) and set \(l\gets 2l-3\). The displayed bound is
+below \(2^{-(2l-3)}\) in terms of the old level, as is seen
+by dividing by \(v^2\) and using \(v\le1/16\). The first
+such precision is 18. Stop once the level reaches the request.
+
+\subsection{Joint evaluation at a deficit}
+For target \(B\ge8\) set \(w=B+r_N+8,\ \epsilon=2^{-w}\).
+Use \(w\) bits for each stationary parameter \(b\), the pair
+\(P,P_y\) and each logarithm. Evaluate
+\begin{align}
+ T_n&=n\{p+\log(d/p)\}+\log P,\qquad
+ U_n^*=n/d-n^2p(1-p)r/d^2\quad(n\ge2),\notag\\
+ T_1&=d,\qquad U_1^*=1,\notag\\
+ \Delta_k&=T_N-T_k-k\log(N/k),\qquad
+ \dprime=U_N^*-U_k^* .\label{eq:eval}
+\end{align}
+The factorial cancellation is exact. The arguments of the logarithms
+are in \([1/2,2]\), since \(d\le p\le1,\ d\ge0.6\),
+\(1\le P\le\exp(4/15)\) before approximation, and \(N/k\le2\).
+
+The error in \(b\) contributes at most \(0.8\epsilon\) to \(np\),
+\((0.8/0.6)\epsilon\) to \(n\log(d/p)\), and
+\(0.43\epsilon\) to \(\log P\). Approximating \(P\) itself costs
+at most \(2\epsilon\) in its logarithm. Both logarithm evaluations
+add at most \((n+1)\epsilon\). Thus the total for \(T_n\) is below
+\((n+6)\epsilon\). For the derivative, the error in \(r\),
+including the parameter error, is below \(4\epsilon\) by
+\(|r_y|\le1\). Since \(np(1-p)\le0.8\) and
+\(|\delta p|\le0.8\epsilon/n\), the error for \(U_n^*\) is below
+\(n(0.8+4\cdot0.8)\epsilon/0.6^2<12n\epsilon\).
+Including the remaining logarithm in \eqref{eq:eval}, the pair
+\(f,g\) returned by \code{evaluate} satisfies
+\begin{equation}\label{eq:strong}
+ \max\{|f-\Delta_k(d)|,|g-\dprime(d)|\}<32N\epsilon<2^{-B}/8 .
+\end{equation}
+
+Only a bounded number of exact rational operations intervene
+between calls to the primitives and grid roundings. At input length
+\(p\) all operands outside the primitives have length \(O(p+r_N+B)\).
+The inner and Bessel schedules have logarithmically many steps and
+overshoot their target by at most a constant factor plus a constant.
+Proposition~\ref{prop:kernel} therefore gives the costs used in
+Theorem~\ref{thm:cost}.
+
+\clearpage
+\section{Rounding and the side of the first center}\label{sec:sides}
+The direction of the first error depends on the seed, precision
+schedule and rounding rule. We record it for the exact rational
+implementation of Sections~\ref{sec:refine}--\ref{sec:selection}
+and Appendices~\ref{sec:kernels}--\ref{sec:evaluate}, with ties
+toward \(+\infty\) at every nearest rounding and truncations
+downwards. All stopping tests take the first successful step.
+In the long-index expansion the binary search takes the least
+admissible positive \(J\). The Bessel calculation starts at the
+stated lower endpoint and takes the first level meeting its target,
+without an extra rounding except where \eqref{eq:seed} specifies one. Write \(x_1^{(\nu)}\) for the center
+after one correction of the seed, regardless of whether an input
+required refinement.
+
+\begin{proposition}\label{prop:side}
+For mode one \(x_1^{(1)}>d_k\) exactly at \(k=10,11\). For
+mode two \(x_1^{(2)}>d_k\) exactly at \(k=1,9\). Each of the other
+first centers is strictly to the left. For \(k\ge24\),
+\begin{align*}
+ 0.007&<kP_0^2(d_k-x_1^{(1)})<0.10,\\
+ 0.024&<k^2P_0^2(d_k-x_1^{(2)})<0.19 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+For \(1\le k\le24\), \code{checks.py} compares the exact output
+fractions with the independently certified intervals of
+Section~\ref{sec:finite}. In particular it computes
+\(0.012799<\rho_{24}<0.012800\) using the exact Laurent rows
+and \(z,d_{24}\) enclosures. By \cite[Appendix A]{T},
+\(\rho_k\) increases from \(k=3\), so for \(k\ge24\)
+\[
+ 0.012799<\rho_k<0.013026.
+\]
+Thus \(0.97<c_m(z)<c_k<1\) in \eqref{eq:seed}.
+The exact unrounded seed has error, measured from the left and
+multiplied by \(P_0\), equal to
+\[
+ 2048z(\rho_k-1/80)\frac{(k+1)^2}{(k+c_m(z))(k+c_k)} .
+\]
+By Lemma~\ref{lem:seed} the additional error in these units is
+less than \(2048\cdot4\cdot2^{-40}=2^{-27}\).
+Writing \(h=x_0-d_k\), we get
+\[
+ 0.48<2048\cdot0.789\cdot0.000299-2^{-27}
+ <-P_0h<
+ 2048\cdot0.790\cdot0.000526(25/24.97)^2+2^{-27}<0.87 .
+\]
+
+Use \eqref{eq:strong} to replace \(4\eta\) by \(0.42\eta\)
+in the quotient error, as
+\((1+1.01/2048)/(8\cdot0.30)<0.42\).
+Use \(\eta/2\) for the final rounding. In the proof of
+Theorem~\ref{thm:step}, all errors except \((R-A_\nu)h^2\),
+multiplied by \(k^\nu P_0^2\), are bounded by
+\[
+ Z_\nu=
+ \frac{0.42+0.5+4\cdot2.155\cdot0.42/2048}{64}
+ +4\delta_\nu+\frac{8}{2048\cdot24^{6-\nu}}<0.015.
+\]
+In mode one, by \eqref{eq:Rtail}, the negative of the remaining
+term in these units is between
+\(0.098\cdot0.48^2\) and \((0.099+0.226/24)0.87^2\).
+In mode two it lies between \(0.17\cdot0.48^2\) and
+\(0.226\cdot0.87^2\). Enlarging by \(Z_\nu\) gives the stated
+bounds. The rational checks of these constants are in \code{checks.py}.
+\end{proof}
+
+The two actual errors thus have orders \(\Theta(k^{-17})\) and
+\(\Theta(k^{-18})\) for this implementation. The sign need not
+persist.
+
+\clearpage
+\subsection*{A change of side after the first correction}
+At \(k=8191\), mode two puts the first center to the left
+and the second to the right. Both brackets enclose the transition.
+The following results in \code{large.py} use \(\lceil\log_2(1/|\Delta_k|)\rceil\)
+at each of the two rational endpoints.
+\begin{center}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+\(k\)&Correction&Requested \(B\)&Left bits&Right bits&Center side\\
+\midrule
+8191&1&262&258&258&Left\\
+8191&2&544&540&540&Right\\
+\(10^{20}\)&1&1226&1220&1220&Left\\
+\(10^{20}\)&2&2576&2571&2571&Left\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For details of this separate check, use spacing \(2^{-W}\) with
+\(W=B+4\bits(k)+160\) for the table. Compute \(P,P_y\)
+by interval Horner evaluation through the least \(J\ge2\)
+with \((J!)^2\ge2^{W+3}\), stopping earlier at \(n\).
+Add \([0,2/(J!)^2]\) to each component for the tail.
+Check that the map in \eqref{eq:H} takes \([0.4,0.8]\)
+strictly inside itself, then repeatedly intersect this interval
+with its image. Each intersection retains the stationary point.
+The logarithm of \(C_N/C_k\) underlying \eqref{eq:sign} is evaluated as
+\[
+ A+\log\!\left(\frac{dP_N}{p_NP_k}\right)
+        +k\log\!\left(\frac{kp_k}{Np_N}\right).
+\]
+For each logarithm \(\log(1+x)\) find \(l\ge1\) with
+\(|x|\le2^{-l}\). Use the alternating-coefficient series
+through degree \(m=\lceil(W+3)/l\rceil\) and a symmetric
+one-grid-unit allowance, since \(2|x|^{m+1}<2^{-W}\).
+The interval signs at the two endpoints and center and the two
+integer bit counts are checked strictly. This finite example
+shows why an implementation should keep both ends of its bracket.
+
+\labelpart{Other checks on the implementation}
+For mode one the same separate evaluator gives endpoint bit counts
+\(1154,1154\) for the first correction at \(k=10^{20}\) and
+\(2251,2251\) at \(k=2^{131}-1\), using
+\(W=B+3\bits(k)+100\). In each case \code{large.py} verifies
+the two endpoint decisions both as direct rational inputs and as
+roots of linear polynomials with a leading zero. It also compares
+the two real components returned by the Laguerre routine against
+interval Horner bounds on 231 test cases. These include arguments
+within \(2^{-8100}\) of the ends of \([1/128,1]\) and a change
+of evaluation method as precision increases.
+
+A complementary test in \code{checks.py} uses the ten indices
+\(1,2,3,6,7,9,10,11,16,24\) with both modes.
+For a rational endpoint \(x=u/v\) of a computed bracket, written in
+lowest terms, it tests \(x\) itself, two representations of \(x\)
+as a promised polynomial root and the outward perturbations
+\[
+ \frac{\sqrt{u^2\pm1}}{v},\qquad
+ \frac{\sqrt[3]{u^3\pm1}}{v}.
+\]
+The minus sign is for the lower endpoint, the plus sign for the
+upper. The program checks the first decisive bracket as well as
+the winner. It also tests both ends of a separately computed
+enclosure of \(d_k\). In all there are 710 calls in this test,
+of which 268 involve a polynomial root exactly at a computed
+endpoint. These checks exercise comparisons and rounding conventions.
+The proofs for arbitrary inputs are in Sections~\ref{sec:refine}
+and~\ref{sec:selection} and Appendices~\ref{sec:kernels}
+and~\ref{sec:evaluate}.
+
+\clearpage
+\begin{thebibliography}{GST}
+\small
+\setlength{\itemsep}{0.35em}
+\bibitem[A]{Anon}
+Anonymous.
+\emph{A variance bound for Poisson-binomial density ratios}.
+Evidence Press, version 0.1.0-candidate (2026).
+\href{https://doi.org/10.5281/zenodo.23913938}{doi:10.5281/zenodo.23913938}.
+
+\bibitem[B]{Brent}
+R.~P.~Brent.
+\href{https://maths-people.anu.edu.au/~brent/pd/rpb028.pdf}{\emph{Multiple-precision zero-finding methods and the complexity of elementary function evaluation}}.
+In J.~F.~Traub, ed., \emph{Analytic Computational Complexity},
+Academic Press, 1975, \mbox{pp.~151--176}.
+
+\bibitem[DW]{DW}
+L.~D\"umbgen and J.~A.~Wellner.
+\emph{The density ratio of Poisson binomial versus Poisson distributions}.
+\href{https://arxiv.org/abs/1910.03444}{arXiv:1910.03444}.
+
+\bibitem[F]{F}
+\emph{Poisson-binomial density ratios at a fixed relative variance deficit}.
+Preprint (2026).
+\repo{fixed-deficit}{Manuscript and certificates}, revision \code{afbc65e5a18e}.
+
+\bibitem[GST]{GST}
+A.~Gil, J.~Segura and N.~M.~Temme.
+\href{https://ir.cwi.nl/pub/28810/28810.pdf}{\emph{Fast, reliable and unrestricted iterative computation of Gauss--Hermite and Gauss--Laguerre quadratures}}.
+Numer. Math. \textbf{143} (2019), 649--682.
+See Section~4.1.1 of the linked CWI manuscript.
+
+\bibitem[H]{He}
+Z.~He.
+\href{https://worldresearchstate.com/research/papers/WRS-P009124/v/1/paper.pdf}{\emph{Poisson-binomial density ratios: modes, square-root bounds and the sharp edge constant}}.
+WRS-P009124, version~1, Theorem~4.1.
+
+\bibitem[HH]{HH}
+D.~Herceg and D.~Herceg.
+\href{https://emis.de/ft/50165}{\emph{A method for obtaining third-order iterative formulas}}.
+Novi Sad J. Math. \textbf{38} (2008), no.~2, 195--207.
+
+\bibitem[JM]{JM}
+F.~Johansson and M.~Mezzarobba.
+\emph{Fast and rigorous arbitrary-precision computation of Gauss-Legendre
+quadrature nodes and weights}.
+\href{https://arxiv.org/abs/1802.03948v2}{arXiv:1802.03948v2}.
+
+\bibitem[LT]{LT}
+J.~L.~L\'opez and N.~M.~Temme.
+\href{https://ir.cwi.nl/pub/16604/16604A.pdf}{\emph{Asymptotics and numerics of polynomials used in Tricomi and Buchholz expansions of Kummer functions}}.
+CWI manuscript, 13 July 2010.
+
+\bibitem[M]{M}
+M.~Mezzarobba.
+\emph{NumGfun: a package for numerical and analytic computation with
+D-finite functions}.
+\href{https://arxiv.org/abs/1002.3077v2}{arXiv:1002.3077v2}.
+
+\bibitem[S]{Sch}
+S.~Schubr.
+\emph{Maximizers and strict concavity of optimal standardized
+Bernoulli point probabilities}.
+\href{https://research.luminaryoddities.org/LO-2026-0352/}{Luminary Research Archive, LO-2026-0352},
+edition 3 (2026). \href{https://doi.org/10.5281/zenodo.25644973}{doi:10.5281/zenodo.25644973}.
+
+\bibitem[T]{T}
+\emph{Direct localization of Poisson-binomial density-ratio maximizers}.
+Preprint (2026).
+\repo{two-branches}{Manuscript, appendices and certificates}, revision \code{afbc65e5a18e}.
+
+\bibitem[Y]{Yang}
+Y.-G.~Yang.
+\emph{The sharp square-root constant for Poisson-binomial density ratios}.
+Inequality Problems, Volume I, PC-IP-01-017 (2026), revision
+\code{82544c6c3fad}. See the \yang{article.md}{main article},
+especially \emph{Comparing adjacent indices}, \emph{Why the comparison is
+analytic} and \emph{The cubic coefficient}, and
+\yang{Switch-Checks.py}{the numerical switch checks}.
+
+\bibitem[YX]{YX}
+X.~Yu and X.~Xu.
+\href{https://www.math.ubbcluj.ro/~nodeacj/download.php?f=121Yu-Xu-final.pdf}{\emph{A new family of Chebyshev-Halley like methods free from second derivative}}.
+Fixed Point Theory \textbf{13} (2012), no.~1, 319--325.
+\end{thebibliography}
+\end{document}

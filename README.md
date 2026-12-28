@@ -29,3 +29,11 @@ The standard-library Python implementation returns the winning index for rationa
 This sequel settles the cutoff left open in the [earlier first-descent paper](first-descent/). Four trials must be fair. At lengths 5 through 9 the binomial example of Reynolds minimizes the objective. From length 10 onward the minimum occurs at one large probability and equal smaller ones, with tied modes 1 and 2. The minimizing multiset is unique at each feasible length.
 
 [Paper](first-descent-all-lengths/first-finite.pdf) · [Source and exact verification](first-descent-all-lengths/README.md)
+
+## [Sharp sampling radii and certified localization for Poisson-binomial density ratios](sharp-localization/README.md)
+
+Near the transition from count $k$ to $k+1$, how far can one move a slope measurement while preserving the order of the slopes and two normalized residuals? The sharp radius has scale $k^{-5}$. At the threshold for all indices, only endpoint derivatives at six and seven can tie. Secants preserve strict order. At the larger threshold for eventual ordering, even secants can reverse infinitely many comparisons.
+
+The paper gives a certified correction that reduces a transition bracket of radius $e$ to one of radius $e^2/k^2$. The standard-library Python implementation encloses individual transitions and selects the winning count for rational and isolated real algebraic inputs. The selection cost depends on the gap between the two competing logarithmic scores.
+
+[Paper](sharp-localization/localization.pdf) · [LaTeX source](sharp-localization/localization.tex) · [Algorithm and certificates](sharp-localization/README.md)
